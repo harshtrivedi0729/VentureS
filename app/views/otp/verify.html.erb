@@ -1,0 +1,24 @@
+<%
+=begin%>
+ <h2>Enter Your OTP</h2>
+<%= form_with url: check_otp_path, method: :post do |f| %>
+  <div class="form-group">
+    <%= f.label :otp, "OTP Code" %>
+    <%= f.text_field :otp, class: "form-control", required: true %>
+  </div>
+  <%= f.submit "Verify OTP", class: "btn btn-primary" %>
+<% end %> 
+<%
+=end%>
+
+
+
+
+<h2>Enter Your OTP</h2>
+<%= form_with url: check_otp_path, method: :post do |f| %>
+  <div class="form-group">
+    <%= f.label :otp, "OTP Code" %>
+    <%= f.text_field :otp, class: "form-control", required: true %>
+  </div>
+  <%= f.submit "Verify OTP", class: "btn btn-primary" %>
+<% end %>
