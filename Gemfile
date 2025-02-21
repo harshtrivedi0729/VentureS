@@ -65,3 +65,5 @@ end
 gem 'devise'
 gem 'letter_opener'
 gem 'rotp'
+
+# gem 'bootstrap', '~> 5.3.3'
