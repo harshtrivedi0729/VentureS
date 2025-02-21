@@ -1,0 +1,13 @@
+<!-- app/views/users/sessions/verify_otp.html.erb -->
+<h2>Verify OTP</h2>
+
+<%= form_with url: confirm_otp_path, method: :post do |form| %>
+  <div class="field">
+    <%= form.label :otp_code, 'Enter OTP' %>
+    <%= form.text_field :otp_code, autofocus: true %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit 'Verify' %>
+  </div>
+<% end %>

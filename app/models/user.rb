@@ -5,6 +5,12 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   validates :name, presence: true, length: { minimum: 3, maximum: 50 }
+  # validates :email, presence: true, length: { maximum: 255 },
+  # format: { with: URI::MailTo::EMAIL_REGEXP },
+  # uniqueness: { case_sensitive: false }
+  # validates :password, presence: true, length: { within: 8..40 }, confirmation: true
+  # has_secure_password
+  # validate :password_complexity
 
   before_create :generate_otp
 
@@ -13,7 +19,39 @@ class User < ApplicationRecord
     self.otp_sent_at = Time.current
   end
 
-  def otp_valid?
-    otp_sent_at && otp_sent_at > 10.minutes.ago
+  # def otp_valid?
+  #   otp_sent_at && otp_sent_at > 10.minutes.ago
+  # end
+
+  # Generate a new OTP and store its timestamp
+  # def generate_otp
+  #   self.otp_code = ROTP::TOTP.new(otp_secret).now
+  #   self.otp_sent_at = Time.current
+  # end
+
+  # Verify the provided OTP code
+  def authenticate_otp(otp_code)
+    return false if otp_code.blank? || otp_sent_at < 10.minutes.ago
+
+    #  ROTP::TOTP.new(otp_secret).verify(otp_code, drift_behind: 15)
+    puts "#{otp_code}  &&   "
+    return otp_code==self.otp_code
+
   end
+
+  private
+
+  # Generate a unique secret for OTP
+  def otp_secret
+    self[:otp_secret] ||= ROTP::Base32.random_base32
+  end
+
+
+  def password_complexity
+    return if password.blank? || password.match?(/\A(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{12,}\z/)
+
+    errors.add :password, 'must include at least one lowercase letter, one uppercase letter, one digit, and be at least 12 characters long.'
+  end
+
+
 end

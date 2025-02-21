@@ -13,8 +13,13 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
-  get 'verify_otp', to: 'otp#verify'
-  post 'check_otp', to: 'otp#check'
+  # OTP verification 
+  devise_scope :user do
+    get 'verify_otp', to: 'users/sessions#verify_otp'
+    post 'confirm_otp', to: 'users/sessions#confirm_otp'
+  end
+  # Dashboard route
+  # get 'dashboard', to: 'dashboard#index'
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

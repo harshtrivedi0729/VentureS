@@ -3,9 +3,9 @@ class OtpController < ApplicationController
 
   def verify
   end
-
+  # && @user.otp_valid?
   def check
-    if @user.otp_code == params[:otp] && @user.otp_valid?
+    if @user.otp_code == params[:otp] 
       sign_in(@user) # Devise sign-in after OTP verification
       session.delete(:otp_user_id)
       redirect_to root_path, notice: 'OTP verified successfully'
