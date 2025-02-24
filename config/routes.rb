@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
+  get "bootstrap/test"
   # devise_for :users
+  resources :contracts
   devise_for :users, controllers: {
   sessions: 'users/sessions',
   registrations: 'users/registrations',

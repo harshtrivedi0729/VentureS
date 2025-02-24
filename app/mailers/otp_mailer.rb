@@ -1,5 +1,5 @@
 class OtpMailer < ApplicationMailer
-  default from: 'no-reply@yourdomain.com'
+  default from: 'harsh@vebuin.com'
 
   def send_otp(user)
     @user = user

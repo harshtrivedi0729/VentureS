@@ -1,0 +1,30 @@
+/* Navbar Menu Items */
+.navbar-nav .nav-item-hover {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #333;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Hover Effects */
+.navbar-nav .nav-item-hover:hover {
+  background-color: rgba(0, 123, 255, 0.1);
+  color: #007bff;
+  border-radius: 5px;
+  transform: scale(1.05);
+}
+
+/* Logout Button */
+.navbar-nav .text-danger {
+  color: #dc3545 !important;
+}
+
+.navbar-nav .text-danger:hover {
+  background-color: rgba(220, 53, 69, 0.1);
+  color: #dc3545;
+}

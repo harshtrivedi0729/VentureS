@@ -1,0 +1,30 @@
+<%
+=begin%>
+ <h1><%= @contract.title %></h1>
+
+<p><%= @contract.description %></p>
+<p>Amount: <%= number_to_currency(@contract.amount) %></p>
+
+<%= link_to 'Edit', edit_contract_path(@contract), class: "btn btn-warning" %>
+<%= link_to 'Back', contracts_path, class: "btn btn-secondary" %> 
+<%
+=end%>
+
+
+
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h3><%= @contract.title %></h3>
+    </div>
+    <div class="card-body">
+      <p><strong>Description:</strong> <%= @contract.description %></p>
+      <p><strong>Amount:</strong> <%= number_to_currency(@contract.amount) %></p>
+    </div>
+    <div class="card-footer">
+      <%= link_to 'Edit', edit_contract_path(@contract), class: "btn btn-warning" %>
+      <%= link_to 'Back', contracts_path, class: "btn btn-secondary" %>
+      <%#= link_to "Delete", contract_path(contract), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "btn btn-danger" %>
+    </div>
+  </div>
+</div>

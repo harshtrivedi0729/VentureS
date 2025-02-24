@@ -34,7 +34,6 @@ class User < ApplicationRecord
     return false if otp_code.blank? || otp_sent_at < 10.minutes.ago
 
     #  ROTP::TOTP.new(otp_secret).verify(otp_code, drift_behind: 15)
-    puts "#{otp_code}  &&   "
     return otp_code==self.otp_code
 
   end
