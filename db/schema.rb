@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_02_24_102221) do
+ActiveRecord::Schema[8.0].define(version: 2025_02_25_113149) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -21,6 +21,20 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_24_102221) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "client_name"
+    t.decimal "remaining_amount", precision: 10, scale: 2, default: "0.0"
+    t.date "start_date"
+    t.date "end_date"
+    t.string "status"
+  end
+
+  create_table "invoices", force: :cascade do |t|
+    t.bigint "contract_id", null: false
+    t.decimal "amount", precision: 10, scale: 2, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.date "due_date", null: false
+    t.integer "status", default: 0, null: false
+    t.index ["contract_id"], name: "index_invoices_on_contract_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -39,4 +53,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_24_102221) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "invoices", "contracts"
 end

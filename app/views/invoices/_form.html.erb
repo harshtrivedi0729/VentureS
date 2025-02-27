@@ -1,0 +1,140 @@
+<div class="container mt-5">
+  <div class="card shadow-lg border-0 rounded-4">
+    <!-- Header -->
+    <div class="card-header bg-gradient text-white text-center py-3 rounded-top-4"
+      style="background: linear-gradient(135deg, #667eea, #764ba2);">
+      <h3 class="mb-0">
+        <i class="fas fa-file-invoice"></i>
+        <%= @invoice.new_record? ? "Create Invoice" : "Edit Invoice" %>
+      </h3>
+    </div>
+
+    <!-- Form -->
+    <div class="card-body p-4">
+      <%= form_with model: @invoice,
+                    url: @invoice.persisted? ? contract_invoice_path(@invoice.contract, @invoice) : contract_invoices_path(@invoice.contract || @contract),
+                    method: @invoice.persisted? ? :patch : :post,
+                    local: true, html: { class: "needs-validation" } do |f| %>
+      
+        <!-- Contract Selection -->
+        <% if @invoice.contract.nil? %>
+          <div class="mb-3">
+            <%= f.label :contract_id, "Select Contract", class: "form-label" %>
+            <%= f.collection_select :contract_id, Contract.all, :id, lambda { |contract| "#{contract.title} - #{number_to_currency(contract.amount)}" },
+                                    { prompt: "Choose a contract" }, class: "form-control" %>
+          </div>
+        <% else %>
+          <p><strong>Contract:</strong> <%= @invoice.contract.title %></p>
+        <% end %>
+
+        <!-- Contract Details -->
+        <% if @invoice.contract.present? %>
+          <div class="alert alert-info">
+            <p><strong>Contract Amount:</strong> <%= number_to_currency(@invoice.contract.amount) %></p>
+            <p><strong>Contract Status:</strong> <%= @invoice.contract.status.capitalize %></p>
+          </div>
+        <% end %>
+
+        <!-- Invoice Amount -->
+        <div class="mb-3">
+          <%= f.label :amount, "Invoice Amount", class: "form-label" %>
+          <%= f.number_field :amount, class: "form-control", required: true, step: "0.01" %>
+        </div>
+
+        <!-- Due Date -->
+        <div class="mb-3">
+          <%= f.label :due_date, "Due Date", class: "form-label" %>
+          <%= f.date_field :due_date, class: "form-control", required: true %>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="d-grid">
+          <%= f.submit @invoice.new_record? ? "Create Invoice" : "Update Invoice", class: "btn btn-success" %>
+        </div>
+
+      <% end %> 
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<%
+=begin%>
+ 
+
+<div class="container mt-5">
+  <div class="card shadow-lg border-0 rounded-4">
+    <!-- Header -->
+    <div class="card-header bg-gradient text-white text-center py-3 rounded-top-4" 
+         style="background: linear-gradient(135deg, #667eea, #764ba2);">
+      <h3 class="mb-0">
+        <i class="fas fa-file-invoice"></i> 
+        <%= @invoice.new_record? ? "Create Invoice" : "Edit Invoice" %>
+      </h3>
+    </div>
+
+    <!-- Form -->
+    <div class="card-body p-4">
+      <%= form_with model: @invoice, 
+                    url: @invoice.persisted? ? contract_invoice_path(@invoice.contract, @invoice) : contract_invoices_path(@invoice.contract || @contract), 
+                    method: @invoice.persisted? ? :patch : :post, 
+                    local: true, html: { class: "needs-validation" } do |f| %>
+
+        <!-- Contract Selection -->
+        <% if @invoice.contract.nil? %>
+          <div class="mb-3">
+            <%= f.label :contract_id, "Select Contract", class: "form-label" %>
+            <%= f.collection_select :contract_id, Contract.all, :id, lambda { |contract| "#{contract.title} - #{number_to_currency(contract.amount)}" }, 
+                                   { prompt: "Choose a contract" }, class: "form-control" %>
+          </div>
+        <% else %>
+          <p><strong>Contract:</strong> <%= @invoice.contract.title %></p>
+        <% end %>
+
+        <!-- Contract Details -->
+        <% if @invoice.contract.present? %>
+          <div class="alert alert-info">
+            <p><strong>Contract Amount:</strong> <%= number_to_currency(@invoice.contract.amount) %></p>
+            <p><strong>Contract Status:</strong> <%= @invoice.contract.status.capitalize %></p>
+          </div>
+        <% end %>
+
+        <!-- Invoice Amount -->
+        <div class="mb-3">
+          <%= f.label :amount, "Invoice Amount", class: "form-label" %>
+          <%= f.number_field :amount, class: "form-control", required: true, step: "0.01" %>
+        </div>
+
+        <!-- Due Date --> 
+<%
+=end%>
