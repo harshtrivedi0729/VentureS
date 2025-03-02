@@ -6,13 +6,13 @@
     <%= link_to 'New Contract', new_contract_path, class: "btn btn-success" %>
 
     <%= search_form_for @q, url: contracts_path, method: :get, class: "d-flex" do |f| %>
-      <div class="me-2">
-        <%= f.text_field :title_cont, placeholder: "Search by Title", class: "form-control" %>
-      </div>
-      <div class="me-2">
-        <%= f.text_field :description_cont, placeholder: "Search by Description", class: "form-control" %>
-      </div>
-      <%= f.submit "Search", class: "btn btn-primary" %>
+    <div class="me-2">
+      <%= f.text_field :title_cont, placeholder: "Search by Title", class: "form-control" %>
+    </div>
+    <div class="me-2">
+      <%= f.text_field :description_cont, placeholder: "Search by Description", class: "form-control" %>
+    </div>
+    <%= f.submit "Search", class: "btn btn-primary" %>
     <% end %>
   </div>
 
@@ -27,19 +27,26 @@
     </thead>
     <tbody>
       <% @contracts.each do |contract| %>
-        <tr id="contract-<%= contract.id %>">
-          <td><%= contract.title %></td>
-          <td><%= contract.description %></td>
-          <td><%= number_to_currency(contract.amount) %></td>
-          <td>
-            <%= link_to 'Show', contract, class: "btn btn-info btn-sm me-1" %>
-            <%= link_to 'Edit', edit_contract_path(contract), class: "btn btn-warning btn-sm me-1" %>
+      <tr id="contract-<%= contract.id %>">
+        <td><%= contract.title %></td>
+        <td><%= contract.description %></td>
+        <td><%= number_to_currency(contract.amount) %></td>
+        <td>
+          <%= link_to contract, class: "btn btn-info btn-sm me-1" do %>
+          <i class="fas fa-eye me-1"></i> View
+          <% end %>
 
-            <%= form_with model: contract, url: contract_path(contract), method: :delete, data: { confirm: "Are you sure?" }, class: "d-inline" do %>
-              <%= submit_tag "Delete", class: "btn btn-danger btn-sm" %>
-            <% end %>
-          </td>
-        </tr>
+          <%= link_to edit_contract_path(contract), class: "btn btn-warning btn-sm me-1" do %>
+          <i class="fas fa-edit me-1"></i> Edit
+          <% end %>
+
+          <%= form_with model: contract, url: contract_path(contract), method: :delete, data: { confirm: "Are you sure?" }, class: "d-inline" do %>
+          <button type="submit" class="btn btn-danger btn-sm">
+            <i class="fas fa-trash me-1"></i> Delete
+          </button>
+          <% end %>
+        </td>
+      </tr>
       <% end %>
     </tbody>
   </table>
@@ -48,12 +55,3 @@
     <%= paginate @contracts, class: "pagination" %>
   </div>
 </div>
-
-
-
-
-
-
-
-
-
