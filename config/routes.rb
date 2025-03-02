@@ -14,7 +14,7 @@ Rails.application.routes.draw do
 
 
   # Standalone invoices routes (for managing invoices outside contract context)
-  resources :invoices, only: [:index, :show, :new, :edit, :update, :destroy] do
+  resources :invoices, only: [:index, :show, :create, :new, :edit, :update, :destroy] do
     patch :mark_as_paid, on: :member
   end
 

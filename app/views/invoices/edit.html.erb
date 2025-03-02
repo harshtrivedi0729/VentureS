@@ -1,8 +1,112 @@
-<%# Edit Invoice Page - Styled with Bootstrap & Sneat Theme %>
+<%
+=begin%>
+ <%# Edit Invoice Page - Styled with Bootstrap & Sneat Theme %>
 
 <div class="card shadow-sm">
   <div class="card-header">
-    <h4>Edit Invoice</h4>
+    <h2>Edit Invoice</h4>
+  </div>
+
+  <div class="card-body">
+    <%= form_with model: @invoice, url: invoice_path(@invoice), method: :patch, local: true do |f| %>
+
+    <div class="mb-3">
+      <%= f.label :amount, class: "form-label" %>
+      <%= f.text_field :amount, class: "form-control", required: true %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :due_date, class: "form-label" %>
+      <%= f.date_field :due_date, class: "form-control", required: true %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :status, class: "form-label" %>
+      <%#= f.select :status, Invoice.statuses.keys.map { |s| [s.capitalize, s] }, {}, class: "form-select", required: true %>
+      <%= f.select :status, [["Pending", "pending"], ["Completed", "completed"], ["Canceled", "canceled"]], {}, class: "form-select", required: true %>
+
+    </div>
+
+    <div class="d-flex gap-2">
+      <%= f.submit "Update Invoice", class: "btn btn-primary" %>
+      <%#= link_to "Cancel", invoices_path, class: "btn btn-secondary" %>
+      <%#= link_to "Delete", invoice_path(invoice), method: :delete, data: { confirm: "Are you sure?" }, remote: true, class: "btn btn-danger" %>
+      <%#= link_to "Delete", invoice_path(@invoice), method: :delete, data: { confirm: "Are you sure?" }, remote: true, class: "btn btn-danger" %>
+      <%= link_to "Delete", invoice_path(@invoice), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+
+<%= link_to "Cancel", invoices_path, class: "btn btn-secondary" %>
+
+    </div>
+
+  </div>
+</div>
+
+<%#= f.submit "Update Invoice", class: "btn btn-primary" %>
+<%#= link_to "Cancel", invoices_path, class: "btn btn-secondary" %>
+<% end %>
+</div>
+</div> 
+<%
+=end%>
+
+
+
+<%= render "layouts/navbar" %>
+
+<div class="container d-flex align-items-center justify-content-center vh-100">
+  <div class="card shadow-lg border-0 rounded-4" style="width: 450px;">
+
+    <div class="card-header text-white text-center py-3 rounded-top-4" 
+         style="background: linear-gradient(135deg, #667eea, #764ba2);">
+      <h3 class="mb-0"><i class="fas fa-edit"></i> Edit Invoice</h3>
+    </div>
+
+    <div class="card-body p-4">
+      <%= form_with model: @invoice, url: invoice_path(@invoice), method: :patch, local: true do |f| %>
+
+        <!-- Amount Field -->
+        <div class="mb-3">
+          <%= f.label :amount, class: "fw-bold" %>
+          <div class="input-group">
+            <span class="input-group-text">$</span>
+            <%= f.number_field :amount, class: "form-control", required: true %>
+          </div>
+        </div>
+
+        <!-- Due Date Field -->
+        <div class="mb-3">
+          <%= f.label :due_date, class: "fw-bold" %>
+          <%= f.date_field :due_date, class: "form-control", required: true %>
+        </div>
+
+        <!-- Status Field -->
+        <div class="mb-3">
+          <%= f.label :status, class: "fw-bold" %>
+          <%= f.select :status, [['Pending', 'pending'], ['Paid', 'paid'], ['Overdue', 'overdue']], 
+                { prompt: "Select Status" }, class: "form-select" %>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-between">
+          <%= f.submit "Update Invoice", class: "btn btn-primary px-4 py-2 fw-bold" %>
+          <%= link_to "Delete", invoice_path(@invoice), method: :delete, 
+                data: { confirm: "Are you sure?" }, class: "btn btn-danger px-4 py-2" %>
+          <%= link_to "Cancel", invoices_path, class: "btn btn-secondary px-4 py-2" %>
+        </div>
+
+      <% end %>
+    </div>
+  </div>
+</div>
+
+
+<%
+=begin%>
+ <%= render "layouts/navbar" %>
+
+<div class="card shadow-sm">
+  <div class="card-header">
+    <h3 class="mb-0">Edit Invoice</h3>
   </div>
 
   <div class="card-body">
@@ -10,7 +114,10 @@
 
       <div class="mb-3">
         <%= f.label :amount, class: "form-label" %>
-        <%= f.text_field :amount, class: "form-control", required: true %>
+        <div class="input-group">
+          <span class="input-group-text">$</span>
+          <%= f.number_field :amount, class: "form-control", required: true %>
+        </div>
       </div>
 
       <div class="mb-3">
@@ -20,71 +127,15 @@
 
       <div class="mb-3">
         <%= f.label :status, class: "form-label" %>
-        <%= f.select :status, Invoice.statuses.keys.map { |s| [s.capitalize, s] }, {}, class: "form-select", required: true %>
+        <%= f.select :status, [["Pending", "pending"], ["Completed", "completed"], ["Canceled", "canceled"]], {}, class: "form-select", required: true %>
       </div>
 
       <div class="d-flex gap-2">
         <%= f.submit "Update Invoice", class: "btn btn-primary" %>
+        <%= link_to "Delete", invoice_path(@invoice), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
         <%= link_to "Cancel", invoices_path, class: "btn btn-secondary" %>
       </div>
 
-    <% end %>
-  </div>
-</div>
-
-
-
-
-
-
-<%
-=begin%>
- <%# Edit Invoice Page - Styled with Bootstrap & Sneat Theme %>
-
-<div class="card shadow-sm">
-  <div class="card-header">
-    <h4>Edit Invoice</h4>
-  </div>
-
-  <div class="card-body">
-    <%= form_with model: @invoice, url: invoice_path(@invoice), method: :patch, local: true do |f| %>
-    <div class="mb-3">
-      <%= f.label :amount, class: "form-label" %>
-      <%= f.text_field :amount, class: "form-control" %>
-    </div>
-
-    <div class="mb-3">
-      <%= f.label :due_date, class: "form-label" %>
-      <%= f.date_field :due_date, class: "form-control" %>
-    </div>
-
-    <div class="mb-3">
-      <%= f.label :status, class: "form-label" %>
-      <%#= f.select :status, Invoice.statuses.keys.map { |s| [s.capitalize, s] }, {}, class: "form-select" %>
-    </div>
-
-
-    <div class="mb-3">
-      <%= f.label :status, class: "form-label" %>
-      <%= f.select :status, [["Pending", "pending"], ["Completed", "completed"]], {}, class: "form-select" %>
-    </div>
-
-
-
-    <%
-=begin%>
-    <div class="mb-3">
-      <%= f.label :status, class: "form-label" %>
-      <%= f.select :status, Invoice.statuses.keys.map { |s| [s.capitalize, s] }, {}, class: "form-select" %>
-      <%#= f.label :status, class: "form-label" %>
-      <%#= f.select :status, Invoice::STATUS_ENUM.keys.map { |s| [s.capitalize, s] }, {}, class: "form-select" %>
-    </div>
-    <%
-=end%>
-
-
-    <%= f.submit "Update Invoice", class: "btn btn-primary" %>
-    <%= link_to "Cancel", invoices_path, class: "btn btn-secondary" %>
     <% end %>
   </div>
 </div> 

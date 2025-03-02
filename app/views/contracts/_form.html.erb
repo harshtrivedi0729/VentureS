@@ -1,4 +1,110 @@
-<div class="container mt-4">
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h3 class="mb-0"><%= @contract.new_record? ? "New Contract" : "Edit Contract" %></h3>
+      <i class="fas fa-file-contract fa-lg"></i>
+    </div>
+
+    <div class="card-body">
+      <% if @contract.errors.any? %>
+        <div class="alert alert-danger">
+          <h5><i class="fas fa-exclamation-circle"></i> Please fix the following errors:</h5>
+          <ul>
+            <% @contract.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%= form_with(model: @contract, local: true, class: "needs-validation", novalidate: true) do |f| %>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <%= f.label :title, "Contract Title", class: "form-label fw-bold" %>
+            <span class="text-danger">*</span>
+            <%= f.text_field :title, class: "form-control", placeholder: "Enter contract title", required: true %>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <%= f.label :client_name, "Client Name", class: "form-label fw-bold" %>
+            <span class="text-danger">*</span>
+            <%= f.text_field :client_name, class: "form-control", placeholder: "Enter client name", required: true %>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <%= f.label :amount, "Total Amount ($)", class: "form-label fw-bold" %>
+            <span class="text-danger">*</span>
+            <%= f.number_field :amount, class: "form-control", step: "0.01", placeholder: "Enter total contract amount", required: true %>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <%= f.label :remaining_amount, "Remaining Amount ($)", class: "form-label fw-bold" %>
+            <%= f.number_field :remaining_amount, class: "form-control", step: "0.01", value: @contract.remaining_amount, readonly: true %>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :description, "Description", class: "form-label fw-bold" %>
+          <span class="text-danger">*</span>
+          <%= f.text_area :description, class: "form-control", rows: 4, placeholder: "Enter contract description", required: true %>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <%= f.label :start_date, "Start Date", class: "form-label fw-bold" %>
+            <span class="text-danger">*</span>
+            <%= f.date_field :start_date, class: "form-control", required: true %>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <%= f.label :end_date, "End Date", class: "form-label fw-bold" %>
+            <span class="text-danger">*</span>
+            <%= f.date_field :end_date, class: "form-control", required: true %>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :status, "Contract Status", class: "form-label fw-bold" %>
+          <span class="text-danger">*</span>
+          <%= f.select :status, [["Active", "active"], ["Pending", "pending"], ["Completed", "completed"], ["Cancelled", "cancelled"]], 
+                { prompt: "Select contract status" }, class: "form-select", required: true %>
+        </div>
+
+        <div class="d-flex justify-content-between">
+          <%= f.submit @contract.new_record? ? "Create Contract" : "Update Contract", class: "btn btn-success" %>
+          <%= link_to 'Back', contracts_path, class: "btn btn-secondary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<%
+=begin%>
+ <div class="container mt-4">
   <div class="card shadow">
     <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
       <h3 class="mb-0"><%= @contract.new_record? ? "New Contract" : "Edit Contract" %></h3>
@@ -74,328 +180,6 @@
     </div>
   </div>
 </div>
-
-
-
-
-
-
-
-
-<%
-=begin%>
- <div class="container mt-4">
-  <div class="card shadow">
-    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-      <h3 class="mb-0"><%= @contract.new_record? ? "New Contract" : "Edit Contract" %></h3>
-      <i class="fas fa-file-contract fa-lg"></i> <!-- Contract Icon -->
-    </div>
-
-    <div class="card-body">
-      <!-- 🛑 Show Validation Errors -->
-      <% if @contract.errors.any? %>
-        <div class="alert alert-danger">
-          <h5><i class="fas fa-exclamation-circle"></i> Please fix the following errors:</h5>
-          <ul>
-            <% @contract.errors.full_messages.each do |message| %>
-              <li><%= message %></li>
-            <% end %>
-          </ul>
-        </div>
-      <% end %>
-
-      <%= form_with(model: @contract, local: true, class: "needs-validation") do |f| %>
-        <!-- Title Field -->
-        <div class="mb-3">
-          <%= f.label :title, "Contract Title", class: "form-label fw-bold" %>
-          <span class="text-danger">*</span>
-          <%= f.text_field :title, class: "form-control", placeholder: "Enter contract title", required: true %>
-        </div>
-
-        <!-- Description Field -->
-        <div class="mb-3">
-          <%= f.label :description, "Description", class: "form-label fw-bold" %>
-          <span class="text-danger">*</span>
-          <%= f.text_area :description, class: "form-control", rows: 4, placeholder: "Enter contract description", required: true %>
-        </div>
-
-        <!-- Client Name -->
-        <div class="mb-3">
-          <%= f.label :client_name, "Client Name", class: "form-label fw-bold" %>
-          <span class="text-danger">*</span>
-          <%= f.text_field :client_name, class: "form-control", placeholder: "Enter client name", required: true %>
-        </div>
-
-        <!-- Contract Amount -->
-        <div class="mb-3">
-          <%= f.label :amount, "Total Amount ($)", class: "form-label fw-bold" %>
-          <span class="text-danger">*</span>
-          <%= f.number_field :amount, class: "form-control", step: "0.01", placeholder: "Enter total contract amount", required: true %>
-        </div>
-
-        <!-- Remaining Amount (Readonly, Auto-calculated) -->
-        <div class="mb-3">
-          <%= f.label :remaining_amount, "Remaining Amount ($)", class: "form-label fw-bold" %>
-          <span class="text-danger">*</span>
-          <%= f.number_field :remaining_amount, class: "form-control", step: "0.01", value: @contract.remaining_amount, readonly: true %>
-        </div>
-
-        <!-- Start Date -->
-        <div class="mb-3">
-          <%= f.label :start_date, "Start Date", class: "form-label fw-bold" %>
-          <span class="text-danger">*</span>
-          <%= f.date_field :start_date, class: "form-control", required: true %>
-        </div>
-
-        <!-- End Date -->
-        <div class="mb-3">
-          <%= f.label :end_date, "End Date", class: "form-label fw-bold" %>
-          <span class="text-danger">*</span>
-          <%= f.date_field :end_date, class: "form-control", required: true %>
-        </div>
-
-        <!-- Status Dropdown -->
-        <div class="mb-3">
-          <%= f.label :status, "Contract Status", class: "form-label fw-bold" %>
-          <span class="text-danger">*</span>
-          <%= f.select :status, [["Active", "active"], ["Pending", "pending"], ["Completed", "completed"], ["Cancelled", "cancelled"]], 
-                { prompt: "Select contract status" }, class: "form-select", required: true %>
-        </div>
-
-        <!-- Submit & Back Buttons -->
-        <div class="d-flex justify-content-between">
-          <%= f.submit @contract.new_record? ? "Create Contract" : "Update Contract", class: "btn btn-success" %>
-          <%= link_to 'Back', contracts_path, class: "btn btn-secondary" %>
-        </div>
-      <% end %>
-    </div>
-  </div>
-</div>
  
-<%
-=end%>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<%
-=begin%>
- <div class="container mt-4">
-  <div class="card shadow">
-    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-      <h3 class="mb-0"><%= @contract.new_record? ? "New Contract" : "Edit Contract" %></h3>
-      <i class="fas fa-file-contract fa-lg"></i> <!-- Contract Icon -->
-    </div>
-
-    <div class="card-body">
-      <!-- 🛑 Show Validation Errors -->
-      <% if @contract.errors.any? %>
-        <div class="alert alert-danger">
-          <h5><i class="fas fa-exclamation-circle"></i> Please fix the following errors:</h5>
-          <ul>
-            <% @contract.errors.full_messages.each do |message| %>
-              <li><%= message %></li>
-            <% end %>
-          </ul>
-        </div>
-      <% end %>
-
-      <%= form_with(model: @contract, local: true, class: "needs-validation") do |f| %>
-        <!-- Title Field -->
-        <div class="mb-3">
-          <%= f.label :title, "Contract Title", class: "form-label fw-bold" %>
-          <span class="text-danger">*</span>
-          <%= f.text_field :title, class: "form-control", placeholder: "Enter contract title", required: true %>
-        </div>
-
-        <!-- Description Field -->
-        <div class="mb-3">
-          <%= f.label :description, "Description", class: "form-label fw-bold" %>
-          <span class="text-danger">*</span>
-          <%= f.text_area :description, class: "form-control", rows: 4, placeholder: "Enter contract description", required: true %>
-        </div>
-
-        <!-- Client Name -->
-        <div class="mb-3">
-          <%= f.label :client_name, "Client Name", class: "form-label fw-bold" %>
-          <span class="text-danger">*</span>
-          <%= f.text_field :client_name, class: "form-control", placeholder: "Enter client name", required: true %>
-        </div>
-
-        <!-- Contract Amount -->
-        <div class="mb-3">
-          <%= f.label :amount, "Total Amount ($)", class: "form-label fw-bold" %>
-          <span class="text-danger">*</span>
-          <%= f.number_field :amount, class: "form-control", step: "0.01", placeholder: "Enter total contract amount", required: true %>
-        </div>
-
-        <!-- Remaining Amount (Readonly, Auto-calculated) -->
-        <div class="mb-3">
-          <%= f.label :remaining_amount, "Remaining Amount ($)", class: "form-label fw-bold" %>
-          <span class="text-danger">*</span>
-          <%= f.number_field :remaining_amount, class: "form-control", step: "0.01", value: @contract.remaining_amount, readonly: true %>
-        </div>
-
-        <!-- Start Date -->
-        <div class="mb-3">
-          <%= f.label :start_date, "Start Date", class: "form-label fw-bold" %>
-          <span class="text-danger">*</span>
-          <%= f.date_field :start_date, class: "form-control", required: true %>
-        </div>
-
-        <!-- End Date -->
-        <div class="mb-3">
-          <%= f.label :end_date, "End Date", class: "form-label fw-bold" %>
-          <span class="text-danger">*</span>
-          <%= f.date_field :end_date, class: "form-control", required: true %>
-        </div>
-
-        <!-- Status Dropdown -->
-        <div class="mb-3">
-          <%= f.label :status, "Contract Status", class: "form-label fw-bold" %>
-          <span class="text-danger">*</span>
-          <%= f.select :status, [["Active", "active"], ["Pending", "pending"], ["Completed", "completed"], ["Cancelled", "cancelled"]], 
-                { prompt: "Select contract status" }, class: "form-select", required: true %>
-        </div>
-
-        <!-- Submit & Back Buttons -->
-        <div class="d-flex justify-content-between">
-          <%= f.submit @contract.new_record? ? "Create Contract" : "Update Contract", class: "btn btn-success" %>
-          <%= link_to 'Back', contracts_path, class: "btn btn-secondary" %>
-        </div>
-      <% end %>
-    </div>
-  </div>
-</div> 
-<%
-=end%>
-
-
-
-
-
-
-
-
-
-<%
-=begin%>
- <%= form_with(model: @contract) do |f| %>
-  <div class="field">
-    <%= f.label :title %>
-    <%= f.text_field :title %>
-  </div>
-
-  <div class="field">
-    <%= f.label :description %>
-    <%= f.text_area :description %>
-  </div>
-
-  <div class="field">
-    <%= f.label :amount %>
-    <%= f.number_field :amount, step: "0.01" %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit %>
-  </div>
-<% end %> 
-<%
-=end%>
-
-
-
-<%
-=begin%>
- <div class="container mt-4">
-  <div class="card shadow">
-    <div class="card-header bg-success text-white">
-      <h3><%= @contract.new_record? ? "New Contract" : "Edit Contract" %></h3>
-    </div>
-    <div class="card-body">
-      <%= form_with(model: @contract, class: "needs-validation") do |f| %>
-        <div class="mb-3">
-          <%= f.label :title, class: "form-label" %>
-          <%= f.text_field :title, class: "form-control", required: true %>
-        </div>
-
-        <div class="mb-3">
-          <%= f.label :description, class: "form-label" %>
-          <%= f.text_area :description, class: "form-control", rows: 4 %>
-        </div>
-
-        <div class="mb-3">
-          <%= f.label :amount, class: "form-label" %>
-          <%= f.number_field :amount, class: "form-control", step: "0.01" %>
-        </div>
-
-        <div class="d-flex justify-content-between">
-          <%= f.submit "Save", class: "btn btn-success" %>
-          <%= link_to 'Back', contracts_path, class: "btn btn-secondary" %>
-        </div>
-      <% end %>
-    </div>
-  </div>
-</div> 
-<%
-=end%>
-
-
-<%
-=begin%>
- <div class="container mt-4">
-  <div class="card shadow">
-    <div class="card-header bg-success text-white">
-      <h3><%= @contract.new_record? ? "New Contract" : "Edit Contract" %></h3>
-    </div>
-    <div class="card-body">
-      
-      <!-- 🛑 Show Error Messages Here -->
-      <% if @contract.errors.any? %>
-        <div class="alert alert-danger">
-          <ul>
-            <% @contract.errors.full_messages.each do |message| %>
-              <li><%= message %></li>
-            <% end %>
-          </ul>
-        </div>
-      <% end %>
-      
-      <%= form_with(model: @contract, class: "needs-validation") do |f| %>
-        <div class="mb-3">
-          <%= f.label :title, class: "form-label" %>
-          <%= f.text_field :title, class: "form-control", required: true %>
-        </div>
-
-        <div class="mb-3">
-          <%= f.label :description, class: "form-label" %>
-          <%= f.text_area :description, class: "form-control", rows: 4 %>
-        </div>
-
-        <div class="mb-3">
-          <%= f.label :amount, class: "form-label" %>
-          <%= f.number_field :amount, class: "form-control", step: "0.01" %>
-        </div>
-
-        <div class="d-flex justify-content-between">
-          <%= f.submit "Save", class: "btn btn-success" %>
-          <%= link_to 'Back', contracts_path, class: "btn btn-secondary" %>
-        </div>
-      <% end %>
-    </div>
-  </div>
-</div> 
 <%
 =end%>

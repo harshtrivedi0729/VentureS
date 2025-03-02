@@ -58,28 +58,57 @@ class InvoicesController < ApplicationController
   # end
 
   # ✅ Create a new invoice
+
   def create
+    @contract = Contract.find_by(id: params[:invoice][:contract_id])
+  
+    if @contract.nil?
+      redirect_to contracts_path, alert: "Contract not found."
+      return
+    end
+  
     if @contract.status != "active"
       redirect_to contracts_path, alert: "Invoices can only be created for active contracts."
       return
     end
-
-    @invoice = @contract.invoices.new(invoice_params)
+  
+    @invoice = @contract.invoices.build(invoice_params)
+  
     if @invoice.save
-      @contract.update_status_if_fully_paid
-      redirect_to contract_path(@contract), notice: "Invoice created successfully."
+      redirect_to invoices_path, notice: "Invoice created successfully."
     else
-      flash.now[:alert] = "Failed to create invoice. Please fix the errors."
       render :new, status: :unprocessable_entity
     end
   end
+  
+
+
+  # def create
+  #   if @contract.status != "active"
+  #     redirect_to contracts_path, alert: "Invoices can only be created for active contracts."
+  #     return
+  #   end
+
+  #   @invoice = @contract.invoices.new(invoice_params)
+  #   if @invoice.save
+  #     @contract.update_status_if_fully_paid
+  #     redirect_to contract_path(@contract), notice: "Invoice created successfully."
+  #   else
+  #     flash.now[:alert] = "Failed to create invoice. Please fix the errors."
+  #     render :new, status: :unprocessable_entity
+  #   end
+  # end
 
   # ✅ Render edit form for an invoice
   def edit
+    # @invoice = Invoice.find(params[:id]) # Fetch the invoice
   end
 
   # ✅ Update an invoice
   def update
+    @invoice = Invoice.find(params[:id])
+    @contract = @invoice.contract  # Ensure @contract is assigned
+  
     if @invoice.update(invoice_params)
       redirect_to contract_path(@contract), notice: "Invoice updated successfully."
     else
@@ -89,12 +118,41 @@ class InvoicesController < ApplicationController
 
   # ✅ Delete an invoice
   def destroy
-    if @invoice.destroy
-      redirect_to contract_path(@contract), notice: "Invoice deleted successfully."
-    else
-      redirect_to contract_path(@contract), alert: "Failed to delete invoice."
+    @invoice = Invoice.find(params[:id])
+    @contract = @invoice.contract
+  
+    if @invoice.status != "paid"
+      @contract.remaining_amount += @invoice.amount
+      @contract.save!
     end
+
+    if @invoice.destroy
+      redirect_to request.referer || contract_path(contract), notice: "Invoice deleted successfully."
+    else
+      redirect_to request.referer || contract_path(contract), alert: "Failed to delete invoice."
+    end
+
+    # if @invoice.destroy
+    #   redirect_to contract_path(@invoice.contract), notice: "Invoice deleted successfully."
+    # else
+    #   redirect_to contract_path(@invoice.contract), alert: "Failed to delete invoice."
+    # end
+  
+  
+    # if @invoice.destroy
+    #   redirect_to contract_path(@contract), notice: "Invoice deleted successfully."
+    # else
+    #   redirect_to contract_path(@contract), alert: "Failed to delete invoice."
+    # end
   end
+  
+  # def destroy
+  #   if @invoice.destroy
+  #     redirect_to contract_path(@contract), notice: "Invoice deleted successfully."
+  #   else
+  #     redirect_to contract_path(@contract), alert: "Failed to delete invoice."
+  #   end
+  # end
 
 
   # ✅ Mark invoice as paid
@@ -115,47 +173,9 @@ class InvoicesController < ApplicationController
   end
   
 
-  # def mark_as_paid
-  #   @invoice = Invoice.find(params[:id])   # Find the invoice
-    
-  #   if @invoice.status == "pending"
-  #     if @invoice.update(status: "completed")
-  #       flash[:success] = "Invoice marked as completed successfully."
-  #     else
-  #       flash[:error] = "Something went wrong. Please try again."
-  #     end
-  #   else
-  #     flash[:alert] = "Invoice is already completed."
-  #   end
+ 
   
-  #   redirect_to invoice_path(@invoice) # ✅ Redirects to /invoices/:id
-  # end
   
-  # def mark_as_paid
-  #   if @invoice.status == "pending"
-  #     if @invoice.update(status: "completed")
-  #       flash[:success] = "Invoice marked as completed successfully."
-  #     else
-  #       flash[:error] = "Something went wrong. Please try again."
-  #     end
-  #   else
-  #     flash[:alert] = "Invoice is already completed."
-  #   end
-  #   redirect_to invoice_path(@invoice) # ✅ Redirects to /invoices/:id
-  # end
-  
-  # def mark_as_paid
-  #   @invoice = Invoice.find(params[:id])   # Find the invoice
-  #   @contract = @invoice.contract          # Get the related contract
-  
-  #   if @invoice.status == "pending"
-  #     @invoice.update(status: "completed")
-  #     flash[:success] = "Invoice marked as completed successfully."
-  #   else
-  #     flash[:error] = "Invoice is already completed."
-  #   end
-  #   redirect_to contract_path(@contract, @invoice)
-  # end
 
   private
 
@@ -191,329 +211,3 @@ end
 
 
 
-
-
-
-# -----------------------------------------------------------------------------------------------------------------------------------
-
-
-
-
-# class InvoicesController < ApplicationController
-#   before_action :set_contract,only: [:new, :create]
-#   before_action :set_invoice, only: [:update_status]
-
-#   def new
-#     if @contract.status != "active"
-#       redirect_to contracts_path, alert: "You can only add invoices to active contracts."
-#     end
-#     @invoice = @contract.invoices.new
-#     # @invoice = @contract.invoices.build
-#   end
-
-#   def create
-#     @contract = Contract.find(params[:contract_id])
-#     @invoice = @contract.invoices.new(invoice_params)
-  
-#     if @invoice.save
-#       redirect_to contract_path(@contract), notice: "Invoice created successfully."
-#     else
-#       flash.now[:alert] = "Failed to create invoice. Please fix the errors."
-#       render :new, status: :unprocessable_entity
-#     end
-#   end
-
-#   def update_status
-#     if @invoice.update(status: "completed")
-#       check_contract_status
-#       redirect_to contract_path(@contract), notice: "Invoice marked as completed."
-#     else
-#       redirect_to contract_path(@contract), alert: "Failed to update invoice status."
-#     end
-#   end
-
-#   # def create
-#   #   # @contract = Contract.find(params[:contract_id])
-#   #   @invoice = @contract.invoices.new(invoice_params)
-    
-#   #   if @contract.status != "active"
-#   #     redirect_to contracts_path, alert: "You can only add invoices to active contracts."
-#   #     return
-#   #   end
-
-#   #   if @invoice.save
-#   #     @contract.update_status_if_fully_paid  # Check if contract should be marked as completed
-#   #     redirect_to contract_path(@contract), notice: "Invoice created successfully."
-#   #   else
-#   #     render :new
-#   #   end
-#   #   # @invoice = @contract.invoices.build(invoice_params)
-    
-#   #   # if @invoice.save
-#   #   #   redirect_to @contract, notice: "Invoice successfully created."
-#   #   # else
-#   #   #   render :new, status: :unprocessable_entity
-#   #   # end
-#   # end
-
-#   private
-
-#   def set_contract
-#     @contract = Contract.find(params[:contract_id])
-#   end
-
-#   def set_invoice
-#     @invoice = @contract.invoices.find(params[:id])
-#   end
-
-#   def invoice_params
-#     params.require(:invoice).permit(:amount, :due_date, :status)
-#   end
-
-#   def check_contract_status
-#     if @contract.invoices.all? { |invoice| invoice.status == "completed" }
-#       @contract.update(status: "completed")
-#     end
-#   end
-# end
-
-
-
-
-
-
-
-
-
-# -------------------------------------------------------------------------------------------------------
-
-
-
-
-
-# class InvoicesController < ApplicationController
-#   # before_action :set_contract, only: [:index, :new, :create]
-#   before_action :set_contract, only: [:create, :show, :edit, :update, :destroy]
-#   before_action :set_invoice, only: [:show, :edit, :update, :destroy, :mark_as_paid]
-
-#   # ✅ List all invoices (If accessed independently) or invoices under a contract
-#   def index
-#     if params[:contract_id]  # If nested under a contract
-#     if @contract 
-#       @invoices = @contract.invoices.order(created_at: :desc).page(params[:page]).per(5)
-#     else  # If accessed directly (e.g., /invoices)
-#       @invoices = Invoice.includes(:contract).order(created_at: :desc).page(params[:page]).per(5)
-#     end
-#   end
-
-#   # ✅ Show a single invoice
-#   def show
-#     @contract = @invoice.contract
-#   end
-
-#   # ✅ Render form for new invoice (Only under a contract)
-#   def new
-#     if @contract.status != "active"
-#       redirect_to contracts_path, alert: "Invoices can only be created for active contracts."
-#       return
-#     end
-#     @invoice = @contract.invoices.new
-#   end
-
-#   # ✅ Create a new invoice (Only under a contract)
-#   def create
-#     @invoice = @contract.invoices.new(invoice_params)
-
-#     if @contract.status != "active"
-#       redirect_to contracts_path, alert: "Invoices can only be created for active contracts."
-#       return
-#     end
-
-#     if @invoice.save
-#       @contract.update_status_if_fully_paid
-#       redirect_to contract_path(@contract), notice: "Invoice created successfully."
-#     else
-#       flash.now[:alert] = "Failed to create invoice. Please fix the errors."
-#       render :new, status: :unprocessable_entity
-#     end
-#   end
-
-#   # ✅ Render form for editing an invoice
-#   def edit
-#   end
-
-#   # ✅ Update invoice details
-#   def update
-#     if @invoice.update(invoice_params)
-#       redirect_to invoices_path, notice: "Invoice updated successfully."
-#     else
-#       render :edit, status: :unprocessable_entity
-#     end
-#   end
-
-#   # ✅ Delete an invoice
-#   def destroy
-#     @invoice.destroy
-#     redirect_to invoices_path, notice: "Invoice deleted successfully."
-#   end
-
-#   # ✅ Mark invoice as paid
-#   def mark_as_paid
-#     if @invoice.status == "pending"
-#       @invoice.update(status: "completed")
-#       flash[:success] = "Invoice marked as completed successfully."
-#     else
-#       flash[:error] = "Invoice is already completed."
-#     end
-#     redirect_to request.referrer || invoices_path
-#   end
-
-#   private
-
-#   # def set_contract
-#   #   # @contract = Contract.find(params[:contract_id]) if params[:contract_id]
-#   #   @contract = Contract.find_by(id: params[:contract_id]) if params[:contract_id].present?
-#   # end
-
-#   def set_contract
-#     @contract = Contract.find(params[:contract_id])
-#   rescue ActiveRecord::RecordNotFound
-#     flash[:alert] = "Contract not found."
-#     redirect_to contracts_path
-#   end
-
-#   def set_invoice
-#     @invoice = Invoice.find(params[:id])
-#   end
-
-#   def invoice_params
-#     params.require(:invoice).permit(:amount, :due_date, :status, :contract_id)
-#   end
-# end
-
-# end
-
-
-
-# ---------------------------------------------------------------------------------------------------------------------
-
-
-
-
-
-
-# class InvoicesController < ApplicationController
-#   before_action :set_contract, only: [ :new, :create]
-#   # before_action :set_invoice, only: [:update_status]
-#   before_action :set_invoice, only: [:show, :edit, :mark_as_paid]
-
-#   # def new
-#   #   @invoice = @contract.invoices.build
-#   # end
-
-
-#   def index
-#     if @contract 
-#       @invoices = @contract.invoices.order(created_at: :desc).page(params[:page]).per(5)
-#     else  # If accessed directly (e.g., /invoices)
-#       @invoices = Invoice.includes(:contract).order(created_at: :desc).page(params[:page]).per(5)
-#     end
-#   end
-
-#   def new
-#     @contract = Contract.find_by(id: params[:contract_id])
-
-#     if @contract.nil?
-#       redirect_to contracts_path, alert: "Contract not found." and return
-#     end
-
-#     if @contract.status != "active"
-#       redirect_to contracts_path, alert: "Invoices can only be created for active contracts."
-#     end
-#     @invoice = @contract.invoices.new
-#   end
-
-
-#   # def create
-#   #   @invoice = @contract.invoices.build(invoice_params)
-    
-#   #   if @invoice.save
-#   #     redirect_to @contract, notice: "Invoice successfully created."
-#   #   else
-#   #     render :new, status: :unprocessable_entity
-#   #   end
-#   # end
-
-#   def create
-#     @invoice = @contract.invoices.new(invoice_params)
-
-#     # Restrict invoice creation for inactive contracts
-#     # if @contract.status != "active"
-#       redirect_to contracts_path, alert: "Invoices can only be created for active contracts."
-#       return
-#     # end
-
-#     if @invoice.save
-#       @contract.update_status_if_fully_paid  # Check if contract should be marked as completed
-#       redirect_to contract_path(@contract), notice: "Invoice created successfully."
-#     else
-#       flash.now[:alert] = "Failed to create invoice. Please fix the errors."
-#       render :new, status: :unprocessable_entity
-#     end
-#   end
-
-#   def show
-#     @contract = Contract.find(params[:contract_id])
-#     @invoice = @contract.invoices.find(params[:id])
-#   end
-
-#   def update_status
-#     if @invoice.update(status: "completed")
-#       check_contract_status
-#       redirect_to contract_path(@contract), notice: "Invoice marked as completed."
-#     else
-#       redirect_to contract_path(@contract), alert: "Failed to update invoice status."
-#     end
-#   end
-
-#   def mark_as_paid
-#     if @invoice.status == "pending"
-#       @invoice.update(status: "completed")
-#       # check_contract_status
-#       flash[:success] = "Invoice marked as completed successfully."
-#     else
-#       flash[:error] = "Invoice is already completed."
-#     end
-#     redirect_to contract_invoice_path(@invoice.contract, @invoice)
-#   end
-  
-
-#   private
-
-#   # def set_contract
-#   #   @contract = Contract.find(params[:contract_id])
-#   # end
-
-#   def set_contract
-#     if params[:contract_id].present?
-#       @contract = Contract.find(params[:contract_id])
-#     else
-#       redirect_to contracts_path, alert: "Contract not found"
-#     end
-#   end
-
-#   def invoice_params
-#     params.require(:invoice).permit(:amount, :due_date, :status)
-#   end
-
-#   def set_invoice
-#     # @invoice = @contract.invoices.find(params[:id])
-#     @invoice = Invoice.find(params[:id])
-#   end
-
-#   def check_contract_status
-#     if @contract.invoices.all? { |invoice| invoice.status == "completed" }
-#       @contract.update(status: "completed")
-#     end
-#   end
-# end

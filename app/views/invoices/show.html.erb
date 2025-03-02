@@ -1,52 +1,139 @@
-<div class="container mt-5">
-  <div class="card shadow-lg border-0 rounded-4">
-    <!-- Header -->
-    <div class="card-header text-white text-center py-4 rounded-top-4" 
-         style="background: linear-gradient(135deg, #667eea, #764ba2);">
-      <h3 class="mb-0">
-        <i class="fas fa-file-invoice-dollar"></i> Invoice Details
-      </h3>
-    </div>
+ <%
+=begin%>
+ <%= render "layouts/navbar" %>
 
-    <!-- Card Body -->
-    <div class="card-body p-5">
-      <div class="row">
-        <div class="col-md-6">
-          <p><strong>Invoice ID:</strong> <span class="text-primary">#<%= @invoice.id %></span></p>
-          <p><strong>Contract:</strong> <%= link_to @invoice.contract.title, contract_path(@invoice.contract), class: "text-decoration-none fw-bold text-dark" %></p>
-          <p><strong>Amount:</strong> <span class="fw-bold text-success">$<%= @invoice.amount %></span></p>
-        </div>
-        <div class="col-md-6">
-          <p><strong>Due Date:</strong> 
-            <span class="badge bg-info text-white">
-              <%= @invoice.due_date.strftime('%B %d, %Y') if @invoice.due_date %>
-            </span>
-          </p>
-          <!-- Status -->
-          <p><strong>Status:</strong> 
-            <span class="badge 
+
+ <!-- Sidebar -->
+ <div class="col-md-2">
+   <%= render "layouts/sidebar" %>
+ </div>
+
+
+ <div class="container mt-5">
+   <div class="card shadow-lg border-0 rounded-4">
+     <!-- Header -->
+     <div class="card-header text-white text-center py-4 rounded-top-4" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+       <h3 class="mb-0">
+         <i class="fas fa-file-invoice-dollar"></i> Invoice Details
+       </h3>
+     </div>
+
+     <!-- Card Body -->
+     <div class="card-body p-5">
+       <div class="row">
+         <div class="col-md-6">
+           <p><strong>Invoice ID:</strong> <span class="text-primary">#<%= @invoice.id %></span></p>
+           <p><strong>Contract:</strong> <%= link_to @invoice.contract.title, contract_path(@invoice.contract), class: "text-decoration-none fw-bold text-dark" %></p>
+           <p><strong>Amount:</strong> <span class="fw-bold text-success">$<%= @invoice.amount %></span></p>
+         </div>
+         <div class="col-md-6">
+           <p><strong>Due Date:</strong>
+             <span class="badge bg-info text-white">
+               <%= @invoice.due_date.strftime('%B %d, %Y') if @invoice.due_date %>
+             </span>
+           </p>
+           <!-- Status -->
+           <p><strong>Status:</strong>
+             <span class="badge 
               <%= @invoice.status.to_i == 0 ? 'bg-warning' : @invoice.status.to_i == 1 ? 'bg-success' : 'bg-danger' %>">
-              <%= Invoice::STATUSES[@invoice.status.to_i] %>
-            </span>
-          </p>
-        </div>
-      </div>
+               <%= Invoice::STATUSES[@invoice.status.to_i] %>
+             </span>
+           </p>
+         </div>
+       </div>
 
-      <!-- Action Buttons -->
-      <div class="text-center mt-4">
-        <% if @invoice.status.to_i == 0 %>
-          <%= button_to "Mark as Paid", mark_as_paid_invoice_path(@invoice), 
+       <!-- Action Buttons -->
+       <div class="text-center mt-4">
+         <% if @invoice.status.to_i == 0 %>
+         <%= button_to "Mark as Paid", mark_as_paid_invoice_path(@invoice), 
                         method: :patch, class: "btn btn-success px-4 py-2 fw-bold", 
                         data: { confirm: "Are you sure you want to mark this invoice as paid?" } %>
-        <% else %>
-          <span class="badge bg-success px-3 py-2 fs-6">Paid</span>
-        <% end %>
-      </div>
+         <% else %>
+         <span class="badge bg-success px-3 py-2 fs-6">Paid</span>
+         <% end %>
+       </div>
 
-      <!-- Back Button -->
-      <div class="text-center mt-4">
-        <%= link_to "Back to Contract", contract_path(@invoice.contract), 
+       <!-- Back Button -->
+       <div class="text-center mt-4">
+         <%= link_to "Back to Contract", contract_path(@invoice.contract), 
                     class: "btn btn-secondary px-4 py-2 fw-bold" %>
+       </div>
+     </div>
+   </div>
+ </div> 
+<%
+=end%>
+
+
+
+
+<%= render "layouts/navbar" %>
+
+<div class="d-flex">
+  <!-- Sidebar -->
+  <div class="col-md-2">
+    <%= render "layouts/sidebar" %>
+  </div>
+
+  <!-- Main Content -->
+  <div class="col-md-12 d-flex justify-content-center align-items-center" style="min-height: 90vh;">
+    <div class="container mt-1">
+      <div class="card shadow-lg border-0 rounded-4" style="max-width: 500px;">
+        <!-- Header -->
+        <div class="card-header text-white text-center py-6 rounded-top-4"
+             style="background: linear-gradient(135deg, #667eea, #764ba2);">
+          <h3 class="mb-0">
+            <i class="fas fa-file-invoice-dollar"></i> Invoice Details
+          </h3>
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body p-10">
+          <div class="row">
+            <div class="col-md-6">
+              <p><strong>Invoice ID:</strong> <span class="text-primary">#<%= @invoice.id %></span></p>
+              <p><strong>Contract:</strong> 
+                <%= link_to @invoice.contract.title, contract_path(@invoice.contract), 
+                  class: "text-decoration-none fw-bold text-dark" %>
+              </p>
+              <p><strong>Amount:</strong> 
+                <span class="fw-bold text-success">$<%= @invoice.amount %></span>
+              </p>
+            </div>
+            <div class="col-md-6">
+              <p><strong>Due Date:</strong> 
+                <span class="badge bg-info text-white">
+                  <%= @invoice.due_date.strftime('%B %d, %Y') if @invoice.due_date %>
+                </span>
+              </p>
+              <!-- Status -->
+              <p><strong>Status:</strong> 
+                <span class="badge 
+                  <%= @invoice.status.to_i == 0 ? 'bg-warning' : 
+                     @invoice.status.to_i == 1 ? 'bg-success' : 'bg-danger' %>">
+                  <%= Invoice::STATUSES[@invoice.status.to_i] %>
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="text-center mt-10">
+            <% if @invoice.status.to_i == 0 %>
+              <%= button_to "Mark as Paid", mark_as_paid_invoice_path(@invoice), 
+                             method: :patch, class: "btn btn-success px-4 py-2 fw-bold rounded-pill shadow-sm", 
+                             data: { confirm: "Are you sure you want to mark this invoice as paid?" } %>
+            <% else %>
+              <span class="badge bg-success px-3 py-2 fs-6">Paid</span>
+            <% end %>
+          </div>
+
+          <!-- Back Button -->
+          <div class="text-center mt-4">
+            <%= link_to "Back to Contract", contract_path(@invoice.contract), 
+                       class: "btn btn-secondary px-4 py-2 fw-bold rounded-pill shadow-sm" %>
+          </div>
+        </div>
       </div>
     </div>
   </div>

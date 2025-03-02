@@ -45,7 +45,47 @@ body {
   color: white;
 }
 
+body {
+  margin: 0;
+  padding: 0;
+}
 
+.layout-page {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+}
+
+.layout-navbar {
+  width: calc(100% - 250px);
+}
+
+.layout-page {
+  margin-top: 70px; /* Prevents content from being hidden under the navbar */
+}
+
+.main-content {
+  display: flex;
+  justify-content: center;  /* Centers horizontally */
+  align-items: center;  /* Centers vertically */
+  flex-wrap: wrap;  /* Wraps if too wide */
+  min-height: calc(100vh - 100px); /* Adjust height dynamically */
+  padding: 20px;
+}
+
+.form-container {
+  margin-top: 80px; /* Adjust based on navbar height */
+  padding: 20px;
+  background-color: #f8f9fa; /* Light background for better contrast */
+  border-radius: 8px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+
+.form-container {
+  min-height: 100vh; /* Ensures form is fully visible */
+  overflow-y: auto; /* Enables scrolling if content is long */
+  padding-bottom: 50px; /* Prevents content from getting cut off */
+}
 
 
 // Sassy
