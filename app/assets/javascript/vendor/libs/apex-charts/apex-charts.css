@@ -689,7 +689,7 @@
 .light-style .apexcharts-canvas .apexcharts-tooltip .apexcharts-tooltip-title {
   background: #fff;
   border-color: #e4e6e8;
-  font-family: var(--bs-font-sans-serif) !important;
+  /* font-family: var(--bs-font-sans-serif) !important; */
 }
 .light-style .apexcharts-canvas .apexcharts-tooltip.apexcharts-theme-light {
   color: #384551;
@@ -747,7 +747,7 @@
   border-top-color: #e4e6e8;
 }
 .light-style .apexcharts-canvas .apexcharts-tooltip-text {
-  font-family: var(--bs-font-sans-serif) !important;
+  /* font-family: var(--bs-font-sans-serif) !important; */
   filter: none;
 }
 

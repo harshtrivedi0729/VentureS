@@ -1,47 +1,46 @@
-<h2 class="text-center mb-4 py-8">Change Your Password</h2>
-
-<div class="container">
-  <div class="row justify-content-center">
-    <div class="col-md-6">
-      <div class="card shadow-lg border-0 rounded-4">
-
-        <!-- Card Header -->
-        <div class="card-header bg-gradient text-white text-center py-3 rounded-top-4" style="background: linear-gradient(135deg, #667eea, #764ba2);">
-          <h4 class="mb-0">Reset Your Password</h4>
-        </div>
-
-        <!-- Card Body -->
-        <div class="card-body p-4">
-          <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put, class: "needs-validation" }) do |f| %>
-          <%= render "users/shared/error_messages", resource: resource %>
-          <%= f.hidden_field :reset_password_token %>
-
-          <!-- New Password -->
-          <div class="mb-3">
-            <%= f.label :password, "New Password", class: "form-label" %>
-            <% if @minimum_password_length %>
-            <small class="text-muted">(<%= @minimum_password_length %> characters minimum)</small>
-            <% end %>
-            <%= f.password_field :password, class: "form-control", autofocus: true, autocomplete: "new-password", required: true %>
+<div class="container-xxl">
+  <div class="authentication-wrapper authentication-basic container-p-y">
+    <div class="authentication-inner">
+      <div class="card px-sm-6 px-0">
+        <div class="card-body">
+          <!-- Logo -->
+          <div class="app-brand justify-content-center mb-6">
+            <a href="index.html" class="app-brand-link gap-2">
+              <span class="app-brand-text demo text-heading fw-bold">Venture Support</span>
+            </a>
           </div>
+          <!-- /Logo -->
 
-          <!-- Confirm Password -->
-          <div class="mb-3">
-            <%= f.label :password_confirmation, "Confirm New Password", class: "form-label" %>
-            <%= f.password_field :password_confirmation, class: "form-control", autocomplete: "new-password", required: true %>
-          </div>
+          <h4 class="mb-1 text-center">Change Your Password 🔒</h4>
+          <p class="mb-6 text-center">Enter your new password below to update your account.</p>
 
-          <!-- Submit Button -->
-          <div class="d-grid gap-2">
-            <%= f.submit "Change My Password", class: "btn btn-success btn-lg" %>
-          </div>
+          <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
+            <%= render "users/shared/error_messages", resource: resource %>
+            <%= f.hidden_field :reset_password_token %>
+
+            <div class="mb-3">
+              <%= f.label :password, "New Password", class: "form-label fs-5 fw-bold" %>
+              <% if @minimum_password_length %>
+                <small class="text-muted">(<%= @minimum_password_length %> characters minimum)</small>
+              <% end %>
+              <%= f.password_field :password, class: "form-control ", autofocus: true, autocomplete: "new-password", required: true %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :password_confirmation, "Confirm New Password", class: "form-label fs-5 fw-bold" %>
+              <%= f.password_field :password_confirmation, class: "form-control", autocomplete: "new-password", required: true %>
+            </div>
+
+            <div class="text-center py-3">
+              <%= f.submit "Change My Password", class: "btn btn-primary w-50" %>
+            </div>
           <% end %>
-        </div>
-      </div>
 
-      <!-- Back to Login Link -->
-      <div class="text-center mt-3">
-        <%= render "users/shared/links" %>
+          <p class="text-center">
+            <span>Remember your password?</span>
+            <%= link_to "Login", new_session_path(:user), class: "text-primary" %>
+          </p>
+        </div>
       </div>
     </div>
   </div>

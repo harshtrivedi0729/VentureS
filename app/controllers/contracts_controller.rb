@@ -4,7 +4,9 @@ class ContractsController < ApplicationController
   # GET /contracts
   def index
     @q = Contract.ransack(params[:q]) # Searching & Sorting
-    @contracts = @q.result.page(params[:page]).per(5) # Pagination (5 per page)
+    # @contracts = @q.result.page(params[:page]).per(5) # Pagination (5 per page)
+    @contracts = Contract.all
+
   end
 
   # GET /contracts/1

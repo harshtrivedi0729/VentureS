@@ -2,27 +2,37 @@
 // import "bootstrap"
 // import "./core/bootstrap.js"
 
-document.addEventListener("DOMContentLoaded", function() {
-  document.body.style.overflow = "hidden";
-  document.documentElement.style.overflow = "hidden";
-});
-
-import { Turbo } from "@hotwired/turbo-rails"
-Turbo.start();
-
-import "bootstrap.bundle.min"
-import "menu"
-import "./jquery.js"
-import "@popperjs/core"
-import "controllers"
-import "@hotwired/turbo-rails"
-import Rails from "@rails/ujs"
-Rails.start()
-
 //= require rails-ujs
 //= require_tree .
-
 
 //= require jquery3
 //= require popper
 //= require bootstrap-sprockets
+//= require jquery
+//= require datatables
+
+document.addEventListener("DOMContentLoaded", function () {
+  document.body.style.overflow = "hidden";
+  document.documentElement.style.overflow = "hidden";
+});
+
+import $ from "jquery";
+import "datatables.net-bs5";
+
+document.addEventListener("turbo:load", () => {
+  $("#example-table").DataTable();
+});
+
+import { Turbo } from "@hotwired/turbo-rails";
+Turbo.start();
+
+import "bootstrap.bundle.min";
+import "../packs/datatables";
+import "../packs/datatables";
+import "menu";
+import "./jquery.js";
+import "@popperjs/core";
+import "controllers";
+import "@hotwired/turbo-rails";
+import Rails from "@rails/ujs";
+Rails.start();

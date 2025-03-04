@@ -7,13 +7,19 @@ class InvoicesController < ApplicationController
     if params[:contract_id].present?  # Check if a specific contract is provided
       @contract = Contract.find_by(id: params[:contract_id])  # Use find_by to avoid errors
       if @contract
-        @invoices = @contract.invoices.order(created_at: :desc).page(params[:page]).per(5)
+        # @invoices = @contract.invoices.order(created_at: :desc).page(params[:page]).per(5)
+        @invoices = @contract.invoices.order(created_at: :desc)
+
+
       else
         flash[:alert] = "Contract not found."
         redirect_to contracts_path and return
       end
     else  # Show all invoices
-      @invoices = Invoice.includes(:contract).order(created_at: :desc).page(params[:page]).per(5)
+      # @invoices = Invoice.includes(:contract).order(created_at: :desc).page(params[:page]).per(5)
+      @invoices = Invoice.includes(:contract).order(created_at: :desc)
+
+
     end
   end
   

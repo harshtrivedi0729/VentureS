@@ -1,4 +1,6 @@
-<h1 class="text-center my-4">Contracts</h1>
+<%
+=begin%>
+ <h1 class="text-center my-4">Contracts</h1>
 <p class="text-center">List of all contracts is displayed here.</p>
 
 <div class="container">
@@ -45,17 +47,11 @@
                   <%= link_to edit_contract_path(contract), class: "dropdown-item" do %>
                   <i class="bx bx-edit-alt me-2"></i> Edit
                   <% end %>
-                  <!--
-                  <%= link_to contract_path(contract), method: :delete, data: { confirm: "Are you sure?" }, class: "dropdown-item text-danger" do %>
-                  <i class="bx bx-trash me-2"></i> Delete
+                  <%= form_with model: contract, url: contract_path(contract), method: :delete, remote: true, data: { confirm: "Are you sure?" }, class: "d-inline" do %>
+                  <button type="submit" class="dropdown-item text-danger border-0 bg-transparent">
+                    <i class="bx bx-trash me-2"></i> Delete
+                  </button>
                   <% end %>
-                  
-                  -->
-                   <%= form_with model: contract, url: contract_path(contract), method: :delete, remote: true, data: { confirm: "Are you sure?" }, class: "d-inline" do %>
-        <button type="submit" class="dropdown-item text-danger border-0 bg-transparent">
-          <i class="bx bx-trash me-2"></i> Delete
-        </button>
-      <% end %>
                 </div>
               </div>
             </td>
@@ -65,11 +61,83 @@
       </table>
     </div>
   </div>
+</div> 
+<%
+=end%>
 
 
 
 
-  <div class="d-flex justify-content-center mt-4">
-    <%= paginate @contracts, class: "pagination" %>
+
+
+
+
+
+
+
+
+
+
+<h1 class="text-center my-4">Venture Support</h1>
+<p class="text-center">List of all contracts is displayed here.</p>
+
+<div class="container">
+  <div class="d-flex justify-content-end mb-3 align-items-center">
+    <%= link_to 'Create Contract', new_contract_path, class: "btn btn-primary" %>
+  </div>
+
+  <div class="card p-4 shadow-lg">
+    <div class="table-responsive">
+      <table id="contracts-table" class="table table-hover table-bordered text-center">
+        <thead class="table-light">
+          <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Amount</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @contracts.each do |contract| %>
+          <tr id="contract-<%= contract.id %>">
+            <td><%= contract.title %></td>
+            <td><%= contract.description %></td>
+            <td><%= number_to_currency(contract.amount) %></td>
+            <td>
+              <div class="dropdown">
+                <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
+                  <i class="bx bx-dots-vertical-rounded"></i>
+                </button>
+                <div class="dropdown-menu">
+                  <%= link_to contract, class: "dropdown-item" do %>
+                    <i class="bx bx-show me-2"></i> View
+                  <% end %>
+                  <%= link_to edit_contract_path(contract), class: "dropdown-item" do %>
+                    <i class="bx bx-edit-alt me-2"></i> Edit
+                  <% end %>
+                  <%= form_with model: contract, url: contract_path(contract), method: :delete, remote: true, data: { confirm: "Are you sure?" }, class: "d-inline" do %>
+                    <button type="submit" class="dropdown-item text-danger border-0 bg-transparent">
+                      <i class="bx bx-trash me-2"></i> Delete
+                    </button>
+                  <% end %>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>
+
+<!-- Include DataTables CSS & JS -->
+<%= javascript_include_tag "https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js" %>
+<%= stylesheet_link_tag "https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" %>
+
+<!-- Initialize DataTables -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    $("#contracts-table").DataTable();
+  });
+</script>

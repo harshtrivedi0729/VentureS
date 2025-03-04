@@ -195,11 +195,18 @@ body, html {
   }
 }
 
+@import "bootstrap";
+
 
 
 
 
 // Sassy
-@import "bootstrap";
 @import "highlight.js/styles/github.css";
 @import "navbar";
+@import "datatables.net-bs5";
+
+
+:root {
+  --bs-body-font-family: "Public Sans", "Segoe UI", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif !important;
+}

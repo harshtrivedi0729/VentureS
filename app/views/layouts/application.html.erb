@@ -13,6 +13,11 @@
   <%= javascript_importmap_tags %>
 
 <%= stylesheet_link_tag "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css", media: "all" %>
+<!-- jQuery (Must be added before DataTables) -->
+<%= javascript_include_tag "https://code.jquery.com/jquery-3.6.0.min.js" %>
+<%= stylesheet_link_tag "https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" %>
+<%= javascript_include_tag "https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js" %>
+
 
 
   <style>
@@ -167,5 +172,18 @@
       document.documentElement.style.overflow = "hidden";
     });
   </script>
+    <!-- Place this tag before closing body tag for github widget button. -->
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+  <!-- Main JS -->
+  <script src="../assets/js/main.js"></script>
+    <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="../assets/vendor/js/menu.js"></script>
+
+  <script src="../assets/vendor/libs/popper/popper.js"></script>
+  
+  <script src="../assets/vendor/js/bootstrap.js"></script>
+ 
+
 </body>
 </html>

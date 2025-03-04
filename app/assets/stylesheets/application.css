@@ -121,13 +121,23 @@ body, html {
 
 
 
-
-
-
-
-
-
- @import 'bootstrap-custom';  
- @import "highlight.js/styles/github.css";
-
- 
+/* 
+document.addEventListener("DOMContentLoaded", function() {
+  $("#contracts-table").DataTable();
+  }); */
+  
+  
+  
+  
+  
+  
+  
+  @import 'bootstrap-custom';  
+  @import "highlight.js/styles/github.css";
+  
+  
+  
+  
+  :root {
+    --bs-body-font-family: "Public Sans", "Segoe UI", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif !important;
+  }
