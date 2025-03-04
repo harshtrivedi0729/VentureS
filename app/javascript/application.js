@@ -1,6 +1,12 @@
 // Configure your import map in config/importmap.rb. Read more: https://github.com/rails/importmap-rails
 // import "bootstrap"
 // import "./core/bootstrap.js"
+
+document.addEventListener("DOMContentLoaded", function() {
+  document.body.style.overflow = "hidden";
+  document.documentElement.style.overflow = "hidden";
+});
+
 import { Turbo } from "@hotwired/turbo-rails"
 Turbo.start();
 

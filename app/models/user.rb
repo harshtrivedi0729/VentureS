@@ -5,6 +5,11 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   validates :name, presence: true, length: { minimum: 3, maximum: 50 }
+  validates :password, 
+  format: { 
+    with: /\A(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}\z/, 
+    message: "must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
+  }, if: -> { password.present? }
   # validates :email, presence: true, length: { maximum: 255 },
   # format: { with: URI::MailTo::EMAIL_REGEXP },
   # uniqueness: { case_sensitive: false }

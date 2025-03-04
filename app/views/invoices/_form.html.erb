@@ -1,117 +1,54 @@
- <%
-=begin%>
- <%= render "layouts/navbar" %>
+<div class="container-xxl flex-grow-1 container-p-y d-flex flex-column align-items-center my-12">
 
-<%= form_with model: @invoice, url: @invoice.persisted? ? invoice_path(@invoice) : invoices_path, method: @invoice.persisted? ? :patch : :post, local: true do |f| %>
-
-  <div class="form-group">
-    <%= f.label :contract_id, "Select Contract" %> <!-- ✅ Use 'f' instead of 'form' -->
-    <%= f.collection_select :contract_id, Contract.all, :id, :title, { prompt: "Choose a Contract" }, class: "form-control" %>
-  </div>
-
-  <div class="form-group">
-    <%= f.label :amount %> <!-- ✅ Corrected -->
-    <%= f.number_field :amount, class: "form-control", required: true %>
-  </div>
-
-  <div class="form-group">
-    <%= f.label :due_date %> <!-- ✅ Corrected -->
-    <%= f.date_field :due_date, class: "form-control", required: true %>
-  </div>
-
-  <%= f.submit "Create Invoice", class: "btn btn-primary" %> <!-- ✅ Corrected -->
-<% end %> 
-<%
-=end%>
-
-
-<%= render "layouts/navbar" %>
-
-<div class="container d-flex align-items-center justify-content-center vh-100">
-  <div class="card shadow-lg border-0 rounded-4" style="width: 450px;">
-    
-    <div class="card-header text-white text-center py-3 rounded-top-4" 
-         style="background: linear-gradient(135deg, #667eea, #764ba2);">
-      <h3 class="mb-0"><i class="fas fa-file-invoice"></i> 
-        <%= @invoice.persisted? ? "Edit Invoice" : "Create Invoice" %>
-      </h3>
+  
+  <div class="card shadow-lg" style="max-width: 600px; width: 100%;">
+    <div class="card-header text-center">
+      <h3 class="mb-0 fw-bold fs-4"><%= @invoice.persisted? ? "Update Invoice" : "Create Invoice" %></h3>
     </div>
 
-    <div class="card-body p-4">
+    <div class="card-body py-3">
+      <% if @invoice.errors.any? %>
+      <div class="alert alert-danger">
+        <h4 class="alert-heading">Please fix the following errors:</h4>
+        <ul>
+          <% @invoice.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+      <% end %>
+
       <%= form_with model: @invoice, url: @invoice.persisted? ? invoice_path(@invoice) : invoices_path, 
-                    method: @invoice.persisted? ? :patch : :post, local: true do |f| %>
+                    method: @invoice.persisted? ? :patch : :post, local: true, class: "needs-validation" do |f| %>
 
-        <!-- Contract Selection -->
-        <div class="mb-3">
-          <%= f.label :contract_id, "Select Contract", class: "fw-bold" %>
-          <%= f.collection_select :contract_id, Contract.all, :id, :title, { prompt: "Choose a Contract" }, 
-                class: "form-select" %>
-        </div>
+      <!-- Contract Selection -->
+      <div class="mb-3">
+        <%= f.label :contract_id, "Select Contract", class: "form-label fs-5 fw-bold" %>
+        <span class="text-danger">*</span>
+        <%= f.collection_select :contract_id, Contract.all, :id, :title, { prompt: "Choose a Contract" }, 
+                class: "form-select fs-5", required: true %>
+      </div>
 
-        <!-- Amount Field -->
-        <div class="mb-3">
-          <%= f.label :amount, class: "fw-bold" %>
-          <div class="input-group">
-            <span class="input-group-text">$</span>
-            <%= f.number_field :amount, class: "form-control", required: true %>
-          </div>
-        </div>
+      <!-- Amount Field -->
+      <div class="mb-3">
+        <%= f.label :amount, "Invoice Amount ($)", class: "form-label fs-5 fw-bold" %>
+        <span class="text-danger">*</span>
+        <%= f.number_field :amount, class: "form-control fs-5", required: true, step: "1", placeholder: "Enter invoice amount" %>
+      </div>
 
-        <!-- Due Date Field -->
-        <div class="mb-3">
-          <%= f.label :due_date, class: "fw-bold" %>
-          <%= f.date_field :due_date, class: "form-control", required: true %>
-        </div>
+      <!-- Due Date Field -->
+      <div class="mb-3">
+        <%= f.label :due_date, "Due Date", class: "form-label fs-5 fw-bold" %>
+        <span class="text-danger">*</span>
+        <%= f.date_field :due_date, class: "form-control fs-5", required: true %>
+      </div>
 
-        <!-- Buttons -->
-        <div class="d-flex justify-content-between">
-          <%= f.submit @invoice.persisted? ? "Update Invoice" : "Create Invoice", class: "btn btn-primary px-4 py-2 fw-bold" %>
-          <%= link_to "Cancel", invoices_path, class: "btn btn-secondary px-4 py-2" %>
-        </div>
+      <div class="d-flex justify-content-end">
+        <%= f.submit @invoice.persisted? ? "Update Invoice" : "Create Invoice", class: "btn btn-primary fs-6 fw-bold px-3 py-2 me-3" %>
+        <%= link_to "Cancel", invoices_path, class: "btn btn-secondary fs-6 fw-bold px-3 py-1" %>
+      </div>
 
       <% end %>
     </div>
   </div>
 </div>
-
-
-<%
-=begin%>
- <%= render "layouts/navbar" %>
-
-<div class="card shadow-sm">
-  <div class="card-header">
-    <h3 class="mb-0"><%= @invoice.persisted? ? "Edit Invoice" : "Create Invoice" %></h3>
-  </div>
-
-  <div class="card-body">
-    <%= form_with model: @invoice, url: @invoice.persisted? ? invoice_path(@invoice) : invoices_path, method: @invoice.persisted? ? :patch : :post, local: true do |f| %>
-
-      <div class="mb-3">
-        <%= f.label :contract_id, "Select Contract", class: "form-label" %>
-        <%= f.collection_select :contract_id, Contract.all, :id, :title, { prompt: "Choose a Contract" }, class: "form-select" %>
-      </div>
-
-      <div class="mb-3">
-        <%= f.label :amount, class: "form-label" %>
-        <div class="input-group">
-          <span class="input-group-text">$</span>
-          <%= f.number_field :amount, class: "form-control", required: true %>
-        </div>
-      </div>
-
-      <div class="mb-3">
-        <%= f.label :due_date, class: "form-label" %>
-        <%= f.date_field :due_date, class: "form-control", required: true %>
-      </div>
-
-      <div class="d-flex gap-2">
-        <%= f.submit @invoice.persisted? ? "Update Invoice" : "Create Invoice", class: "btn btn-primary" %>
-        <%= link_to "Cancel", invoices_path, class: "btn btn-secondary" %>
-      </div>
-
-    <% end %>
-  </div>
-</div> 
-<%
-=end%>

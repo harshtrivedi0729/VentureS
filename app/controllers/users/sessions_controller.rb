@@ -4,43 +4,20 @@ class Users::SessionsController < Devise::SessionsController
   # before_action :configure_sign_in_params, only: [:create]
   # include Devise::Controllers::Helpers
 
-    # Ensure authentication does not apply to Devise controllers
-    # before_action :authenticate_user!, except: [:new, :create, :destroy]
-
     # Skip authentication for new, create, and OTP verification actions
     skip_before_action :authenticate_user!, only: [:new, :create, :verify_otp]
 
     def new
-      # self.resource = resource_class.new(sign_in_params)
+     
       super
     end
   
-    # def create
-    #   super
-    # end
-
-    # def create
-    #   super do |user|
-    #     user.generate_otp
-    #     user.save
-    #     OtpMailer.send_otp(user).deliver_now
-    #     session[:otp_user_id] = user.id
-    #     redirect_to verify_otp_path and return
-    #   end
-    # end
+  
 
     def create
 
       user = User.find_by(email: params[:user][:email])
-      # user = User.find_by(email: params[:session][:email].downcase)
 
-      # if user && user.authenticate(params[:session][:password])
-      #   log_in user
-      #   redirect_to user
-      # else
-      #   flash.now[:alert] = 'Invalid email/password combination'
-      #   render 'new'
-      # end
 
       if user&.valid_password?(params[:user][:password])
         # Store user ID in session for OTP verification
@@ -57,18 +34,7 @@ class Users::SessionsController < Devise::SessionsController
         flash[:alert] = 'Invalid email or password'
         render :new
       end
-      # user = User.find_by(email: params[:user][:email])
-  
-      # if user&.valid_password?(params[:user][:password])
-      #   user.generate_otp # Generate a new OTP
-      #   user.save
-      #   OtpMailer.send_otp(user).deliver_now
-      #   session[:otp_user_id] = user.id
-      #   redirect_to verify_otp_path and return
-      # else
-      #   flash[:alert] = "Invalid email or password"
-      #   redirect_to new_user_session_path
-      # end
+      
     end
 
     def verify_otp
@@ -82,7 +48,6 @@ class Users::SessionsController < Devise::SessionsController
         # Sign in the user and clear OTP session
         sign_in(user)
         session.delete(:otp_user_id)
-        # redirect_to dashboard_path, notice: 'Signed in successfully.'
         redirect_to root_path, notice: 'Signed in successfully.'
       else
         flash[:alert] = 'Invalid OTP code'
