@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
 class Users::PasswordsController < Devise::PasswordsController
+  def after_resetting_password_path_for(resource)
+    new_session_path(resource_name) # Redirects to login page
+  end
   # GET /resource/password/new
   # def new
   #   super

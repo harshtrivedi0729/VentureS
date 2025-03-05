@@ -10,4 +10,9 @@ class ApplicationController < ActionController::Base
     new_user_session_path # Redirect to sign-in page after logout
   end
 
+
+  def after_resetting_password_path_for(resource)
+    new_session_path(resource_name) # Redirects to the login page
+  end
+
 end

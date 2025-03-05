@@ -29,6 +29,10 @@ Turbo.start();
 import "bootstrap.bundle.min";
 import "../packs/datatables";
 import "../packs/datatables";
+import './datatables';
+import 'datatables.net-bs5';
+import 'datatables.net-bs5/css/dataTables.bootstrap5.min.css';
+
 import "menu";
 import "./jquery.js";
 import "@popperjs/core";

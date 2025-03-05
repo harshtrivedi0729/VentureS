@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <title><%= content_for(:title) || "Venture Support" %></title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,17 +13,24 @@
   <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
   <%= javascript_importmap_tags %>
 
-<%= stylesheet_link_tag "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css", media: "all" %>
-<!-- jQuery (Must be added before DataTables) -->
-<%= javascript_include_tag "https://code.jquery.com/jquery-3.6.0.min.js" %>
-<%= stylesheet_link_tag "https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" %>
-<%= javascript_include_tag "https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js" %>
+  <%= stylesheet_link_tag "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css", media: "all" %>
+  <!-- jQuery (Must be added before DataTables) -->
+  <%= javascript_include_tag "https://code.jquery.com/jquery-3.6.0.min.js" %>
+  <%= stylesheet_link_tag "https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" %>
+  <%= javascript_include_tag "https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js" %>
+
+  <!-- DataTables CSS -->
+  <%= stylesheet_link_tag "https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" %>
+  <!-- DataTables JS -->
+  <%= javascript_include_tag "https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js" %>
+  <%= javascript_include_tag "https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js" %>
 
 
 
   <style>
     /* FIX CONTENT MOVEMENT AND REMOVE SCROLL */
-    html, body {
+    html,
+    body {
       overflow: hidden;
       height: 100%;
       margin: 0;
@@ -73,7 +81,8 @@
       top: 70px;
       left: 260px;
       width: calc(100% - 260px);
-      height: calc(100vh - 130px); /* 70px navbar + 60px footer */
+      height: calc(100vh - 130px);
+      /* 70px navbar + 60px footer */
       background: #f8f9fa;
       display: flex;
       flex-direction: column;
@@ -102,7 +111,8 @@
     }
 
     /* PREVENT SCROLLING WITH MOUSE */
-    body, html {
+    body,
+    html {
       overscroll-behavior: none;
     }
 
@@ -112,16 +122,20 @@
         left: -260px;
         transition: left 0.3s ease-in-out;
       }
+
       .sidebar.show {
         left: 0;
       }
+
       .navbar {
         left: 0;
       }
+
       .content {
         margin-left: 0;
         width: 100%;
       }
+
       .footer {
         margin-left: 0;
         width: 100%;
@@ -129,38 +143,40 @@
     }
   </style>
 
- 
+
 </head>
 
 <body>
   <% if devise_controller? && (controller_name == "sessions" || controller_name == "registrations" || controller_name == "passwords") %>
-    <div class="container auth-container">
+  <div class="container auth-container">
+    <%= yield %>
+  </div>
+  <% else %>
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <%= render 'layouts/sidebar' %>
+    </aside>
+
+    <!-- NAVBAR -->
+    <%= render 'layouts/navbar' %>
+
+    <!-- CONTENT -->
+    <div class="content">
       <%= yield %>
     </div>
-  <% else %>
-    <div class="layout">
-      <!-- SIDEBAR -->
-      <aside class="sidebar" id="sidebar">
-        <%= render 'layouts/sidebar' %>
-      </aside>
 
-      <!-- NAVBAR -->
-      <%= render 'layouts/navbar' %>
+    <!-- FOOTER -->
 
-      <!-- CONTENT -->
-      <div class="content">
-        <%= yield %>
+    <footer class="footer">
+      <div>
+        © <script>
+          document.write(new Date().getFullYear());
+        </script>, made with ❤️ by <b>Harsh Trivedi</b>
       </div>
+    </footer>
 
-      <!-- FOOTER -->
-     
- <footer class="footer">
-        <div>
-          © <script>document.write(new Date().getFullYear());</script>, made with ❤️ by <b>Harsh Trivedi</b>
-        </div>
-      </footer> 
-
-    </div>
+  </div>
   <% end %>
 
   <!-- BOOTSTRAP JS -->
@@ -172,18 +188,19 @@
       document.documentElement.style.overflow = "hidden";
     });
   </script>
-    <!-- Place this tag before closing body tag for github widget button. -->
+  <!-- Place this tag before closing body tag for github widget button. -->
   <script async defer src="https://buttons.github.io/buttons.js"></script>
 
   <!-- Main JS -->
   <script src="../assets/js/main.js"></script>
-    <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
   <script src="../assets/vendor/js/menu.js"></script>
 
   <script src="../assets/vendor/libs/popper/popper.js"></script>
-  
+
   <script src="../assets/vendor/js/bootstrap.js"></script>
- 
+
 
 </body>
+
 </html>

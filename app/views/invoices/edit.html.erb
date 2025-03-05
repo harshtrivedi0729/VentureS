@@ -42,7 +42,7 @@
           <div class="mb-3">
             <%= f.label :status, "Invoice Status", class: "form-label fs-5 fw-bold" %>
             <span class="text-danger">*</span>
-            <%= f.select :status, [['Pending', 'pending'], ['Paid', 'paid'], ['Overdue', 'overdue']], 
+            <%= f.select :status, [['Pending', 'pending'], ['Paid', 'paid']], 
                     { prompt: "Select Status" }, class: "form-select fs-5", required: true %>
           </div>
 

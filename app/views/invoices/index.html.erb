@@ -1,10 +1,10 @@
-<h1 class="text-center my-4">Invoices</h1>
-<p class="text-center">List of all invoices is displayed here.</p>
+<div class="container-fluid px-3">
+  <h1 class="text-center mt-4 mb-2">Invoices</h1>
+</div>
 
-<div class="container ">
+<div class="container">
   <div class="d-flex justify-content-end mb-4 align-items-center py-3">
     <%= link_to 'New Invoice', new_invoice_path, class: "btn btn-primary" %>
-
   </div>
 
   <div class="card p-4 shadow-lg mb-4">
@@ -56,3 +56,13 @@
   </div>
 </div>
 
+<!-- Include DataTables CSS & JS -->
+<%= javascript_include_tag "https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js" %>
+<%= stylesheet_link_tag "https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" %>
+
+<!-- Initialize DataTables -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    $("#invoices-table").DataTable();
+  });
+</script>
