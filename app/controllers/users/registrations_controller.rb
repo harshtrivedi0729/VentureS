@@ -4,16 +4,22 @@ class Users::RegistrationsController < Devise::RegistrationsController
   # before_action :configure_sign_up_params, only: [:create]
   # before_action :configure_account_update_params, only: [:update]
 
+  def create
+    super do |user|
+      user.status = 'pending'
+      user.save
+    end
+  end
 
-    private
+  private
   
-    def sign_up_params
-      params.require(:user).permit(:name, :email, :password, :password_confirmation)
-    end
+  def sign_up_params
+    params.require(:user).permit(:name, :email, :password, :password_confirmation, :role)
+  end
   
-    def account_update_params
-      params.require(:user).permit(:name, :email, :password, :password_confirmation, :current_password)
-    end
+  def account_update_params
+    params.require(:user).permit(:name, :email, :password, :password_confirmation, :current_password, :role)
+  end
   
 
   # GET /resource/sign_up

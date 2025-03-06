@@ -7,3 +7,21 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+
+unless User.exists?(role: "Super-Admin")
+  super_admin = User.create!(
+    name: "Harsh Trivedi",
+    email: "harshtrivedi29@gmail.com",
+    password: "Harsh@123",
+    password_confirmation: "Harsh@123",
+    role: "Super-Admin",
+    status: "approved"
+  )
+
+  puts "Super Admin created successfully! 🎉"
+  puts "Email: #{super_admin.email}"
+  puts "Password: Harsh@123"
+else
+  puts "Super Admin already exists!"
+end

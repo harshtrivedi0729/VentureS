@@ -11,6 +11,8 @@
 //= require jquery
 //= require datatables
 
+//= require admin/users
+
 document.addEventListener("DOMContentLoaded", function () {
   document.body.style.overflow = "hidden";
   document.documentElement.style.overflow = "hidden";

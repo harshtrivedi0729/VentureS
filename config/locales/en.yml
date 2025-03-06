@@ -253,3 +253,18 @@ en:
     remember_password: "Remember your password?"
     login_link: "Login"
     minimum_length: "characters minimum"
+  users:
+    management: "User Management"
+    name: "Name"
+    email: "Email"
+    role: "Role"
+    status: "Status"
+    actions: "Actions"
+    view: "View"
+    approve: "Approve"
+    reject: "Reject"
+    form_title: "User Form"
+    submit: "Submit"
+  datatable:
+    all: "All"
+

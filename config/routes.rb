@@ -1,4 +1,9 @@
 Rails.application.routes.draw do
+  namespace :admin do
+    get "users/index"
+    get "users/approve"
+    get "users/reject"
+  end
   # Wrap all routes in a locale scope (Supports English & Japanese)
   scope "(:locale)", locale: /en|ja/ do  
 
@@ -28,6 +33,29 @@ Rails.application.routes.draw do
       confirmations: 'users/confirmations',
       unlocks: 'users/unlocks'
     }
+
+    # namespace :admin do
+    #   resources :users, only: [:index, :show] do
+    #     member do
+    #       patch :approve
+    #       patch :reject
+    #     end
+    #   end
+    # end
+
+    # namespace :admin do
+    #   resources :users, only: [:index, :show, :update, :destroy]
+    # end
+
+    namespace :admin do
+      resources :users do
+        member do
+          patch :approve
+          patch :reject
+        end
+      end
+    end
+    
 
     # OTP verification routes (Now supports locale-based URLs)
     devise_scope :user do
@@ -92,6 +120,7 @@ end
 
 
 # Rails.application.routes.draw do
+
 #   # Bootstrap test route (remove if not needed)
 #   get "bootstrap/test"
 

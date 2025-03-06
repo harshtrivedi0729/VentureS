@@ -229,3 +229,19 @@ ja:
     remember_password: "パスワードを覚えていますか？"
     login_link: "ログイン"
     minimum_length: "文字以上"
+    ja:
+  users:
+    management: "ユーザー管理"
+    name: "名前"
+    email: "メール"
+    role: "役割"
+    status: "ステータス"
+    actions: "アクション"
+    view: "表示"
+    approve: "承認"
+    reject: "拒否"
+    form_title: "ユーザーフォーム"
+    submit: "送信"
+  datatable:
+    all: "すべて"
+

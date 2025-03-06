@@ -1,0 +1,12 @@
+.container-fluid {
+  max-width: 95%;
+}
+
+.card {
+  padding: 20px;
+}
+
+.form-control {
+  height: 45px;
+  font-size: 16px;
+}

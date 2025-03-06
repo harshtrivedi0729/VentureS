@@ -91,3 +91,63 @@
     </div>
   </div>
 </div> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ----------------- -->
+
+<div class="container-fluid">
+  <div class="row justify-content-center">
+    <div class="col-md-10"> <!-- Increase width -->
+      <div class="card">
+        <div class="card-header">
+          <h3><%= t("users.form_title") %></h3>
+        </div>
+        <div class="card-body">
+          <%= form_for @user, url: admin_users_path do |f| %>
+            <div class="row">
+              <div class="col-md-6">
+                <%= f.label :name, t("users.name") %>
+                <%= f.text_field :name, class: "form-control" %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :email, t("users.email") %>
+                <%= f.email_field :email, class: "form-control" %>
+              </div>
+            </div>
+
+            <div class="row mt-3">
+              <div class="col-md-6">
+                <%= f.label :role, t("users.role") %>
+                <%#= f.select :role, User.roles.keys, {}, class: "form-control" %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :status, t("users.status") %>
+                <%= f.select :status, ["pending", "approved", "rejected"], {}, class: "form-control" %>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <%= f.submit t("users.submit"), class: "btn btn-primary" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

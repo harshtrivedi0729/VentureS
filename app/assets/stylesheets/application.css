@@ -134,7 +134,7 @@ document.addEventListener("DOMContentLoaded", function() {
   
   @import 'bootstrap-custom';  
   @import "highlight.js/styles/github.css";
-  
+  @import "./custom.css";
   
   
   
