@@ -14,6 +14,19 @@
 
     <div class="navbar-nav-right d-flex align-items-center w-100" id="navbar-collapse">
       <ul class="navbar-nav flex-row align-items-center ms-auto">
+
+        <!-- Language Switcher Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+            🌍 <%= t('language_switch') %>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
+            <li><%= link_to "🇺🇸 English", url_for(locale: :en), class: "dropdown-item" %></li>
+            <li><%= link_to "🇯🇵 日本語", url_for(locale: :ja), class: "dropdown-item" %></li>
+          </ul>
+        </li>
+        <!-- End Language Switcher -->
+
         <li class="nav-item navbar-dropdown dropdown-user dropdown">
           <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);" data-bs-toggle="dropdown">
             <div class="avatar avatar-online">
@@ -43,8 +56,8 @@
             </li>
             <li>
               <div class="dropdown-item text-center">
-                <%= button_to "Logout", destroy_user_session_path, method: :delete, 
-                 class: "btn btn-primary w-100 fw-bold rounded shadow-sm" %>
+                <%= button_to t('logout.button'), destroy_user_session_path, method: :delete, 
+      class: "btn btn-primary w-100 fw-bold rounded shadow-sm" %>
               </div>
 
             </li>

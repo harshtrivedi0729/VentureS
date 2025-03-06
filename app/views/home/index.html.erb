@@ -1,33 +1,5 @@
-<!doctype html>
-<html lang="en" class="light-style layout-menu-fixed layout-compact" dir="ltr" data-theme="theme-default" data-assets-path="../assets/" data-template="vertical-menu-template-free" data-style="light">
 
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
-  <title>Dashboard | Venture Support</title>
-
-  <meta name="description" content="" />
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.ico" />
-
-  <!-- Fonts -->
-
-  <link rel="stylesheet" href="../assets/vendor/fonts/boxicons.css" />
-
-  <!-- Core CSS -->
-  <link rel="stylesheet" href="../assets/vendor/css/core.css" />
-  <link rel="stylesheet" href="../assets/vendor/css/theme-default.css" />
-  <link rel="stylesheet" href="../assets/css/demo.css" />
-
-  <!-- Vendors CSS -->
-  <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
-  <link rel="stylesheet" href="../assets/vendor/libs/apex-charts/apex-charts.css" />
-
-  <!-- Helpers -->
-  <script src="../assets/vendor/js/helpers.js"></script>
-  <script src="../assets/js/config.js"></script>
 
   <style>
     body {
@@ -110,92 +82,70 @@
       }
     }
   </style>
-</head>
 
-<body>
-  <div class="layout-wrapper layout-content-navbar">
-    <div class="layout-container">
-      <!-- Sidebar -->
-      <aside id="layout-menu" class="layout-menu menu-vertical bg-menu-theme d-flex flex-column vh-100 position-fixed" style="width: 260px; left: 0; top: 0;">
-        <div class="app-brand demo d-flex align-items-center justify-content-center py-7">
-          <a href="/" class="app-brand-link text-decoration-none">
-            <span class="app-brand-text demo fw-bold fs-3 text-primary ">Venture Support</span>
+
+
+
+<div class="layout-wrapper layout-content-navbar">
+  <div class="layout-container">
+    <!-- Sidebar -->
+    <aside id="layout-menu" class="layout-menu menu-vertical bg-menu-theme d-flex flex-column vh-100 position-fixed" style="width: 260px; left: 0; top: 0;">
+      <div class="app-brand demo d-flex align-items-center justify-content-center py-7">
+        <a href="/" class="app-brand-link text-decoration-none">
+          <span class="app-brand-text demo fw-bold fs-3 text-primary"><%= t('dashboard.brand') %></span>
+        </a>
+      </div>
+
+      <ul class="menu-inner py-3 px-1 d-flex flex-column flex-grow-1">
+        <li class="menu-item">
+          <a href="/" class="menu-link d-flex align-items-center py-3">
+            <i class="menu-icon tf-icons bx bx-home-smile me-3" style="font-size: 22px;"></i>
+            <span class="fs-5 fw-bold"><%= t('dashboard.menu.dashboard') %></span>
           </a>
+        </li>
+
+        <li class="menu-item">
+          <a href="/account" class="menu-link d-flex align-items-center py-3">
+            <%= image_tag "Account.png", alt: t('dashboard.menu.account'), width: 24, height: 28, class: "me-3" %>
+            <span class="fs-5 fw-bold"><%= t('dashboard.menu.account') %></span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+    <!-- / Sidebar -->
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+      <h2 class="dashboard-heading py-7"><%= t('dashboard.welcome_message') %></h2>
+
+      <!-- Dashboard Cards -->
+      <div class="dashboard-cards">
+        <div class="card-custom">
+          <%= link_to contracts_path do %>
+            <%= image_tag "avatars/contract.png", alt: t('dashboard.cards.contract'), width: "180", height: "180", class: "rounded img-fluid mb-2" %>
+            <p class="mt-2 fs-5"><%= t('dashboard.cards.contract') %></p>
+          <% end %>
         </div>
 
-        <ul class="menu-inner py-3 px-1 d-flex flex-column flex-grow-1">
-          <li class="menu-item">
-            <a href="/" class="menu-link d-flex align-items-center py-3">
-              <i class="menu-icon tf-icons bx bx-home-smile me-3" style="font-size: 22px;"></i>
-              <span class="fs-5 fw-bold">Dashboard</span>
-            </a>
-          </li>
+        <div class="card-custom">
+          <%= link_to invoices_path do %>
+            <%= image_tag "avatars/Invoice.png", alt: t('dashboard.cards.invoice'), width: "180", height: "180", class: "rounded img-fluid" %>
+            <p class="mt-2 fs-5"><%= t('dashboard.cards.invoice') %></p>
+          <% end %>
+        </div>
 
-
-          <li class="menu-item">
-            <a href="/account" class="menu-link d-flex align-items-center py-3">
-              <%= image_tag "Account.png", alt: "Profile", width: 24, height: 28, class: "me-3" %>
-              <span class="fs-5 fw-bold">Account</span>
-            </a>
-          </li>
-
-          <!-- 
-          <li class="menu-item">
-            <a href="/permissions" class="menu-link d-flex align-items-center py-3">
-              <%= image_tag "permission.png", alt: "Permissions", width: 24, height: 28, class: "me-3" %>
-              <span class="fs-5 fw-bold">Permissions</span>
-            </a>
-          </li> 
-            -->
-<!--
-          <li class="menu-item mt-auto">
-            <div class="px-3 pb-4">
-              <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "btn btn-danger w-100 py-3 fw-bold rounded shadow-sm" %>
-            </div>
-          </li>
--->
-
-        </ul>
-      </aside>
-      <!-- / Sidebar -->
-
-      <!-- Main Content -->
-      <div class="content-wrapper">
-        <h2 class="dashboard-heading py-7">Welcome to Venture Support</h2>
-
-        <!-- Dashboard Cards -->
-        <div class="dashboard-cards">
-          <div class="card-custom">
-            <%= link_to contracts_path do %>
-            <%= image_tag "avatars/contract.png", alt: "Contract", width: "180", height: "180", class: "rounded img-fluid mb-2" %>
-            <p class="mt-2 fs-5">Contract</p>
-            <% end %>
-          </div>
-
-          <div class="card-custom">
-            <%= link_to invoices_path do %>
-            <%= image_tag "avatars/Invoice.png", alt: "Invoice", width: "180", height: "180", class: "rounded img-fluid" %>
-            <p class="mt-2 fs-5">Invoice</p>
-            <% end %>
-          </div>
-
-          <div class="card-custom">
-
-            <%= image_tag "avatars/feedbackform.jpeg", alt: "Feedback Form", width: "200", height: "200", class: "rounded img-fluid mb-2" %>
-            <p class="mt-2 fs-5">Feedback Form</p>
-
-          </div>
+        <div class="card-custom">
+          <%= image_tag "avatars/feedbackform.jpeg", alt: t('dashboard.cards.feedback_form'), width: "200", height: "200", class: "rounded img-fluid mb-2" %>
+          <p class="mt-2 fs-5"><%= t('dashboard.cards.feedback_form') %></p>
         </div>
       </div>
-      <!-- / Main Content -->
-
-      <!-- Footer -->
-      <footer class="footer">
-        <p class="mb-0 text-muted">© 2025, made with ❤️ by <b>Harsh Trivedi</b></p>
-      </footer>
-      <!-- / Footer -->
     </div>
-  </div>
-</body>
+    <!-- / Main Content -->
 
-</html>
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="mb-0 text-muted">© 2025, <%= t('dashboard.footer.made_with') %> <b>Harsh Trivedi</b></p>
+    </footer>
+    <!-- / Footer -->
+  </div>
+</div>

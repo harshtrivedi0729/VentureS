@@ -1,10 +1,10 @@
 <div class="container-fluid px-3">
-  <h1 class="text-center mt-4 mb-2">Invoices</h1>
+  <h1 class="text-center mt-4 mb-2"><%= t('invoices.title') %></h1>
 </div>
 
 <div class="container">
   <div class="d-flex justify-content-end mb-4 align-items-center py-3">
-    <%= link_to 'New Invoice', new_invoice_path, class: "btn btn-primary" %>
+    <%= link_to t('invoices.new_invoice'), new_invoice_path, class: "btn btn-primary" %>
   </div>
 
   <div class="card p-4 shadow-lg mb-4">
@@ -12,11 +12,11 @@
       <table id="invoices-table" class="table table-hover table-bordered text-center">
         <thead class="table-light">
           <tr>
-            <th>Invoice ID</th>
-            <th>Contract</th>
-            <th>Amount</th>
-            <th>Due Date</th>
-            <th>Actions</th>
+            <th><%= t('invoices.invoice_id') %></th>
+            <th><%= t('invoices.contract') %></th>
+            <th><%= t('invoices.amount') %></th>
+            <th><%= t('invoices.due_date') %></th>
+            <th><%= t('invoices.actions') %></th>
           </tr>
         </thead>
         <tbody>
@@ -37,13 +37,13 @@
                 </button>
                 <div class="dropdown-menu">
                   <%= link_to invoice_path(invoice), class: "dropdown-item" do %>
-                  <i class="bx bx-show me-2"></i> View
+                  <i class="bx bx-show me-2"></i> <%= t('invoices.view') %>
                   <% end %>
                   <%= link_to edit_invoice_path(invoice), class: "dropdown-item" do %>
-                  <i class="bx bx-edit-alt me-2"></i> Edit
+                  <i class="bx bx-edit-alt me-2"></i> <%= t('invoices.edit') %>
                   <% end %>
-                  <%= button_to invoice_path(invoice), method: :delete, data: { confirm: "Are you sure?" }, class: "dropdown-item text-danger" do %>
-                  <i class="bx bx-trash me-2"></i> Delete
+                  <%= button_to invoice_path(invoice), method: :delete, data: { confirm: t('invoices.index.confirm_delete') }, class: "dropdown-item text-danger" do %>
+                  <i class="bx bx-trash me-2"></i> <%= t('invoices.delete') %>
                   <% end %>
                 </div>
               </div>

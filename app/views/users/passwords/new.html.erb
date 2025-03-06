@@ -6,50 +6,50 @@
 
           <!-- Flash Messages (Alert Box) -->
           <% if flash[:alert].present? || flash[:error].present? || flash[:notice].present? %>
-            <div class="alert alert-<%= flash[:notice] ? "success" : "danger" %> alert-dismissible fade show" role="alert">
-              <%= flash[:alert] || flash[:error] || flash[:notice] %>
-              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
+          <div class="alert alert-<%= flash[:notice] ? "success" : "danger" %> alert-dismissible fade show" role="alert">
+            <%= flash[:alert] || flash[:error] || flash[:notice] %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
           <% end %>
 
           <!-- Bootstrap Toast Container -->
           <div class="toast-container position-fixed top-0 end-0 p-3">
             <% if flash[:alert].present? || flash[:error].present? || flash[:notice].present? %>
-              <div id="flashToast" class="toast align-items-center text-bg-<%= flash[:notice] ? "success" : "danger" %> border-0" role="alert" aria-live="assertive" aria-atomic="true">
-                <div class="d-flex">
-                  <div class="toast-body">
-                    <%= flash[:alert] || flash[:error] || flash[:notice] %>
-                  </div>
-                  <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            <div id="flashToast" class="toast align-items-center text-bg-<%= flash[:notice] ? "success" : "danger" %> border-0" role="alert" aria-live="assertive" aria-atomic="true">
+              <div class="d-flex">
+                <div class="toast-body">
+                  <%= flash[:alert] || flash[:error] || flash[:notice] %>
                 </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
               </div>
+            </div>
             <% end %>
           </div>
 
           <!-- Logo -->
           <div class="app-brand justify-content-center mb-6">
             <a href="index.html" class="app-brand-link gap-2">
-              <span class="app-brand-text demo text-heading fw-bold">Venture Support</span>
+              <span class="app-brand-text demo text-heading fw-bold"><%=t('app_name')%> </span>
             </a>
           </div>
 
-          <h4 class="mb-1">Forgot Your Password? 🔒</h4>
-          <p class="mb-6">Enter your email and we'll send you a link to reset your password.</p>
+          <h4 class="mb-1"><%= t('passwords.forgot_password') %> 🔒</h4>
+          <p class="mb-6"><%= t('passwords.instruction') %></p>
 
           <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
-            <div class="mb-3">
-              <%= f.label :email, class: "form-label fs-5 fw-bold" %>
-              <%= f.email_field :email, class: "form-control", autofocus: true, autocomplete: "email", required: true, placeholder: "Enter your email" %>
-            </div>
+          <div class="mb-3">
+            <%= f.label :email, t('passwords.email'), class: "form-label fs-5 fw-bold" %>
+            <%= f.email_field :email, class: "form-control", autofocus: true, autocomplete: "email", required: true, placeholder: t('passwords.email_placeholder') %>
+          </div>
 
-            <div class="text-center py-3">
-              <%= f.submit "Send Reset Link", class: "btn btn-primary w-50" %>
-            </div>
+          <div class="text-center py-3">
+            <%= f.submit t('passwords.send_link'), class: "btn btn-primary w-50" %>
+          </div>
           <% end %>
 
           <p class="text-center">
-            <span>Remember your password?</span>
-            <%= link_to "Login", new_session_path(:user), class: "text-primary" %>
+            <span><%= t('passwords.remember_password') %></span>
+            <%= link_to t('passwords.login'), new_session_path(:user), class: "text-primary" %>
           </p>
 
         </div>

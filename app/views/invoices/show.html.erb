@@ -3,26 +3,26 @@
 <div class="container-xxl flex-grow-1 container-p-y d-flex flex-column align-items-center my-12 mt-1">
   <div class="card shadow-lg" style="max-width: 600px; width: 100%;">
     <div class="card-header text-center">
-      <h3 class="mb-0 fw-bold fs-4">Invoice Information</h3>
+      <h3 class="mb-0 fw-bold fs-4"><%= t('invoices.invoice_information') %></h3>
     </div>
 
     <div class="card-body py-3">
       <div class="row">
         <div class="col-12 d-flex justify-content-between align-items-center">
-          <p><strong>Invoice ID:</strong>
+          <p><strong><%= t('invoices.invoice_id') %>:</strong>
             <span class="text-primary fw-bold">#<%= @invoice.id %></span>
           </p>
-          <p><strong>Contract:</strong>
+          <p><strong><%= t('invoices.contract') %>:</strong>
             <%= link_to @invoice.contract.title, contract_path(@invoice.contract), 
                        class: "text-decoration-none fw-bold text-dark" %>
           </p>
         </div>
 
         <div class="col-12 d-flex justify-content-between">
-          <p><strong>Amount:</strong>
+          <p><strong><%= t('invoices.amount') %>:</strong>
             <span class="fw-bold text-success"><%= number_to_currency(@invoice.amount) %></span>
           </p>
-          <p><strong>Due Date:</strong>
+          <p><strong><%= t('invoices.due_date') %>:</strong>
             <span class="badge bg-info text-white">
               <%= @invoice.due_date.strftime('%B %d, %Y') if @invoice.due_date %>
             </span>
@@ -30,11 +30,11 @@
         </div>
 
         <div class="col-12 d-flex justify-content-between">
-          <p><strong>Status:</strong>
+          <p><strong><%= t('invoices.status') %>:</strong>
             <span class="badge 
             <%= @invoice.status.to_i == 0 ? 'bg-warning' : 
                @invoice.status.to_i == 1 ? 'bg-success' : 'bg-danger' %>">
-              <%= Invoice::STATUSES[@invoice.status.to_i] %>
+              <%= t("invoices.statuses.#{Invoice::STATUSES[@invoice.status.to_i]}") %>
             </span>
           </p>
         </div>
@@ -42,16 +42,16 @@
 
       <div class="text-center mt-3">
         <% if @invoice.status.to_i == 0 %>
-        <%= button_to "Mark as Paid", mark_as_paid_invoice_path(@invoice), 
+        <%= button_to t('invoices.mark_as_paid'), mark_as_paid_invoice_path(@invoice), 
                        method: :patch, class: "btn btn-success px-4 py-2 fw-bold rounded-pill shadow-sm", 
-                       data: { confirm: "Are you sure you want to mark this invoice as paid?" } %>
+                       data: { confirm: t('invoices.confirm_mark_as_paid') } %>
         <% else %>
-        <span class="badge bg-success px-3 py-2 fs-6">Paid</span>
+        <span class="badge bg-success px-3 py-2 fs-6"><%= t('invoices.paid') %></span>
         <% end %>
       </div>
 
       <div class="text-center mt-4">
-        <%= link_to "Back to Contract", contract_path(@invoice.contract), 
+        <%= link_to t('invoices.back_to_contract'), contract_path(@invoice.contract), 
                   class: "btn btn-secondary px-4 py-2 fw-bold rounded-pill shadow-sm" %>
       </div>
     </div>

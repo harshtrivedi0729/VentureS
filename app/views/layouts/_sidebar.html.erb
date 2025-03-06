@@ -1,96 +1,7 @@
-<%
-=begin%>
-<aside id="layout-menu" class="layout-menu menu-vertical bg-menu-theme d-flex flex-column vh-100 position-fixed" style="width: 260px; left: 0; top: 0;">
-  <div class="app-brand demo d-flex align-items-center justify-content-center py-8">
-    <a href="/" class="app-brand-link text-decoration-none">
-      <span class="app-brand-text demo fw-bold ms-0 fs-3 text-primary">Venture Support</span>
-    </a>
-  </div>
-
-  <div class="menu-inner-shadow"></div>
-
-  <ul class="menu-inner py-5 px-1 d-flex flex-column flex-grow-1">
-    <li class="menu-item">
-      <a href="/" class="menu-link d-flex align-items-center py-3">
-        <i class="menu-icon tf-icons bx bx-home-smile me-3" style="font-size: 22px;"></i>
-        <span class="fs-5 fw-bold">Dashboard</span>
-      </a>
-    </li>
-
-    <li class="menu-item">
-      <a href="/account" class="menu-link d-flex align-items-center py-3">
-        <%= image_tag "Account.png", alt: "Profile", width: 24, height:28, class: "me-3" %>
-        <span class="fs-5 fw-bold">Account</span>
-      </a>
-    </li>
-
-    <li class="menu-item">
-      <a href="/permissions" class="menu-link d-flex align-items-center py-3">
-        <%= image_tag "permission.png", alt: "Permissions", width: 24, height: 28, class: "me-3" %>
-        <span class="fs-5 fw-bold">Permissions</span>
-      </a>
-    </li>
-
-    <li class="menu-item mt-auto">
-      <div class="px-3 pb-4">
-        <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "btn btn-danger w-100 py-3 fw-bold rounded shadow-sm" %>
-      </div>
-    </li>
-  </ul>
-</aside>
-<%
-=end%>
-
-<%
-=begin%>
-
-
-<aside id="layout-menu" class="layout-menu menu-vertical bg-menu-theme d-flex flex-column vh-100 position-fixed" style="width: 260px; left: 0; top: 0; background-color: #343a40;">
-  <div class="app-brand demo d-flex align-items-center justify-content-center py-8">
-    <a href="/" class="app-brand-link text-decoration-none">
-      <span class="app-brand-text demo fw-bold ms-0 fs-3 text-primary">Venture Support</span>
-    </a>
-  </div>
-
-  <div class="menu-inner-shadow"></div>
-
-  <ul class="menu-inner py-5 px-1 d-flex flex-column flex-grow-1">
-    <li class="menu-item">
-      <a href="/" class="menu-link d-flex align-items-center py-3 text-light">
-        <i class="menu-icon tf-icons bx bx-home-smile me-3 text-light" style="font-size: 22px;"></i>
-        <span class="fs-5 fw-bold text-light">Dashboard</span>
-      </a>
-    </li>
-
-    <li class="menu-item">
-      <a href="/account" class="menu-link d-flex align-items-center py-3 text-light">
-        <%= image_tag "Account.png", alt: "Profile", width: 24, height:28, class: "me-3 bg-light rounded p-1" %>
-        <span class="fs-5 fw-bold text-light">Account</span>
-      </a>
-    </li>
-
-    <li class="menu-item">
-      <a href="/permissions" class="menu-link d-flex align-items-center py-3 text-light">
-        <%= image_tag "permission.png", alt: "Permissions", width: 24, height: 28, class: "me-3 bg-light rounded p-1" %>
-        <span class="fs-5 fw-bold text-light">Permissions</span>
-      </a>
-    </li>
-
-    <li class="menu-item mt-auto">
-      <div class="px-3 pb-4">
-        <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "btn btn-light w-100 py-3 fw-bold rounded shadow-sm text-dark" %>
-      </div>
-    </li>
-  </ul>
-</aside>
-<%
-=end%>
-
-
 <aside id="layout-menu" class="layout-menu menu-vertical bg-menu-theme d-flex flex-column vh-100 position-fixed" style="width: 260px; left: 0; top: 0; background-color: #f8f9fa;">
   <div class="app-brand demo d-flex align-items-center justify-content-center py-8">
     <a href="/" class="app-brand-link text-decoration-none">
-      <span class="app-brand-text demo fw-bold ms-0 fs-3 text-primary">Venture Support</span>
+      <span class="app-brand-text demo fw-bold ms-0 fs-3 text-primary"><%= t('sidebar.brand') %></span>
     </a>
   </div>
 
@@ -101,7 +12,7 @@
     <li class="menu-item">
       <a href="/" class="menu-link d-flex align-items-center py-3 text-dark">
         <i class="menu-icon tf-icons bx bx-home me-3 text-dark" style="font-size: 24px;"></i>
-        <span class="fs-5 fw-bold text-dark">Dashboard</span>
+        <span class="fs-5 fw-bold text-dark"><%= t('sidebar.menu.dashboard') %></span>
       </a>
     </li>
 
@@ -109,27 +20,8 @@
     <li class="menu-item">
       <a href="/account" class="menu-link d-flex align-items-center py-3 text-dark">
         <i class="bx bx-user-circle me-3 text-dark" style="font-size: 24px;"></i>
-        <span class="fs-5 fw-bold text-dark">Account</span>
+        <span class="fs-5 fw-bold text-dark"><%= t('sidebar.menu.account') %></span>
       </a>
     </li>
-
-    <!-- Permissions -->
-    <!--
-    <li class="menu-item">
-      <a href="/permissions" class="menu-link d-flex align-items-center py-3 text-dark">
-        <i class="bx bx-lock-alt me-3 text-dark" style="font-size: 24px;"></i>
-        <span class="fs-5 fw-bold text-dark">Permissions</span>
-      </a>
-    </li>
-
--->
-    <!-- Logout Button (Bottom) -->
-    <!--
-    <li class="menu-item mt-auto">
-      <div class="px-3 pb-4">
-        <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "btn btn-light w-100 py-3 fw-bold rounded shadow-sm text-dark" %>
-      </div>
-    </li>
-    -->
   </ul>
 </aside>

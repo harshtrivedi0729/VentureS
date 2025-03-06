@@ -1,29 +1,23 @@
 <div class="container-xxl flex-grow-1 container-p-y my-12">
-
-
   <div class="card mx-auto col-md-8 col-lg-6 shadow-sm">
-    <!-- Reduced Width -->
     <div class="card-header d-flex justify-content-between align-items-center">
-      <h3 class="mb-0">Contract Information</h3>
-
+      <h3 class="mb-0"><%= t('contracts.show.contract_info') %></h3>
     </div>
 
     <div class="card-body py-5">
       <div class="row">
-        <!-- Title & Description in One Line -->
         <div class="col-12 d-flex justify-content-between align-items-center">
-          <p><strong>Title:</strong>
+          <p><strong><%= t('contracts.show.title') %>:</strong>
             <span class="text-primary fw-bold"><%= @contract.title %></span>
           </p>
-          <p><strong>Description:</strong> <%= @contract.description %></p>
+          <p><strong><%= t('contracts.show.description') %>:</strong> <%= @contract.description %></p>
         </div>
 
-        <!-- Amount & Status in a Row -->
         <div class="col-12 d-flex justify-content-between">
-          <p><strong>Amount:</strong>
+          <p><strong><%= t('contracts.show.amount') %>:</strong>
             <span class="fw-bold text-success"><%= number_to_currency(@contract.amount) %></span>
           </p>
-          <p><strong>Status:</strong>
+          <p><strong><%= t('contracts.show.status') %>:</strong>
             <span class="badge <%= @contract.status == 'active' ? 'bg-success' : 'bg-danger' %>">
               <%= @contract.status.capitalize %>
             </span>
@@ -32,22 +26,22 @@
       </div>
 
       <div class="text-center mt-3">
-        <%= link_to "Create Invoice", new_contract_invoice_path(@contract), 
+        <%= link_to t('contracts.show.create_invoice'), new_contract_invoice_path(@contract), 
                     class: "btn btn-primary px-4 py-2 fw-bold rounded-pill shadow-sm" %>
       </div>
 
-      <h5 class="mt-4"><i class="fas fa-file-invoice-dollar"></i> Invoices</h5>
+      <h5 class="mt-4"><i class="fas fa-file-invoice-dollar"></i> <%= t('contracts.show.invoices') %></h5>
 
       <% if @contract.invoices.any? %>
       <div class="table-responsive mt-3">
         <table class="table table-striped">
           <thead class="table-dark">
             <tr>
-              <th>ID</th>
-              <th>Amount</th>
-              <th>Due Date</th>
-              <th>Status</th>
-              <th>Actions</th>
+              <th><%= t('contracts.show.invoice_id') %></th>
+              <th><%= t('contracts.show.invoice_amount') %></th>
+              <th><%= t('contracts.show.invoice_due_date') %></th>
+              <th><%= t('contracts.show.invoice_status') %></th>
+              <th><%= t('contracts.show.invoice_actions') %></th>
             </tr>
           </thead>
           <tbody>
@@ -63,7 +57,7 @@
                 </span>
               </td>
               <td>
-                <%= link_to "View", invoice_path(invoice), class: "btn btn-sm btn-primary" %>
+                <%= link_to t('contracts.show.view_invoice'), invoice_path(invoice), class: "btn btn-sm btn-primary" %>
               </td>
             </tr>
             <% end %>
@@ -71,11 +65,11 @@
         </table>
       </div>
       <% else %>
-      <p class="text-muted text-center mt-3">No invoices for this contract.</p>
+      <p class="text-muted text-center mt-3"><%= t('contracts.show.no_invoices') %></p>
       <% end %>
 
       <div class="text-center mt-4">
-        <%= link_to "Back to Contracts", contracts_path, 
+        <%= link_to t('contracts.show.back_to_contracts'), contracts_path, 
                     class: "btn btn-secondary px-4 py-2 fw-bold rounded-pill shadow-sm" %>
       </div>
     </div>

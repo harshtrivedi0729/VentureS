@@ -1,15 +1,15 @@
 <div class="container-xxl flex-grow-1 container-p-y d-flex flex-column align-items-center my-12">
-
-  
   <div class="card shadow-lg" style="max-width: 600px; width: 100%;">
     <div class="card-header text-center">
-      <h3 class="mb-0 fw-bold fs-4"><%= @invoice.persisted? ? "Update Invoice" : "Create Invoice" %></h3>
+      <h3 class="mb-0 fw-bold fs-4">
+        <%= @invoice.persisted? ? t('invoices.edit_title') : t('invoices.new_title') %>
+      </h3>
     </div>
 
     <div class="card-body py-3">
       <% if @invoice.errors.any? %>
       <div class="alert alert-danger">
-        <h4 class="alert-heading">Please fix the following errors:</h4>
+        <h4 class="alert-heading"><%= t('invoices.error_heading') %></h4>
         <ul>
           <% @invoice.errors.full_messages.each do |message| %>
           <li><%= message %></li>
@@ -18,36 +18,36 @@
       </div>
       <% end %>
 
-      <%= form_with model: @invoice, url: @invoice.persisted? ? invoice_path(@invoice) : invoices_path, 
-                    method: @invoice.persisted? ? :patch : :post, local: true, class: "needs-validation" do |f| %>
-
+      <%= form_with model: @invoice, local: true, class: "needs-validation" do |f| %>
       <!-- Contract Selection -->
       <div class="mb-3">
-        <%= f.label :contract_id, "Select Contract", class: "form-label fs-5 fw-bold" %>
+        <%= f.label :contract_id, t('invoices.contract_label'), class: "form-label fs-5 fw-bold" %>
         <span class="text-danger">*</span>
-        <%= f.collection_select :contract_id, Contract.all, :id, :title, { prompt: "Choose a Contract" }, 
-                class: "form-select fs-5", required: true %>
+        <%= f.collection_select :contract_id, Contract.all, :id, :title, { prompt: t('invoices.contract_prompt') }, 
+                                  class: "form-select fs-5", required: true %>
       </div>
 
       <!-- Amount Field -->
       <div class="mb-3">
-        <%= f.label :amount, "Invoice Amount ($)", class: "form-label fs-5 fw-bold" %>
+        <%= f.label :amount, t('invoices.amount_label'), class: "form-label fs-5 fw-bold" %>
         <span class="text-danger">*</span>
-        <%= f.number_field :amount, class: "form-control fs-5", required: true, step: "1", placeholder: "Enter invoice amount" %>
+        <%= f.number_field :amount, class: "form-control fs-5", required: true, step: "1", placeholder: t('invoices.amount_placeholder') %>
       </div>
 
       <!-- Due Date Field -->
       <div class="mb-3">
-        <%= f.label :due_date, "Due Date", class: "form-label fs-5 fw-bold" %>
+        <%= f.label :due_date, t('invoices.due_date_label'), class: "form-label fs-5 fw-bold" %>
         <span class="text-danger">*</span>
         <%= f.date_field :due_date, class: "form-control fs-5", required: true %>
       </div>
 
       <div class="d-flex justify-content-end">
-        <%= f.submit @invoice.persisted? ? "Update Invoice" : "Create Invoice", class: "btn btn-primary fs-6 fw-bold px-3 py-2 me-3" %>
-        <%= link_to "Cancel", invoices_path, class: "btn btn-secondary fs-6 fw-bold px-3 py-1" %>
-      </div>
+        <%= f.submit @invoice.persisted? ? t('invoices.update_button') : t('invoices.create_button'), 
+                class: "btn btn-primary fs-6 fw-bold px-3 py-2 me-3" %>
+        <%#= link_to t('invoices.cancel_button'), invoices_path, class: "btn btn-secondary fs-6 fw-bold px-3 py-1" %>
+        <%= link_to t('invoices.cancel_button'), invoices_path(locale: I18n.locale), class: "btn btn-secondary fs-6 fw-bold px-3 py-1" %>
 
+      </div>
       <% end %>
     </div>
   </div>

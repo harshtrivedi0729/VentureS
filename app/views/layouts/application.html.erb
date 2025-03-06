@@ -25,6 +25,8 @@
   <%= javascript_include_tag "https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js" %>
   <%= javascript_include_tag "https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js" %>
 
+  <%= link_to "English", url_for(locale: :en) %> |
+  <%= link_to "日本語", url_for(locale: :ja) %>
 
 
   <style>
@@ -172,9 +174,11 @@
       <div>
         © <script>
           document.write(new Date().getFullYear());
-        </script>, made with ❤️ by <b>Harsh Trivedi</b>
+        </script>,
+        <%= t('footer.made_with_love') %> <b>Harsh Trivedi</b>
       </div>
     </footer>
+
 
   </div>
   <% end %>
@@ -195,12 +199,8 @@
   <script src="../assets/js/main.js"></script>
   <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
   <script src="../assets/vendor/js/menu.js"></script>
-
   <script src="../assets/vendor/libs/popper/popper.js"></script>
-
   <script src="../assets/vendor/js/bootstrap.js"></script>
-
-
 </body>
 
 </html>
