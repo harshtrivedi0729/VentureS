@@ -195,6 +195,58 @@ body, html {
   }
 }
 
+.language-switcher {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.language-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.language-btn:hover {
+  background: #0056b3;
+}
+
+.language-dropdown {
+  display: none;
+  position: absolute;
+  background: white;
+  border-radius: 5px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  margin-top: 5px;
+  min-width: 140px;
+  overflow: hidden;
+  right: 0;
+}
+
+.language-switcher:hover .language-dropdown {
+  display: block;
+}
+
+.language-link {
+  display: block;
+  padding: 10px;
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.language-link:hover {
+  background: #007bff;
+  color: white;
+}
+
+
 @import "bootstrap";
 
 

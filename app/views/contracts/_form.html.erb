@@ -36,7 +36,7 @@
             <div class="col-md-6 mb-3">
               <%= f.label :amount, t('contracts.total_amount'), class: "form-label fs-5 fw-bold" %>
               <span class="text-danger">*</span>
-              <%= f.number_field :amount, class: "form-control fs-5", step: "1", placeholder: t('contracts.enter_total_amount'), required: true %>
+              <%= f.number_field :amount, class: "form-control fs-5", step: "1", placeholder: t('contracts.total_amount'), required: true %>
             </div>
             <div class="col-md-6 mb-3">
               <%= f.label :remaining_amount, t('contracts.remaining_amount'), class: "form-label fs-5 fw-bold" %>
@@ -47,7 +47,7 @@
           <div class="mb-3">
             <%= f.label :description, t('contracts.description'), class: "form-label fs-5 fw-bold" %>
             <span class="text-danger">*</span>
-            <%= f.text_area :description, class: "form-control fs-5", rows: 5, placeholder: t('contracts.enter_description'), required: true %>
+            <%= f.text_area :description, class: "form-control fs-5", rows: 5, placeholder: t('contracts.description'), required: true %>
           </div>
 
           <div class="row">
@@ -67,12 +67,12 @@
             <%= f.label :status, t('contracts.status'), class: "form-label fs-5 fw-bold" %>
             <span class="text-danger">*</span>
             <%= f.select :status, [
-                  [t('contracts.status_active'), "active"],
-                  [t('contracts.status_pending'), "pending"],
-                  [t('contracts.status_completed'), "completed"],
-                  [t('contracts.status_cancelled'), "cancelled"]
+                  [t('contracts.statuses.active'), "active"],
+                  [t('contracts.statuses.pending'), "pending"],
+                  [t('contracts.statuses.completed'), "completed"],
+                  [t('contracts.statuses.cancelled'), "cancelled"]
                 ],
-                { prompt: t('contracts.select_status') }, class: "form-select fs-5", required: true
+                { prompt: t('contracts.selectes.status') }, class: "form-select fs-5", required: true
               %>
           </div>
 

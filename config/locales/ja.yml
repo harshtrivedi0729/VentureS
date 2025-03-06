@@ -40,7 +40,7 @@ ja:
     create_button: "請求書を作成"
     update_button: "請求書を更新"
     cancel_button: "キャンセル"
-    title: "請求書"
+    title_head: "請求書"
     new_invoice: "新しい請求書"
     invoice_id: "請求書ID"
     contract: "契約"
@@ -124,6 +124,11 @@ ja:
       edit: "編集"
       delete: "削除"
       confirm_delete: "この契約を削除してもよろしいですか？"
+    statuses:
+      active: "アクティブ"
+      pending: "保留中"
+      completed: "完了"
+      cancelled: "キャンセル済み"
   users:
     role: "役割"
     email: "メール"

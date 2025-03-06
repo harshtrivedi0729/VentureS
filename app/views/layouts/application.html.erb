@@ -25,8 +25,16 @@
   <%= javascript_include_tag "https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js" %>
   <%= javascript_include_tag "https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js" %>
 
-  <%= link_to "English", url_for(locale: :en) %> |
-  <%= link_to "日本語", url_for(locale: :ja) %>
+  <div class="language-switcher">
+  <button class="language-btn">
+    🌐 Language ▼
+  </button>
+  <div class="language-dropdown">
+    <%= link_to "🇺🇸 English", url_for(locale: :en), class: "language-link" %>
+    <%= link_to "🇯🇵 日本語", url_for(locale: :ja), class: "language-link" %>
+  </div>
+</div>
+
 
 
   <style>
@@ -80,7 +88,7 @@
     /* MAIN CONTENT AREA */
     .content {
       position: absolute;
-      top: 70px;
+      top: 10px;
       left: 260px;
       width: calc(100% - 260px);
       height: calc(100vh - 130px);
