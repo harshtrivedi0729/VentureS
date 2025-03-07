@@ -1,48 +1,68 @@
-<h2><%= t("users.management") %></h2>
+<div class="container my-7">
+  <h2 class="text-center my-4"><%= t("users.management") %></h2> <!-- Title with same styling -->
 
-<table id="usersTable" class="table table-striped">
-  <thead>
-    <tr>
-      <th><%= t("users.name") %></th>
-      <th><%= t("users.email") %></th>
-      <th><%= t("users.role") %></th>
-      <th><%= t("users.status") %></th>
-      <th><%= t("users.actions") %></th>
-    </tr>
-  </thead>
-  <tbody>
- 
-
-    <% @users.each do |user| %>
-      <tr>
-        <td><%= user.name %></td>
-        <td><%= user.email %></td>
-        <td><%= user.role %></td>
-        <td><%= user.status %></td>
-        <td>
-          <%= link_to t("users.view"), admin_user_path(user), class: "btn btn-primary btn-sm" %>
-          <% if user.status == "pending" %>
-            <%= button_to t("users.approve"), admin_user_path(user, status: "approved"), method: :patch, class: "btn btn-success btn-sm" %>
-            <%= button_to t("users.reject"), admin_user_path(user, status: "rejected"), method: :patch, class: "btn btn-danger btn-sm" %>
+  <div class="card p-4 shadow-lg"> <!-- Matching Contracts Page Theme -->
+    <div class="table-responsive">
+      <table id="usersTable" class="table table-hover table-bordered text-center">
+        <thead class="table-primary">
+          <tr>
+            <th><%= t("users.name") %></th>
+            <th><%= t("users.email") %></th>
+            <th><%= t("users.role") %></th>
+            <th class="text-center"><%= t("users.status") %></th>
+            <th class="text-center"><%= t("users.actions") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @users.each do |user| %>
+          <tr>
+            <td><%= user.name %></td>
+            <td><%= user.email %></td>
+            <td><%= user.role %></td>
+            <td class="text-center">
+              <% status_class = case user.status.to_s
+                when 'approved' then 'bg-success'
+                when 'pending' then 'bg-warning text-dark'
+                when 'rejected' then 'bg-danger'
+                else 'bg-secondary'
+              end %>
+              <span class="badge <%= status_class %>">
+                <%= user.status.to_s.present? ? user.status.capitalize : "Pending" %>
+              </span>
+            </td>
+            <td class="text-center">
+              <div class="btn-group">
+                <%= link_to t("users.view"), admin_user_path(user), class: "btn btn-primary btn-sm mx-1" %>
+                <% if user.status == "pending" %>
+                  <%= button_to t("users.approve"), admin_user_path(user, status: "approved"), method: :patch, class: "btn btn-success btn-sm mx-1" %>
+                  <%= button_to t("users.reject"), admin_user_path(user, status: "rejected"), method: :patch, class: "btn btn-danger btn-sm mx-1" %>
+                <% end %>
+              </div>
+            </td>
+          </tr>
           <% end %>
-        </td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
 
-<!-- Add this script at the end of your file -->
+<!-- DataTable Script -->
 <script>
-  $(document).ready(function () {
+  $(document).ready(function() {
     var lang = "<%= I18n.locale %>"; // Detect current locale
     var dataTableLangUrl = lang === "ja" ? "//cdn.datatables.net/plug-ins/1.13.4/i18n/ja.json" : "//cdn.datatables.net/plug-ins/1.13.4/i18n/en-GB.json";
-    
+
     $("#usersTable").DataTable({
       responsive: true,
       paging: true,
       searching: true,
       ordering: true,
-      lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "<%= t('datatable.all') %>"]],
+      autoWidth: false,
+      lengthMenu: [
+        [10, 25, 50, -1],
+        [10, 25, 50, "<%= t('datatable.all') %>"]
+      ],
       language: {
         url: dataTableLangUrl
       }

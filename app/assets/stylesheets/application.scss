@@ -60,7 +60,7 @@ body {
 }
 
 .layout-page {
-  margin-top: 70px; /* Prevents content from being hidden under the navbar */
+  margin-top: 80px; /* Prevents content from being hidden under the navbar */
 }
 
 .main-content {
@@ -202,8 +202,7 @@ body, html {
 }
 
 .language-btn {
-  background: #007bff;
-  color: white;
+  color: rgb(221, 236, 246);
   border: none;
   padding: 10px 15px;
   font-size: 16px;
@@ -245,6 +244,51 @@ body, html {
   background: #007bff;
   color: white;
 }
+
+/* Remove background color from card */
+.card {
+  background-color: #ffffff !important;  /* Set to white */
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); /* Add a soft shadow */
+}
+
+/* Remove background from table */
+.table-responsive {
+  background-color: transparent !important; /* Make it fully transparent */
+}
+
+/* Ensure table itself has a white background */
+.table {
+  background-color: #ffffff !important;
+}
+
+/* Remove background color from th and td */
+.table th,
+.table td {
+  background-color: transparent !important;
+}
+
+/* Remove background color from DataTables search and pagination */
+.dataTables_wrapper {
+  background-color: transparent !important;
+}
+
+.container-fluid {
+  padding: 20px !important; /* Adjust padding for better spacing */
+}
+
+.card {
+  padding: 20px !important; /* Reduce tight spacing inside the card */
+}
+
+.table-responsive {
+  padding: 10px !important; /* Ensure the table is not touching edges */
+}
+
+.table-primary {
+  background-color: #a3bdd8 !important; /* Adjust blue shade */
+  color: white !important;
+}
+
 
 
 @import "bootstrap";

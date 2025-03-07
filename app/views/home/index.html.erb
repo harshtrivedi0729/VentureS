@@ -125,7 +125,7 @@
 
         <div class="card-custom">
           <%= link_to invoices_path do %>
-          <%= image_tag "avatars/Invoice.png", alt: t('dashboard.cards.invoice'), width: "180", height: "180", class: "rounded img-fluid" %>
+          <%= image_tag "avatars/#{t('images.invoice')}", alt: t('dashboard.cards.invoice'), width: "180", height: "180", class: "rounded img-fluid" %>
           <p class="mt-2 fs-5"><%= t('dashboard.cards.invoice') %></p>
           <% end %>
         </div>
@@ -140,7 +140,7 @@
 
     <!-- Footer -->
     <footer class="footer">
-      <p class="mb-0 text-muted">© 2025, <%= t('dashboard.footer.made_with') %> <b>Harsh Trivedi</b></p>
+      <p class="mb-0 text-muted">© 2025, <%= t('dashboard.footer.made_with') %> <b><%=t('dashboard.footer.app') %></b></p>
     </footer>
     <!-- / Footer -->
   </div>

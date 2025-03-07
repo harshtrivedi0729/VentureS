@@ -36,6 +36,7 @@ ja:
     contract_prompt: "契約を選択してください"
     amount_label: "請求額 ($)"
     amount_placeholder: "請求額を入力してください"
+    list_description: "すべての請求書は以下に記載されています。"
     due_date_label: "期日"
     create_button: "請求書を作成"
     update_button: "請求書を更新"
@@ -194,6 +195,11 @@ ja:
     unhappy: "不満ですか？"
     confirm_cancel: "本当に削除しますか？"
     back: "戻る"
+    select_role: "役割を選択します:"
+  roles:
+    accountant: "会計士"
+    sales_head: "営業責任者"
+    sales: "営業"
   sessions:
     welcome: "ベンチャーサポートへようこそ！"
     sign_in_message: "アカウントにサインインして冒険を始めましょう"
@@ -206,6 +212,8 @@ ja:
     reset_password: "パスワードをリセット"
     new_user: "新しいユーザーですか？"
     create_account: "アカウントを作成"
+  invalid_email: "無効な電子メール"
+  password_min_length: "8文字を入力する必要があります"
   passwords:
     forgot_password: "パスワードをお忘れですか？"
     instruction: "メールアドレスを入力すると、パスワードをリセットするリンクを送信します。"
@@ -242,6 +250,9 @@ ja:
     reject: "拒否"
     form_title: "ユーザーフォーム"
     submit: "送信"
+    pending: "保留中"
   datatable:
     all: "すべて"
-
+  images:
+    invoice: "Invoice_ja.png"
+  user_management: "ユーザー管理"

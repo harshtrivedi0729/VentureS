@@ -24,9 +24,10 @@
   <!-- DataTables JS -->
   <%= javascript_include_tag "https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js" %>
   <%= javascript_include_tag "https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js" %>
+   <%= javascript_include_tag "packs/form_validation" %>
 
   <div class="language-switcher">
-  <button class="language-btn">
+  <button class="language-btn btn-primary">
     🌐 Language ▼
   </button>
   <div class="language-dropdown">
@@ -34,7 +35,6 @@
     <%= link_to "🇯🇵 日本語", url_for(locale: :ja), class: "language-link" %>
   </div>
 </div>
-
 
 
   <style>
@@ -88,16 +88,14 @@
     /* MAIN CONTENT AREA */
     .content {
       position: absolute;
-      top: 10px;
+      top: 70px; /* Ensures content starts below navbar */
       left: 260px;
       width: calc(100% - 260px);
       height: calc(100vh - 130px);
-      /* 70px navbar + 60px footer */
+      padding-top: 20px; /* ADDED PADDING TO SEPARATE NAVBAR */
       background: #f8f9fa;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
     }
 
     /* FOOTER */
@@ -139,19 +137,23 @@
 
       .navbar {
         left: 0;
+        width: 100%; /* FIXED NAVBAR WIDTH IN MOBILE VIEW */
       }
 
       .content {
-        margin-left: 0;
+        left: 0;
         width: 100%;
+        height: calc(100vh - 130px);
+        padding-top: 80px; /* INCREASED PADDING IN MOBILE */
       }
 
       .footer {
-        margin-left: 0;
+        left: 0;
         width: 100%;
       }
     }
   </style>
+
 
 
 </head>
@@ -183,7 +185,7 @@
         © <script>
           document.write(new Date().getFullYear());
         </script>,
-        <%= t('footer.made_with_love') %> <b>Harsh Trivedi</b>
+        <%= t('footer.made_with_love') %> <b><%=t('app_name') %></b>
       </div>
     </footer>
 

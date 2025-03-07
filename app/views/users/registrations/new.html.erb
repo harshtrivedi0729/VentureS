@@ -38,14 +38,17 @@
           </div>
 
           <div class="mb-3">
-            <%= f.label :role, "Select Role", class: "form-label fs-5 fw-bold" %>
+            <%= f.label :role, t('registrations.select_role'), class: "form-label fs-5 fw-bold" %>
             <div class="input-group">
               <span class="input-group-text"><i class="fas fa-user-tag"></i></span>
-              <%= f.select :role, User::ROLES.map { |r| [r, r] }, 
-      { prompt: "Choose a Role" }, 
-      class: "form-select", required: true %>
+              <%= f.select :role, User::ROLES.map { |r| [t("roles.#{r.parameterize.underscore}"), r] }, 
+  { prompt: t('registrations.select_role') }, 
+  class: "form-select", required: true %>
             </div>
           </div>
+
+
+
 
           <div class="text-center py-3">
             <%= f.submit t('registrations.sign_up'), class: "btn btn-primary w-50" %>

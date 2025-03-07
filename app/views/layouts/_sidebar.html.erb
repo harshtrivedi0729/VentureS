@@ -24,12 +24,12 @@
       </a>
     </li>
 
-    <% if current_user&.role == "Super-Admin" %>
+    <% if current_user&.role == "Accountant" %>
       <!-- User Management -->
       <li class="menu-item">
         <a href="<%= admin_users_path %>" class="menu-link d-flex align-items-center py-3 text-dark">
           <i class="bx bx-group me-3 text-dark" style="font-size: 24px;"></i>
-          <span class="fs-5 fw-bold text-dark">User Management</span>
+          <span class="fs-5 fw-bold text-dark"><%=t('user_management')%></span>
         </a>
       </li>
     <% end %>
