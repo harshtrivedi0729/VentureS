@@ -3,6 +3,11 @@ class ApplicationController < ActionController::Base
 
   before_action :authenticate_user!, unless: -> { devise_controller? }
 
+    # Redirect to login page after sign-up
+    def after_sign_up_path_for(resource)
+      new_user_session_path
+    end
+
   def after_sign_out_path_for(resource_or_scope)
     new_user_session_path # Redirect to sign-in page after logout
   end

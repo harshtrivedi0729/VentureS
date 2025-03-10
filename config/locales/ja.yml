@@ -186,7 +186,6 @@ ja:
     waiting_confirmation: "現在、%{email}の確認待ちです"
     password: "パスワード"
     password_hint: "変更しない場合は空白のままにしてください"
-    password_min_length: "最低%{length}文字"
     password_confirmation: "パスワードの確認"
     current_password: "現在のパスワード"
     current_password_hint: "変更を確認するために現在のパスワードが必要です"
@@ -213,7 +212,7 @@ ja:
     new_user: "新しいユーザーですか？"
     create_account: "アカウントを作成"
   invalid_email: "無効な電子メール"
-  password_min_length: "8文字を入力する必要があります"
+  invalid_password: "無効なパスワード"
   passwords:
     forgot_password: "パスワードをお忘れですか？"
     instruction: "メールアドレスを入力すると、パスワードをリセットするリンクを送信します。"
@@ -256,3 +255,33 @@ ja:
   images:
     invoice: "Invoice_ja.png"
   user_management: "ユーザー管理"
+  user_details: "ユーザーの詳細"
+  approved: 承認された"
+  rejected: "拒否されました"
+  pending: "保留中"
+  back_to_users: "ユーザーに戻る"
+  name: "名前"
+  email: "電子メール"
+  role: "役割"
+  status: "状態"
+  devise:
+    failure:
+      not_approved: "あなたのアカウントはまだ承認されていません。管理者の承認をお待ちください。"
+      rejected: "アカウントは拒否されました。再度アカウントを作成してください。"
+    sessions:
+      signed_in: "ログインしました。"
+      signed_out: "ログアウトしました。"
+      already_signed_out: "既にログアウトしています。"
+    passwords:
+      send_instructions: "パスワードのリセット手順をメールで送信しました。"
+      updated: "パスワードが正常に更新されました。"
+    registrations:
+      signed_up: "アカウントを作成しました。管理者の承認をお待ちください。"
+      updated: "アカウント情報を更新しました。"
+      destroyed: "アカウントを削除しました。"
+    confirmations:
+      send_instructions: "確認メールを送信しました。"
+      confirmed: "アカウントが確認されました。"
+    unlocks:
+      send_instructions: "アカウントのロック解除手順をメールで送信しました。"
+      unlocked: "アカウントがロック解除されました。"

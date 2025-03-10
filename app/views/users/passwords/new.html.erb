@@ -36,16 +36,21 @@
           <h4 class="mb-1"><%= t('passwords.forgot_password') %> 🔒</h4>
           <p class="mb-6"><%= t('passwords.instruction') %></p>
 
-          <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+
+
+          <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, id: "forgot-password-form" }) do |f| %>
           <div class="mb-3">
             <%= f.label :email, t('passwords.email'), class: "form-label fs-5 fw-bold" %>
-            <%= f.email_field :email, class: "form-control", autofocus: true, autocomplete: "email", required: true, placeholder: t('passwords.email_placeholder') %>
+            <%= f.email_field :email, class: "form-control", id: "user_email", autofocus: true, autocomplete: "email", required: true, placeholder: t('passwords.email_placeholder') %>
+            <span id="email-error" class="text-danger d-block"></span> <!-- Error message appears here -->
           </div>
 
           <div class="text-center py-3">
             <%= f.submit t('passwords.send_link'), class: "btn btn-primary w-50" %>
           </div>
           <% end %>
+
+
 
           <p class="text-center">
             <span><%= t('passwords.remember_password') %></span>
@@ -67,3 +72,9 @@
     }
   });
 </script>
+
+
+
+
+
+

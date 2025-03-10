@@ -9,27 +9,42 @@ document.addEventListener("DOMContentLoaded", function () {
       const email = document.getElementById("email");
       const emailError = document.getElementById("email-error");
       const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-      if (!emailPattern.test(email.value.trim())) {
-        emailError.textContent = "<%= t('sessions.invalid_email') %>";
+
+      if (!email.value.trim()) {
+        emailError.textContent = "Email is required";
+        email.classList.add("is-invalid");
+        isValid = false;
+      } else if (!emailPattern.test(email.value.trim())) {
+        emailError.textContent = "Invalid Email format";
+        email.classList.add("is-invalid");
         isValid = false;
       } else {
         emailError.textContent = "";
+        email.classList.remove("is-invalid");
       }
 
       // Password validation
       const password = document.getElementById("password");
       const passwordError = document.getElementById("password-error");
-      if (password.value.length < 6) {
-        passwordError.textContent = "<%= t('sessions.password_min_length') %>";
+
+      if (!password.value.trim()) {
+        passwordError.textContent = "Password is required";
+        password.classList.add("is-invalid");
+        isValid = false;
+      } else if (password.value.length < 8) {
+        passwordError.textContent = "Password must be at least 8 characters";
+        password.classList.add("is-invalid");
         isValid = false;
       } else {
         passwordError.textContent = "";
+        password.classList.remove("is-invalid");
       }
-
+    
       // Prevent form submission if validation fails
       if (!isValid) {
         event.preventDefault();
       }
+ 
     });
   }
 });

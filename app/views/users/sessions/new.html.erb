@@ -18,7 +18,7 @@
           </div>
           <% end %>
 
-          <h4 class="mb-1"><%= t('sessions.welcome') %>👋</h4>
+          <h4 class="mb-1"><%= t('sessions.welcome')%>👋</h4>
           <p class="mb-6"><%= t('sessions.sign_in_message') %></p>
 
           <%= form_for(User.new, url: session_path(:user), html: { id: "login-form" }) do |f| %>

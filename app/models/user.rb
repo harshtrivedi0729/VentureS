@@ -19,6 +19,22 @@ class User < ApplicationRecord
   before_create :generate_otp
   after_initialize :set_default_status, if: :new_record?
 
+  # Override active_for_authentication?
+  def active_for_authentication?
+    super && status == "approved"
+  end
+  
+  # Custom failure message
+  def inactive_message
+    if status == "pending"
+      :not_approved
+    elsif status == "rejected"
+      :rejected
+    else
+      super
+    end
+  end
+
   def set_default_status
     self.status ||= "pending"
   end

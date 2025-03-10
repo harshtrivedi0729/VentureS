@@ -10,14 +10,11 @@ class Users::SessionsController < Devise::SessionsController
     def new
      
       super
-    end
-  
-  
+    end  
 
     def create
 
       user = User.find_by(email: params[:user][:email])
-
 
       if user&.valid_password?(params[:user][:password])
         # Store user ID in session for OTP verification

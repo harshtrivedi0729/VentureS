@@ -15,40 +15,48 @@
           <p class="mb-6"><%= t('registrations.join_us') %></p>
 
           <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-          <%= render "users/shared/error_messages", resource: resource %>
 
           <div class="mb-3">
             <%= f.label :name, t('registrations.name'), class: "form-label fs-5 fw-bold" %>
-            <%= f.text_field :name, class: "form-control", required: true %>
+            <%= f.text_field :name, class: "form-control #{'is-invalid' if resource.errors[:name].present?}", required: true %>
+            <% resource.errors[:name].each do |error| %>
+              <span class="text-danger d-block"><%= error %></span>
+            <% end %>
           </div>
 
           <div class="mb-3">
             <%= f.label :email, t('registrations.email'), class: "form-label fs-5 fw-bold" %>
-            <%= f.email_field :email, class: "form-control", autofocus: true, autocomplete: "email", required: true %>
+            <%= f.email_field :email, class: "form-control #{'is-invalid' if resource.errors[:email].present?}", autofocus: true, autocomplete: "email", required: true %>
+            <% resource.errors[:email].each do |error| %>
+              <span class="text-danger d-block"><%= error %></span>
+            <% end %>
           </div>
 
           <div class="mb-3">
             <%= f.label :password, t('registrations.password'), class: "form-label fs-5 fw-bold" %>
-            <%= f.password_field :password, class: "form-control", autocomplete: "new-password", required: true %>
+            <%= f.password_field :password, class: "form-control #{'is-invalid' if resource.errors[:password].present?}", autocomplete: "new-password", required: true %>
+            <% resource.errors[:password].each do |error| %>
+              <span class="text-danger d-block"><%= error %></span>
+            <% end %>
           </div>
 
           <div class="mb-3">
             <%= f.label :password_confirmation, t('registrations.password_confirmation'), class: "form-label fs-5 fw-bold" %>
-            <%= f.password_field :password_confirmation, class: "form-control", autocomplete: "new-password", required: true %>
+            <%= f.password_field :password_confirmation, class: "form-control #{'is-invalid' if resource.errors[:password_confirmation].present?}", autocomplete: "new-password", required: true %>
+            <% resource.errors[:password_confirmation].each do |error| %>
+              <span class="text-danger d-block"><%= error %></span>
+            <% end %>
           </div>
 
           <div class="mb-3">
             <%= f.label :role, t('registrations.select_role'), class: "form-label fs-5 fw-bold" %>
-            <div class="input-group">
-              <span class="input-group-text"><i class="fas fa-user-tag"></i></span>
-              <%= f.select :role, User::ROLES.map { |r| [t("roles.#{r.parameterize.underscore}"), r] }, 
-  { prompt: t('registrations.select_role') }, 
-  class: "form-select", required: true %>
-            </div>
+            <%= f.select :role, User::ROLES.map { |r| [t("roles.#{r.parameterize.underscore}"), r] }, 
+                { prompt: t('registrations.select_role') }, 
+                class: "form-select #{'is-invalid' if resource.errors[:role].present?}", required: true %>
+            <% resource.errors[:role].each do |error| %>
+              <span class="text-danger d-block"><%= error %></span>
+            <% end %>
           </div>
-
-
-
 
           <div class="text-center py-3">
             <%= f.submit t('registrations.sign_up'), class: "btn btn-primary w-50" %>

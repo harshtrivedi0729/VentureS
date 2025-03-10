@@ -211,7 +211,6 @@ en:
     waiting_confirmation: "Currently waiting confirmation for: %{email}"
     password: "Password"
     password_hint: "Leave blank if you don't want to change it"
-    password_min_length: "%{length} characters minimum"
     password_confirmation: "Confirm Password"
     current_password: "Current Password"
     current_password_hint: "We need your current password to confirm your changes"
@@ -238,7 +237,7 @@ en:
     new_user: "New on our platform?"
     create_account: "Create an account"
   invalid_email: "Invalid Email"
-  password_min_length: "You have to enter 8 characters"
+  invalid_password: "Invalid Password"
   passwords:
     forgot_password: "Forgot Your Password?"
     instruction: "Enter your email and we'll send you a link to reset your password."
@@ -280,3 +279,16 @@ en:
   images:
     invoice: "Invoice_en.png"
   user_management: "User Management"
+  user_details: "User Details"
+  approved: "Approved"
+  rejected: "Rejected"
+  pending: "Pending"
+  back_to_users: "Back to Users"
+  name: "Name"
+  email: "Email"
+  role: "Role"
+  status: "Status"
+  devise:
+    failure:
+      not_approved: "Your account has not been approved yet. Please wait for admin approval."
+      rejected: "Your account has been rejected. Please Create an account again."
