@@ -47,7 +47,6 @@ class Admin::UsersController < ApplicationController
     else
       flash[:alert] = "Error approving the user."
     end
-    # redirect_to admin_users_path
   end
 
   def reject
@@ -57,9 +56,6 @@ class Admin::UsersController < ApplicationController
     else
       flash[:alert] = "Error rejecting the user."
     end
-    # redirect_to admin_users_path
   end
 
 end
-
-

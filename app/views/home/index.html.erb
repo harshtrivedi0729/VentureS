@@ -1,87 +1,4 @@
-<style>
-  body {
-    overflow: hidden;
-  }
-
-  .content-wrapper {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding-top: 50px;
-  }
-
-  /* Heading Styling */
-  .dashboard-heading {
-    font-size: 36px;
-    font-weight: bold;
-    color: #333;
-    text-align: center;
-    margin-bottom: 50px;
-  }
-
-  /* Dashboard Cards Layout */
-  .dashboard-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-    max-width: 1000px;
-    width: 100%;
-    justify-content: center;
-  }
-
-  /* Card Styling */
-  .card-custom {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-    text-align: center;
-    font-weight: bold;
-    padding: 20px;
-    cursor: pointer;
-    height: 250px;
-    margin-bottom: 350px;
-  }
-
-  .card-custom:hover {
-    transform: translateY(-5px);
-    box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.15);
-  }
-
-  /* Footer */
-  .footer {
-    width: 100%;
-    background-color: #f8f9fa;
-    padding: 10px;
-    text-align: center;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-  }
-
-  /* Responsive Fix */
-  @media (max-width: 900px) {
-    .dashboard-cards {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 600px) {
-    .dashboard-cards {
-      grid-template-columns: repeat(1, 1fr);
-    }
-  }
-</style>
-
-
-
+<%= stylesheet_link_tag 'dashboard', media: 'all' %>
 
 <div class="layout-wrapper layout-content-navbar">
   <div class="layout-container">
@@ -92,14 +9,14 @@
       <div class="dashboard-cards">
         <div class="card-custom">
           <%= link_to contracts_path do %>
-          <%= image_tag "avatars/contract.png", alt: t('dashboard.cards.contract'), width: "180", height: "180", class: "rounded img-fluid mb-2" %>
-          <p class="mt-2 fs-5"><%= t('dashboard.cards.contract') %></p>
+            <%= image_tag "avatars/contract.png", alt: t('dashboard.cards.contract'), width: "180", height: "180", class: "rounded img-fluid mb-2" %>
+            <p class="mt-2 fs-5"><%= t('dashboard.cards.contract') %></p>
           <% end %>
         </div>
         <div class="card-custom">
           <%= link_to invoices_path do %>
-          <%= image_tag "avatars/#{t('images.invoice')}", alt: t('dashboard.cards.invoice'), width: "200", height: "200", class: "rounded img-fluid" %>
-          <p class="mt-2 fs-5"><%= t('dashboard.cards.invoice') %></p>
+            <%= image_tag "avatars/#{t('images.invoice')}", alt: t('dashboard.cards.invoice'), width: "200", height: "200", class: "rounded img-fluid" %>
+            <p class="mt-2 fs-5"><%= t('dashboard.cards.invoice') %></p>
           <% end %>
         </div>
         <div class="card-custom">

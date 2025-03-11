@@ -59,13 +59,12 @@
       searching: true,
       ordering: true,
       autoWidth: false,
-      lengthMenu: [
-        [10, 25, 50, -1],
-        [10, 25, 50, "<%= t('datatable.all') %>"]
-      ],
+      pageLength: 10,  // Always show only 10 entries per page
+      lengthChange: false, // Remove dropdown to change the number of entries per page
       language: {
         url: dataTableLangUrl
       }
     });
   });
 </script>
+
