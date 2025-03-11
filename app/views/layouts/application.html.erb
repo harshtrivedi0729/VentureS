@@ -24,137 +24,17 @@
   <!-- DataTables JS -->
   <%= javascript_include_tag "https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js" %>
   <%= javascript_include_tag "https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js" %>
-   <%= javascript_include_tag "packs/form_validation" %>
+  <%= javascript_include_tag "packs/form_validation" %>
 
   <div class="language-switcher">
-  <button class="language-btn btn-primary">
-    🌐 Language ▼
-  </button>
-  <div class="language-dropdown">
-    <%= link_to "🇺🇸 English", url_for(locale: :en), class: "language-link" %>
-    <%= link_to "🇯🇵 日本語", url_for(locale: :ja), class: "language-link" %>
+    <button class="language-btn btn-primary">
+      🌐 Language ▼
+    </button>
+    <div class="language-dropdown">
+      <%= link_to "🇺🇸 English", url_for(locale: :en), class: "language-link" %>
+      <%= link_to "🇯🇵 日本語", url_for(locale: :ja), class: "language-link" %>
+    </div>
   </div>
-</div>
-
-
-  <style>
-    /* FIX CONTENT MOVEMENT AND REMOVE SCROLL */
-    html,
-    body {
-      overflow: hidden;
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* MAIN LAYOUT */
-    .layout {
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      width: 100vw;
-      overflow: hidden;
-      position: relative;
-    }
-
-    /* SIDEBAR */
-    .sidebar {
-      width: 260px;
-      height: 100%;
-      position: fixed;
-      left: 0;
-      top: 0;
-      background: #fff;
-      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
-      z-index: 1000;
-    }
-
-    /* NAVBAR */
-    .navbar {
-      height: 70px;
-      position: fixed;
-      top: 0;
-      left: 260px;
-      right: 0;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
-      z-index: 1050;
-    }
-
-    /* MAIN CONTENT AREA */
-    .content {
-      position: absolute;
-      top: 70px; /* Ensures content starts below navbar */
-      left: 260px;
-      width: calc(100% - 260px);
-      height: calc(100vh - 130px);
-      padding-top: 20px; /* ADDED PADDING TO SEPARATE NAVBAR */
-      background: #f8f9fa;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* FOOTER */
-    .footer {
-      position: fixed;
-      bottom: 0;
-      left: 260px;
-      width: calc(100% - 260px);
-      height: 45px;
-      background: #f8f9fa;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
-      z-index: 800;
-    }
-
-    /* REMOVE SCROLL MOVEMENT */
-    .content::-webkit-scrollbar {
-      display: none;
-    }
-
-    /* PREVENT SCROLLING WITH MOUSE */
-    body,
-    html {
-      overscroll-behavior: none;
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 992px) {
-      .sidebar {
-        left: -260px;
-        transition: left 0.3s ease-in-out;
-      }
-
-      .sidebar.show {
-        left: 0;
-      }
-
-      .navbar {
-        left: 0;
-        width: 100%; /* FIXED NAVBAR WIDTH IN MOBILE VIEW */
-      }
-
-      .content {
-        left: 0;
-        width: 100%;
-        height: calc(100vh - 130px);
-        padding-top: 80px; /* INCREASED PADDING IN MOBILE */
-      }
-
-      .footer {
-        left: 0;
-        width: 100%;
-      }
-    }
-  </style>
-
-
 
 </head>
 
@@ -165,31 +45,18 @@
   </div>
   <% else %>
   <div class="layout">
+    <!-- NAVBAR -->
+    <%= render 'layouts/navbar' %>
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <%= render 'layouts/sidebar' %>
     </aside>
-
-    <!-- NAVBAR -->
-    <%= render 'layouts/navbar' %>
-
     <!-- CONTENT -->
     <div class="content">
       <%= yield %>
     </div>
-
     <!-- FOOTER -->
-
-    <footer class="footer">
-      <div>
-        © <script>
-          document.write(new Date().getFullYear());
-        </script>,
-        <%= t('footer.made_with_love') %> <b><%=t('app_name') %></b>
-      </div>
-    </footer>
-
-
+    <%= render 'layouts/footer' %>
   </div>
   <% end %>
 

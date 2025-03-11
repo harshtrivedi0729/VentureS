@@ -18,10 +18,6 @@ class Users::RegistrationsController < Devise::RegistrationsController
       respond_with resource
     end
     
-    # super do |user|
-    #   user.status = 'pending'
-    #   user.save
-    # end
   end
 
   protected

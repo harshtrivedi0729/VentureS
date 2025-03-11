@@ -85,32 +85,6 @@
 
 <div class="layout-wrapper layout-content-navbar">
   <div class="layout-container">
-    <!-- Sidebar -->
-    <aside id="layout-menu" class="layout-menu menu-vertical bg-menu-theme d-flex flex-column vh-100 position-fixed" style="width: 260px; left: 0; top: 0;">
-      <div class="app-brand demo d-flex align-items-center justify-content-center py-7">
-        <a href="/" class="app-brand-link text-decoration-none">
-          <span class="app-brand-text demo fw-bold fs-3 text-primary"><%= t('dashboard.brand') %></span>
-        </a>
-      </div>
-
-      <ul class="menu-inner py-3 px-1 d-flex flex-column flex-grow-1">
-        <li class="menu-item">
-          <a href="/" class="menu-link d-flex align-items-center py-3">
-            <i class="menu-icon tf-icons bx bx-home-smile me-3" style="font-size: 22px;"></i>
-            <span class="fs-5 fw-bold"><%= t('dashboard.menu.dashboard') %></span>
-          </a>
-        </li>
-
-        <li class="menu-item">
-          <a href="/account" class="menu-link d-flex align-items-center py-3">
-            <%= image_tag "Account.png", alt: t('dashboard.menu.account'), width: 24, height: 28, class: "me-3" %>
-            <span class="fs-5 fw-bold"><%= t('dashboard.menu.account') %></span>
-          </a>
-        </li>
-      </ul>
-    </aside>
-    <!-- / Sidebar -->
-
     <!-- Main Content -->
     <div class="content-wrapper">
       <h2 class="dashboard-heading py-7"><%= t('dashboard.welcome_message') %></h2>
@@ -122,14 +96,12 @@
           <p class="mt-2 fs-5"><%= t('dashboard.cards.contract') %></p>
           <% end %>
         </div>
-
         <div class="card-custom">
           <%= link_to invoices_path do %>
-          <%= image_tag "avatars/#{t('images.invoice')}", alt: t('dashboard.cards.invoice'), width: "180", height: "180", class: "rounded img-fluid" %>
+          <%= image_tag "avatars/#{t('images.invoice')}", alt: t('dashboard.cards.invoice'), width: "200", height: "200", class: "rounded img-fluid" %>
           <p class="mt-2 fs-5"><%= t('dashboard.cards.invoice') %></p>
           <% end %>
         </div>
-
         <div class="card-custom">
           <%= image_tag "avatars/feedbackform.jpeg", alt: t('dashboard.cards.feedback_form'), width: "200", height: "200", class: "rounded img-fluid mb-2" %>
           <p class="mt-2 fs-5"><%= t('dashboard.cards.feedback_form') %></p>
@@ -137,11 +109,5 @@
       </div>
     </div>
     <!-- / Main Content -->
-
-    <!-- Footer -->
-    <footer class="footer">
-      <p class="mb-0 text-muted">© 2025, <%= t('dashboard.footer.made_with') %> <b><%=t('dashboard.footer.app') %></b></p>
-    </footer>
-    <!-- / Footer -->
   </div>
 </div>
