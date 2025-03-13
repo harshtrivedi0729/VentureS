@@ -1,66 +1,121 @@
 <div class="container-xxl">
   <div class="authentication-wrapper authentication-basic container-p-y">
-    <div class="authentication-inner">
-      <div class="card px-sm-6 px-0">
+    <div class="authentication-inner mx-auto w-75">
+      <div class="card px-4">
         <div class="card-body">
           <!-- Logo -->
-          <div class="app-brand justify-content-center mb-6">
+          <div class="app-brand justify-content-center mb-4">
             <a href="index.html" class="app-brand-link gap-2">
-              <span class="app-brand-text demo text-heading fw-bold"><%= t('app_name') %></span>
+              <span class="app-brand-text demo text-heading fw-bold fs-3"><%= t('app_name') %></span>
             </a>
           </div>
           <!-- /Logo -->
 
-          <h4 class="mb-1"><%= t('registrations.adventure_starts') %> 🚀</h4>
-          <p class="mb-6"><%= t('registrations.join_us') %></p>
+          <h4 class="mb-1 text-center"><%= t('registrations.adventure_starts') %> 🚀</h4>
+          <p class="mb-4 text-center"><%= t('registrations.join_us') %></p>
 
-          <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+          <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { multipart: true }) do |f| %>
 
-          <div class="mb-3">
-            <%= f.label :name, t('registrations.name'), class: "form-label fs-5 fw-bold" %>
-            <%= f.text_field :name, class: "form-control #{'is-invalid' if resource.errors[:name].present?}", required: true %>
-            <% resource.errors[:name].each do |error| %>
-              <span class="text-danger d-block"><%= error %></span>
-            <% end %>
+          <!-- Image Upload -->
+          <div class="d-flex flex-column align-items-center text-center mb-4">
+            <%= image_tag "default_profile.png", alt: "Signup Image", class: "rounded-circle img-thumbnail shadow", id: "profilePreview", style: "max-width: 100px;" %>
+            <input type="file" id="upload" class="d-none" accept="image/png, image/jpeg">
+            <div class="mt-2">
+              <label for="upload" class="btn btn-outline-primary btn-sm">
+                <i class="fas fa-upload"></i> <%= t('registrations.upload_image') %>
+              </label>
+            </div>
           </div>
 
-          <div class="mb-3">
-            <%= f.label :email, t('registrations.email'), class: "form-label fs-5 fw-bold" %>
-            <%= f.email_field :email, class: "form-control #{'is-invalid' if resource.errors[:email].present?}", autofocus: true, autocomplete: "email", required: true %>
-            <% resource.errors[:email].each do |error| %>
-              <span class="text-danger d-block"><%= error %></span>
-            <% end %>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-2">
+                <%= f.label :name, t('registrations.name'), class: "form-label fw-bold" %>
+                <%= f.text_field :name, class: "form-control #{'is-invalid' if resource.errors[:name].present?}", required: true %>
+                <% resource.errors[:name].each do |error| %>
+                <span class="text-danger d-block"><%= error %></span>
+                <% end %>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="mb-2">
+                <%= f.label :email, t('registrations.email'), class: "form-label fw-bold" %>
+                <%= f.email_field :email, class: "form-control #{'is-invalid' if resource.errors[:email].present?}", autofocus: true, autocomplete: "email", required: true %>
+                <% resource.errors[:email].each do |error| %>
+                <span class="text-danger d-block"><%= error %></span>
+                <% end %>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="mb-2">
+                <%= f.label :phone, t('registrations.phone'), class: "form-label fw-bold" %>
+                <%= f.text_field :phone, class: "form-control #{'is-invalid' if resource.errors[:phone].present?}", required: true %>
+                <% resource.errors[:phone].each do |error| %>
+                <span class="text-danger d-block"><%= error %></span>
+                <% end %>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="mb-2">
+                <%= f.label :company_name, t('registrations.company_name'), class: "form-label fw-bold" %>
+                <%= f.text_field :company_name, class: "form-control #{'is-invalid' if resource.errors[:company_name].present?}", required: true %>
+                <% resource.errors[:company_name].each do |error| %>
+                <span class="text-danger d-block"><%= error %></span>
+                <% end %>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="mb-2">
+                <%= f.label :address, t('registrations.address'), class: "form-label fw-bold" %>
+                <%= f.text_field :address, class: "form-control #{'is-invalid' if resource.errors[:address].present?}", required: true %>
+                <% resource.errors[:address].each do |error| %>
+                <span class="text-danger d-block"><%= error %></span>
+                <% end %>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="mb-2">
+                <%= f.label :role, t('registrations.select_role'), class: "form-label fw-bold" %>
+                <%= f.select :role, User::ROLES.map { |r| [t("roles.#{r.parameterize.underscore}"), r] }, 
+                    { prompt: t('registrations.select_role') }, 
+                    class: "form-select #{'is-invalid' if resource.errors[:role].present?}", required: true %>
+                <% resource.errors[:role].each do |error| %>
+                <span class="text-danger d-block"><%= error %></span>
+                <% end %>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="mb-2">
+                <%= f.label :password, t('registrations.password'), class: "form-label fw-bold" %>
+                <%= f.password_field :password, class: "form-control #{'is-invalid' if resource.errors[:password].present?}", autocomplete: "new-password", required: true %>
+                <% resource.errors[:password].each do |error| %>
+                <span class="text-danger d-block"><%= error %></span>
+                <% end %>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="mb-2">
+                <%= f.label :password_confirmation, t('registrations.password_confirmation'), class: "form-label fw-bold" %>
+                <%= f.password_field :password_confirmation, class: "form-control #{'is-invalid' if resource.errors[:password_confirmation].present?}", autocomplete: "new-password", required: true %>
+                <% resource.errors[:password_confirmation].each do |error| %>
+                <span class="text-danger d-block"><%= error %></span>
+                <% end %>
+              </div>
+            </div>
           </div>
 
-          <div class="mb-3">
-            <%= f.label :password, t('registrations.password'), class: "form-label fs-5 fw-bold" %>
-            <%= f.password_field :password, class: "form-control #{'is-invalid' if resource.errors[:password].present?}", autocomplete: "new-password", required: true %>
-            <% resource.errors[:password].each do |error| %>
-              <span class="text-danger d-block"><%= error %></span>
-            <% end %>
-          </div>
-
-          <div class="mb-3">
-            <%= f.label :password_confirmation, t('registrations.password_confirmation'), class: "form-label fs-5 fw-bold" %>
-            <%= f.password_field :password_confirmation, class: "form-control #{'is-invalid' if resource.errors[:password_confirmation].present?}", autocomplete: "new-password", required: true %>
-            <% resource.errors[:password_confirmation].each do |error| %>
-              <span class="text-danger d-block"><%= error %></span>
-            <% end %>
-          </div>
-
-          <div class="mb-3">
-            <%= f.label :role, t('registrations.select_role'), class: "form-label fs-5 fw-bold" %>
-            <%= f.select :role, User::ROLES.map { |r| [t("roles.#{r.parameterize.underscore}"), r] }, 
-                { prompt: t('registrations.select_role') }, 
-                class: "form-select #{'is-invalid' if resource.errors[:role].present?}", required: true %>
-            <% resource.errors[:role].each do |error| %>
-              <span class="text-danger d-block"><%= error %></span>
-            <% end %>
-          </div>
-
+          <!-- Submit Button -->
           <div class="text-center py-3">
             <%= f.submit t('registrations.sign_up'), class: "btn btn-primary w-50" %>
           </div>
+
           <% end %>
 
           <p class="text-center">
@@ -72,3 +127,14 @@
     </div>
   </div>
 </div>
+
+<!-- Image Preview Script -->
+<script>
+  document.getElementById('upload').addEventListener('change', function(event) {
+    let reader = new FileReader();
+    reader.onload = function() {
+      document.getElementById('profilePreview').src = reader.result;
+    }
+    reader.readAsDataURL(event.target.files[0]);
+  });
+</script>

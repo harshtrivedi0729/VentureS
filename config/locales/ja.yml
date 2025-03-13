@@ -195,6 +195,10 @@ ja:
     confirm_cancel: "本当に削除しますか？"
     back: "戻る"
     select_role: "役割を選択します:"
+    phone: "電話番号"
+    company_name: "会社名"
+    address: "住所"
+    upload_image: "画像をアップロードする"
   roles:
     accountant: "会計士"
     sales_head: "営業責任者"
@@ -236,7 +240,6 @@ ja:
     remember_password: "パスワードを覚えていますか？"
     login_link: "ログイン"
     minimum_length: "文字以上"
-    ja:
   users:
     management: "ユーザー管理"
     name: "名前"
@@ -285,3 +288,20 @@ ja:
     unlocks:
       send_instructions: "アカウントのロック解除手順をメールで送信しました。"
       unlocked: "アカウントがロック解除されました。"
+  account:
+    title: "アカウント詳細"
+    name: "名前"
+    first_name: "名"
+    last_name: "姓"
+    email: "メール"
+    organization: "組織"
+    phone_number: "電話番号"
+    address: "住所"
+    save_changes: "変更を保存"
+    cancel: "キャンセル"
+    upload_new_photo: "新しい写真をアップロードする"
+    phone: "電話"
+    company_name: "会社名"
+    address: "住所"
+    city: "市"
+

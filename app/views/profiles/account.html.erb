@@ -1,0 +1,84 @@
+<div class="layout-wrapper layout-content-navbar">
+  <div class="layout-container">
+    <div class="layout-page">
+      <div class="content-wrapper">
+        <div class="container-xxl flex-grow-1 container-p-y">
+          <div class="row">
+            <div class="col-md-9 offset-md-1"> <!-- Move form left -->
+              <div class="card mb-4">
+                <div class="card-body pt-4">
+                  <h4 class="mb-4"><%= t('account.title') %></h4>
+
+                  <%= form_with model: current_user, url: profile_path(current_user), method: :patch, local: true, html: { enctype: "multipart/form-data" } do |form| %>
+
+                    <input type="hidden" name="_method" value="patch">
+
+                    <!-- Profile Image Section (Centered) -->
+                    <div class="row justify-content-center mb-4">
+                      <div class="col-md-3 d-flex flex-column align-items-center">
+                        <div class="profile-image-wrapper mb-2">
+                          <%= image_tag current_user.image.attached? ? url_for(current_user.image) : asset_path("default_profile.png"),
+                              class: "rounded-circle img-thumbnail shadow",
+                              id: "profilePreview",
+                              style: "width: 140px; height: 140px; object-fit: cover;" %> <!-- Slightly bigger -->
+                        </div>
+                        <label for="upload" class="btn btn-primary btn-sm mt-2 d-flex align-items-center">
+                          <i class="bx bx-upload me-1"></i> <%= t('account.upload_new_photo') %>
+                        </label>
+                        <%= form.file_field :image, class: "form-control d-none", id: "upload", accept: "image/png, image/jpeg" %>
+                      </div>
+                    </div>
+
+                    <!-- User Details Form -->
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label class="form-label text-start d-block"><%= t('account.name') %></label>
+                        <%= form.text_field :name, class: "form-control", autofocus: true %>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-start d-block"><%= t('account.email') %></label>
+                        <%= form.email_field :email, class: "form-control", readonly: true %>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-start d-block"><%= t('account.phone') %></label>
+                        <%= form.text_field :phone, class: "form-control" %>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-start d-block"><%= t('account.company_name') %></label>
+                        <%= form.text_field :company_name, class: "form-control" %>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-start d-block"><%= t('account.address') %></label>
+                        <%= form.text_field :address, class: "form-control" %>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-start d-block"><%= t('account.city') %></label>
+                        <%= form.text_field :city, class: "form-control" %>
+                      </div>
+                    </div>
+
+                    <div class="mt-4">
+                      <%= form.submit t('account.save_changes'), class: "btn btn-primary me-2" %>
+                      <%= link_to t('buttons.cancel'), root_path, class: "btn btn-secondary" %>
+                    </div>
+
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("upload").addEventListener("change", function(event) {
+    var reader = new FileReader();
+    reader.onload = function() {
+      document.getElementById("profilePreview").src = reader.result;
+    };
+    reader.readAsDataURL(event.target.files[0]);
+  });
+</script>

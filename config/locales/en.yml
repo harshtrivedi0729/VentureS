@@ -220,6 +220,10 @@ en:
     confirm_cancel: "Are you sure?"
     back: "Back"
     select_role: "Select Role"
+    phone: "Phone"
+    company_name: "Company Name"
+    address: "Address"
+    upload_image: "Upload Image"
   roles:
     accountant: "Accountant"
     sales_head: "Sales Head"
@@ -292,3 +296,28 @@ en:
     failure:
       not_approved: "Your account has not been approved yet. Please wait for admin approval."
       rejected: "Your account has been rejected. Please Create an account again."
+  sidebar:
+    account: "Account"
+  account:
+    title: "My Account"
+    name: "Name"
+    email: "Email"
+    role: "Role"
+    created_at: "Joined On"
+    phone: "Phone"
+    company_name: "Company Name"
+    address: "Address"
+    city: "City"
+  account:
+    title: "Account Details"
+    name: "Name"
+    first_name: "First Name"
+    last_name: "Last Name"
+    email: "E-mail"
+    organization: "Organization"
+    phone_number: "Phone Number"
+    address: "Address"
+    save_changes: "Save Changes"
+    cancel: "Cancel"
+    upload_new_photo: "Upload New Photo"
+

@@ -47,24 +47,4 @@
   </div>
 </div>
 
-<!-- DataTable Script -->
-<script>
-  $(document).ready(function() {
-    var lang = "<%= I18n.locale %>"; // Detect current locale
-    var dataTableLangUrl = lang === "ja" ? "//cdn.datatables.net/plug-ins/1.13.4/i18n/ja.json" : "//cdn.datatables.net/plug-ins/1.13.4/i18n/en-GB.json";
-
-    $("#usersTable").DataTable({
-      responsive: true,
-      paging: true,
-      searching: true,
-      ordering: true,
-      autoWidth: false,
-      pageLength: 10,  // Always show only 10 entries per page
-      lengthChange: false, // Remove dropdown to change the number of entries per page
-      language: {
-        url: dataTableLangUrl
-      }
-    });
-  });
-</script>
 

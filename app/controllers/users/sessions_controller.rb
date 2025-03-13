@@ -8,7 +8,6 @@ class Users::SessionsController < Devise::SessionsController
     skip_before_action :authenticate_user!, only: [:new, :create, :verify_otp]
 
     def new
-     
       super
     end  
 
@@ -38,19 +37,42 @@ class Users::SessionsController < Devise::SessionsController
       # Render OTP verification form
     end
 
+    # def confirm_otp
+    #   debugger
+    #   user = User.find_by(id: session[:otp_user_id])
+    #   if user&.authenticate_otp(params[:otp_code])
+    #     # Sign in the user and clear OTP session
+    #     sign_in(user)
+    #     session.delete(:otp_user_id)
+    #     redirect_to root_path, notice: 'Signed in successfully.'
+    #   else
+    #     flash[:alert] = 'Invalid OTP code'
+    #     render :verify_otp
+    #   end
+    # end
+
     def confirm_otp
       user = User.find_by(id: session[:otp_user_id])
-  
+    
+      # Debugging: Print stored and entered OTP to check if they match
+      puts "Stored OTP: #{user&.otp_code}, Entered OTP: #{params[:otp_code]}"
+    
       if user&.authenticate_otp(params[:otp_code])
-        # Sign in the user and clear OTP session
+        # Sign in user
         sign_in(user)
         session.delete(:otp_user_id)
+    
+        # Clear OTP after successful verification (optional for security)
+        user.update(otp_code: nil, otp_sent_at: nil)
+    
         redirect_to root_path, notice: 'Signed in successfully.'
       else
         flash[:alert] = 'Invalid OTP code'
         render :verify_otp
       end
     end
+    
+    
 
       # Ensure user is redirected to OTP verification if not verified
     def after_sign_in_path_for(resource)
