@@ -8,13 +8,13 @@
       <!-- Dashboard Cards -->
       <div class="dashboard-cards">
         <div class="card-custom">
-          <%= link_to contracts_path do %>
+          <%= link_to admin_contracts_path do %>
             <%= image_tag "avatars/contract.png", alt: t('dashboard.cards.contract'), width: "180", height: "180", class: "rounded img-fluid mb-2" %>
             <p class="mt-2 fs-5"><%= t('dashboard.cards.contract') %></p>
           <% end %>
         </div>
         <div class="card-custom">
-          <%= link_to invoices_path do %>
+          <%= link_to admin_invoices_path do %>
             <%= image_tag "avatars/#{t('images.invoice')}", alt: t('dashboard.cards.invoice'), width: "200", height: "200", class: "rounded img-fluid" %>
             <p class="mt-2 fs-5"><%= t('dashboard.cards.invoice') %></p>
           <% end %>

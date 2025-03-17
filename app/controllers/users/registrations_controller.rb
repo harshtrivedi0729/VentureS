@@ -5,10 +5,9 @@ class Users::RegistrationsController < Devise::RegistrationsController
   # before_action :configure_account_update_params, only: [:update]
 
   def create
-    
     build_resource(sign_up_params)
     resource.status = "pending" # Set user status to pending
-  
+
     if resource.save
       flash[:notice] = "Your account request has been submitted for approval."
       redirect_to new_session_path(:user) # Redirect to login page
@@ -17,7 +16,6 @@ class Users::RegistrationsController < Devise::RegistrationsController
       set_minimum_password_length
       respond_with resource
     end
-    
   end
 
   protected
@@ -31,17 +29,17 @@ class Users::RegistrationsController < Devise::RegistrationsController
   def after_inactive_sign_up_path_for(resource)
     new_user_session_path
   end
-  
+
   private
-  
+
   def sign_up_params
     params.require(:user).permit(:name, :email, :password, :password_confirmation, :role, :phone)
   end
-  
+
   def account_update_params
     params.require(:user).permit(:name, :email, :password, :password_confirmation, :current_password, :role, :phone)
   end
-  
+
 
   # GET /resource/sign_up
   # def new
@@ -99,10 +97,3 @@ class Users::RegistrationsController < Devise::RegistrationsController
   #   super(resource)
   # end
 end
-
-
-
-
-
-
-

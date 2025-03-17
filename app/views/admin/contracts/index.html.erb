@@ -3,7 +3,7 @@
 
 <div class="container">
   <div class="d-flex justify-content-end mb-3 align-items-center">
-    <%= link_to t('contracts.create_contract'), new_contract_path, class: "btn btn-primary" %>
+    <%= link_to t('contracts.create_contract'), new_admin_contract_path, class: "btn btn-primary" %>
   </div>
 
   <div class="card p-4 shadow-lg">
@@ -29,13 +29,13 @@
                   <i class="bx bx-dots-vertical-rounded"></i>
                 </button>
                 <div class="dropdown-menu">
-                  <%= link_to contract, class: "dropdown-item" do %>
+                  <%= link_to admin_contract_path(contract), class: "dropdown-item" do %>
                   <i class="bx bx-show me-2"></i> <%= t('contracts.actions.view') %>
                   <% end %>
-                  <%= link_to edit_contract_path(contract), class: "dropdown-item" do %>
+                  <%= link_to edit_admin_contract_path(contract), class: "dropdown-item" do %>
                   <i class="bx bx-edit-alt me-2"></i> <%= t('contracts.actions.edit') %>
                   <% end %>
-                  <%= form_with model: contract, url: contract_path(contract), method: :delete, remote: true, data: { confirm: t('contracts.actions.confirm_delete') }, class: "d-inline" do %>
+                  <%= form_with model: contract, url: admin_contract_path(contract), method: :delete, remote: true, data: { confirm: t('contracts.actions.confirm_delete') }, class: "d-inline" do %>
                   <button type="submit" class="dropdown-item text-danger border-0 bg-transparent">
                     <i class="bx bx-trash me-2"></i> <%= t('contracts.actions.delete') %>
                   </button>

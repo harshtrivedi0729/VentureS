@@ -2,7 +2,7 @@ class Contract < ApplicationRecord
   has_many :invoices, dependent: :destroy
 
   # Define allowed statuses
-  STATUSES = ["active", "pending", "completed", "cancelled"].freeze
+  STATUSES = [ "active", "pending", "completed", "cancelled" ].freeze
 
   # Validations
   validates :title, :description, :client_name, :amount, :start_date, :end_date, :status, presence: true

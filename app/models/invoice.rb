@@ -1,8 +1,8 @@
 class Invoice < ApplicationRecord
   belongs_to :contract
 
-  # Define status as an enum with integer values
-  # enum status: { pending: 0, completed: 1, cancelled: 2 }
+    # Define status as an enum with integer values
+    # enum status: { pending: 0, completed: 1, cancelled: 2 }
 
     # Define statuses manually
     STATUSES = {
@@ -46,7 +46,7 @@ class Invoice < ApplicationRecord
 
   # Ensures the invoice starts with a default status of "pending"
   def set_default_status
-    self.status ||= 0  # ✅ Ensure integer, not string
+    self.status ||= 0  # Ensure integer, not string
   end
 
   # Prevents invoice amount from exceeding the contract's remaining balance

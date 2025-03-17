@@ -18,7 +18,7 @@
       </div>
       <% end %>
 
-      <%= form_with model: @invoice, local: true, class: "needs-validation" do |f| %>
+      <%= form_with model: @invoice, url: admin_invoices_path, local: true, class: "needs-validation" do |f| %>
       <!-- Contract Selection -->
       <div class="mb-3">
         <%= f.label :contract_id, t('invoices.contract_label'), class: "form-label fs-5 fw-bold" %>
@@ -45,7 +45,7 @@
         <%= f.submit @invoice.persisted? ? t('invoices.update_button') : t('invoices.create_button'), 
                 class: "btn btn-primary fs-6 fw-bold px-3 py-2 me-3" %>
         <%#= link_to t('invoices.cancel_button'), invoices_path, class: "btn btn-secondary fs-6 fw-bold px-3 py-1" %>
-        <%= link_to t('invoices.cancel_button'), invoices_path(locale: I18n.locale), class: "btn btn-secondary fs-6 fw-bold px-3 py-1" %>
+        <%= link_to t('invoices.cancel_button'), admin_invoices_path(locale: I18n.locale), class: "btn btn-secondary fs-6 fw-bold px-3 py-1" %>
 
       </div>
       <% end %>

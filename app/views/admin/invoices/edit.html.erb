@@ -20,7 +20,7 @@
           </div>
           <% end %>
 
-          <%= form_with model: @invoice, url: invoice_path(@invoice), method: :patch, local: true, class: "needs-validation" do |f| %>
+          <%= form_with model: @invoice, url: admin_invoice_path(@invoice), method: :patch, local: true, class: "needs-validation" do |f| %>
 
           <div class="row">
             <div class="col-md-6 mb-3">
@@ -48,7 +48,7 @@
 
           <div class="d-flex justify-content-end">
             <%= f.submit t('invoices.update_invoice'), class: "btn btn-primary px-4 py-2 fw-bold rounded shadow-sm fs-5 me-3" %>
-            <%= link_to t('invoices.cancel'), invoices_path, class: "btn btn-secondary px-4 py-2 rounded shadow-sm fs-5" %>
+            <%= link_to t('invoices.cancel'), admin_invoices_path, class: "btn btn-secondary px-4 py-2 rounded shadow-sm fs-5" %>
           </div>
 
           <% end %>

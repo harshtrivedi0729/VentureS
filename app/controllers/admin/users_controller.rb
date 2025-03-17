@@ -1,7 +1,7 @@
 class Admin::UsersController < ApplicationController
   before_action :authenticate_user!
   before_action :authorize_admin  # Ensure only Super Admin can access
-  before_action :find_user, only: [:show, :update]
+  before_action :find_user, only: [ :show, :update ]
 
 
   def index
@@ -27,7 +27,7 @@ class Admin::UsersController < ApplicationController
     end
     redirect_to admin_users_path
   end
-  
+
   private
 
   def find_user
@@ -57,5 +57,4 @@ class Admin::UsersController < ApplicationController
       flash[:alert] = "Error rejecting the user."
     end
   end
-
 end

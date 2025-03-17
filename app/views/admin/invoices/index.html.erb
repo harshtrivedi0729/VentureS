@@ -3,7 +3,7 @@
 
 <div class="container">
   <div class="d-flex justify-content-end mb-3 align-items-center">
-    <%= link_to t('invoices.new_invoice'), new_invoice_path, class: "btn btn-primary" %>
+    <%= link_to t('invoices.new_invoice'), new_admin_invoice_path, class: "btn btn-primary" %>
   </div>
 
 
@@ -25,7 +25,7 @@
             <td><%= invoice.id %></td>
             <td>
               <% if invoice.contract %>
-              <%= link_to invoice.contract.title, contract_path(invoice.contract), class: "text-decoration-none fw-bold text-primary" %>
+              <%= link_to invoice.contract.title, admin_contracts_path(invoice.contract), class: "text-decoration-none fw-bold text-primary" %>
               <% end %>
             </td>
             <td><%= number_to_currency(invoice.amount) %></td>
@@ -36,13 +36,13 @@
                   <i class="bx bx-dots-vertical-rounded"></i>
                 </button>
                 <div class="dropdown-menu">
-                  <%= link_to invoice_path(invoice), class: "dropdown-item" do %>
+                  <%= link_to admin_invoice_path(invoice), class: "dropdown-item" do %>
                   <i class="bx bx-show me-2"></i> <%= t('invoices.view') %>
                   <% end %>
-                  <%= link_to edit_invoice_path(invoice), class: "dropdown-item" do %>
+                  <%= link_to edit_admin_invoice_path(invoice), class: "dropdown-item" do %>
                   <i class="bx bx-edit-alt me-2"></i> <%= t('invoices.edit') %>
                   <% end %>
-                  <%= button_to invoice_path(invoice), method: :delete, data: { confirm: t('invoices.index.confirm_delete') }, class: "dropdown-item text-danger" do %>
+                  <%= button_to admin_invoice_path(invoice), method: :delete, data: { confirm: t('invoices.index.confirm_delete') }, class: "dropdown-item text-danger" do %>
                   <i class="bx bx-trash me-2"></i> <%= t('invoices.delete') %>
                   <% end %>
                 </div>

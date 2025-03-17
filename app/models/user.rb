@@ -2,16 +2,16 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
-  STATUSES = ["pending", "approved", "rejected"].freeze
-  ROLES = ["Accountant", "Sales-Head", "Sales"].freeze
+  STATUSES = [ "pending", "approved", "rejected" ].freeze
+  ROLES = [ "Accountant", "Sales-Head", "Sales" ].freeze
 
   validates :role, presence: true, inclusion: { in: ROLES, message: "Invalid role selected" }
   validates :status, inclusion: { in: STATUSES, message: "Invalid status" }
   validates :name, presence: true, length: { minimum: 3, maximum: 50 }
   validates :phone, presence: true, uniqueness: true
-  validates :password, 
-            format: { 
-              with: /\A(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}\z/, 
+  validates :password,
+            format: {
+              with: /\A(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}\z/,
               message: "must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
             }, if: -> { password.present? }
 
@@ -23,7 +23,7 @@ class User < ApplicationRecord
   def active_for_authentication?
     super && status == "approved"
   end
-  
+
   # Custom failure message
   def inactive_message
     if status == "pending"
@@ -44,20 +44,11 @@ class User < ApplicationRecord
     self.otp_sent_at = Time.current
   end
 
-
-  
-
-  # def authenticate_otp(otp_code)
-  #   return false if otp_code.blank? || otp_sent_at < 10.minutes.ago
-  #   otp_code == self.otp_code
-  # end
-
-
   def authenticate_otp(entered_otp)
     return false if entered_otp.blank? || otp_sent_at.nil? || otp_sent_at < 10.minutes.ago
     entered_otp.strip == otp_code # Ensure no leading/trailing spaces cause mismatches
   end
-  
+
   private
 
   def otp_secret

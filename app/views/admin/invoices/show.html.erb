@@ -13,7 +13,7 @@
             <span class="text-primary fw-bold">#<%= @invoice.id %></span>
           </p>
           <p><strong><%= t('invoices.contract') %>:</strong>
-            <%= link_to @invoice.contract.title, contract_path(@invoice.contract), 
+            <%= link_to @invoice.contract.title, admin_contract_invoice_path(@invoice.contract), 
                        class: "text-decoration-none fw-bold text-dark" %>
           </p>
         </div>
@@ -42,7 +42,7 @@
 
       <div class="text-center mt-3">
         <% if @invoice.status.to_i == 0 %>
-        <%= button_to t('invoices.mark_as_paid'), mark_as_paid_invoice_path(@invoice), 
+        <%= button_to t('invoices.mark_as_paid'), mark_as_paid_admin_invoice_path(@invoice), 
                        method: :patch, class: "btn btn-success px-4 py-2 fw-bold rounded-pill shadow-sm", 
                        data: { confirm: t('invoices.confirm_mark_as_paid') } %>
         <% else %>
@@ -51,7 +51,7 @@
       </div>
 
       <div class="text-center mt-4">
-        <%= link_to t('invoices.back_to_contract'), contract_path(@invoice.contract), 
+        <%= link_to t('invoices.back_to_contract'), admin_contract_path(@invoice.contract), 
                   class: "btn btn-secondary px-4 py-2 fw-bold rounded-pill shadow-sm" %>
       </div>
     </div>

@@ -9,10 +9,8 @@
                 <div class="card-body pt-4">
                   <h4 class="mb-4"><%= t('account.title') %></h4>
 
-                  <%= form_with model: current_user, url: profile_path(current_user), method: :patch, local: true, html: { enctype: "multipart/form-data" } do |form| %>
-
+                 <%= form_with model: current_user, url: admin_profile_path(current_user), method: :patch, local: true, html: { enctype: "multipart/form-data" } do |form| %>
                     <input type="hidden" name="_method" value="patch">
-
                     <!-- Profile Image Section (Centered) -->
                     <div class="row justify-content-center mb-4">
                       <div class="col-md-3 d-flex flex-column align-items-center">

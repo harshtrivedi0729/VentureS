@@ -5,41 +5,23 @@ Rails.application.routes.draw do
     get "users/reject"
   end
   # Wrap all routes in a locale scope (Supports English & Japanese)
-  scope "(:locale)", locale: /en|ja/ do  
-
+  scope "(:locale)", locale: /en|ja/ do
     # Bootstrap test route (remove if not needed)
     get "bootstrap/test"
 
     # Contracts & Invoices (Nested)
-    resources :contracts do
-      resources :invoices, only: [:index, :show, :new, :create, :edit, :update, :destroy] 
-      # do
-      #   member do
-      #     patch :mark_as_paid  # Route to mark an invoice as paid
-      #   end
-      # end
-    end
 
-    # Standalone invoices routes (for managing invoices outside contract context)
-    resources :invoices, only: [:index, :show, :create, :new, :edit, :update, :destroy] do
-      patch :mark_as_paid, on: :member
-    end
 
     # Devise authentication routes (Moved inside locale scope for language support)
     devise_for :users, controllers: {
-      sessions: 'users/sessions',
-      registrations: 'users/registrations',
-      passwords: 'users/passwords',
-      confirmations: 'users/confirmations',
-      unlocks: 'users/unlocks'
+      sessions: "users/sessions",
+      registrations: "users/registrations",
+      passwords: "users/passwords",
+      confirmations: "users/confirmations",
+      unlocks: "users/unlocks"
     }
 
-    resources :profiles do
-      member do
-        patch :update_account
-      end
-    end
-    get "profile/account", to: "profiles#account", as: :account
+    get "profile/account", to: "admin/profiles#account", as: :account
 
     # namespace :admin do
     #   resources :users, only: [:index, :show] do
@@ -61,21 +43,33 @@ Rails.application.routes.draw do
           patch :reject
         end
       end
+      resources :profiles,  only: [ :show, :edit, :update ]
+
+      resources :contracts do
+        resources :invoices, only: [ :index, :show, :new, :create, :edit, :update, :destroy ]
+        # do
+        #   member do
+        #     patch :mark_as_paid  # Route to mark an invoice as paid
+        #   end
+        # end
+      end
+      # Standalone invoices routes (for managing invoices outside contract context)
+      resources :invoices, only: [ :index, :show, :create, :new, :edit, :update, :destroy ] do
+        patch :mark_as_paid, on: :member
+      end
     end
-    
+
 
     # OTP verification routes (Now supports locale-based URLs)
     devise_scope :user do
-      get 'verify_otp', to: 'users/sessions#verify_otp'
-      post 'confirm_otp', to: 'users/sessions#confirm_otp'
+      get "verify_otp", to: "users/sessions#verify_otp"
+      post "confirm_otp", to: "users/sessions#confirm_otp"
     end
 
     # Health check route
     get "up" => "rails/health#show", as: :rails_health_check
 
     # Root route (Home Page) now supports locale-based URLs
-    root to: "home#index"
+    root to: "admin/home#index"
   end
 end
-
-

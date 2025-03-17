@@ -6,7 +6,7 @@ gem "rails", "~> 8.0.1"
 gem "propshaft"
 # Use sqlite3 as the database for Active Record
 # gem "sqlite3", ">= 2.1"
-gem 'pg'
+gem "pg"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
@@ -55,7 +55,7 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
-  gem 'pry', '~> 0.14.1'
+  gem "pry", "~> 0.14.1"
 end
 
 group :test do
@@ -64,9 +64,9 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem 'devise'
-gem 'letter_opener'
-gem 'rotp'
+gem "devise"
+gem "letter_opener"
+gem "rotp"
 
 # gem 'bootstrap', '~> 5.3.3'
 # gem "dartsass-rails", "~> 0.5.1"
@@ -76,4 +76,4 @@ gem "dartsass-rails"
 gem "bootstrap", "~> 5.3.3"
 
 # gem 'kaminari'   # For pagination
-gem 'ransack'    # For searching & sorting
+gem "ransack"    # For searching & sorting

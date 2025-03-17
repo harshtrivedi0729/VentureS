@@ -26,9 +26,11 @@
       </div>
 
       <div class="text-center mt-3">
-        <%= link_to t('contracts.show.create_invoice'), new_contract_invoice_path(@contract), 
+      <% if @contract.status != "pending" %>
+        <%= link_to t('contracts.show.create_invoice'), new_admin_contract_invoice_path(@contract), 
                     class: "btn btn-primary px-4 py-2 fw-bold rounded-pill shadow-sm" %>
       </div>
+      <% end %>
 
       <h5 class="mt-4 fw-bold pe-3"><%= t('contracts.show.invoices') %></h5>
 
@@ -57,7 +59,7 @@
                 </span>
               </td>
               <td>
-                <%= link_to t('contracts.show.view_invoice'), invoice_path(invoice), class: "btn btn-sm btn-primary" %>
+                <%= link_to t('contracts.show.view_invoice'), admin_invoice_path(invoice), class: "btn btn-sm btn-primary" %>
               </td>
             </tr>
             <% end %>
@@ -69,7 +71,7 @@
       <% end %>
 
       <div class="text-center mt-4">
-        <%= link_to t('contracts.show.back_to_contracts'), contracts_path, 
+        <%= link_to t('contracts.show.back_to_contracts'), admin_contracts_path, 
                     class: "btn btn-secondary px-4 py-2 fw-bold rounded-pill shadow-sm" %>
       </div>
     </div>

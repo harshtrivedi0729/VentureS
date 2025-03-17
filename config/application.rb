@@ -24,8 +24,8 @@ module VentureS
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
     config.i18n.default_locale = :en  # Default language is English
-    config.i18n.available_locales = [:en, :ja]  # Available locales
-    config.i18n.load_path += Dir[Rails.root.join('config', 'locales', '**', '*.{rb,yml}')]
+    config.i18n.available_locales = [ :en, :ja ]  # Available locales
+    config.i18n.load_path += Dir[Rails.root.join("config", "locales", "**", "*.{rb,yml}")]
     config.i18n.fallbacks = true  # Falls back to default if translation is missing
   end
 end
