@@ -55,9 +55,6 @@ body {
   width: calc(100% - 250px);
 }
 
-.layout-navbar {
-  width: calc(100% - 250px);
-}
 
 .layout-page {
   margin-top: 80px;
@@ -87,6 +84,48 @@ body {
   overflow-y: auto;
   padding-bottom: 50px;
 }
+
+
+#layout-navbar {
+  height: 50px !important; /* Reduce navbar height */
+  padding: 5px 15px !important; /* Adjust padding */
+}
+
+.navbar-brand {
+  font-size: 16px !important; /* Reduce font size */
+}
+
+.navbar-nav .nav-item .nav-link {
+  font-size: 14px !important;
+  padding: 5px 8px !important;
+}
+
+.profile-img {
+  width: 40px;
+  height: 40px;
+}
+
+.navbar-nav-right {
+  justify-content: flex-end !important; /* Move items to the right */
+}
+
+.navbar-nav-right .nav-item {
+  margin-left: 15px; /* Space between elements */
+}
+
+.dropdown-menu {
+  border-radius: 8px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 991px) {
+  #layout-navbar {
+    width: 100%;
+    left: 0;
+    border-radius: 0;
+  }
+}
+
 
 
 /* FIX CONTENT MOVEMENT AND REMOVE SCROLL */

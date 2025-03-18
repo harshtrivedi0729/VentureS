@@ -8,7 +8,8 @@ class User < ApplicationRecord
   validates :role, presence: true, inclusion: { in: ROLES, message: "Invalid role selected" }
   validates :status, inclusion: { in: STATUSES, message: "Invalid status" }
   validates :name, presence: true, length: { minimum: 3, maximum: 50 }
-  validates :phone, presence: true, uniqueness: true
+  validates :phone, presence: true, uniqueness: true, length: { minimum: 10, maximum: 10 }
+  validates :company_name, :address, presence: true
   validates :password,
             format: {
               with: /\A(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}\z/,

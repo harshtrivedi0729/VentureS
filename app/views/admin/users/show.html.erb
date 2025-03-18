@@ -1,27 +1,47 @@
-<h1><%=t('user_details')%></h1>
+<h1 class="text-center my-4"><%= t('user_details') %></h1>
 
-<div class="card">
-  <div class="card-body">
-    <h4><%= t('name')%>: <%= @user.name %></h4>
-    <p><%=t('email')%>: <%= @user.email %></p>
-    <p><%=t('role')%>: <%= @user.role %></p>
-    <p><%=t('status')%>: 
-      <% if @user.status == "approved" %>
-        <span class="badge bg-success"><%=t('approved')%></span>
-      <% elsif @user.status == "rejected" %>
-        <span class="badge bg-danger"><%=t('rejected')%></span>
-      <% else %>
-        <span class="badge bg-warning"><%=t('pending')%></span>
+<div class="container w-50">
+  <div class="card shadow-lg border-0 rounded-3">
+    <div class="card-body p-4">
+
+
+      <div class="row">
+        <!-- Left Column -->
+        <div class="col-md-6">
+          <div class="mb-2"><strong><%= t('name') %>:</strong> <%= @user.name %></div>
+          <div class="mb-2"><strong><%= t('email') %>:</strong> <%= @user.email %></div>
+          <div class="mb-2"><strong><%= t('phone') %>:</strong> <%= @user.phone %></div>
+          <div class="mb-2"><strong><%= t('company') %>:</strong> <%= @user.company_name %></div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-md-6">
+          <div class="mb-2"><strong><%= t('address') %>:</strong> <%= @user.address %></div>
+          <div class="mb-2"><strong><%= t('role') %>:</strong> <%= t("roles.#{@user.role.parameterize.underscore}") %></div>
+          <div class="mb-2">
+            <strong><%= t('status') %>:</strong>
+            <% if @user.status == "approved" %>
+            <span class="badge bg-success px-3 py-2"><%= t('approved') %></span>
+            <% elsif @user.status == "rejected" %>
+            <span class="badge bg-danger px-3 py-2"><%= t('rejected') %></span>
+            <% else %>
+            <span class="badge bg-warning px-3 py-2"><%= t('pending') %></span>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <% if @user.status == "pending" %>
+      <div class="d-flex justify-content-center gap-3 mt-3">
+        <%= button_to t('approved'), approve_admin_user_path(@user), method: :patch, class: "btn btn-success px-4" %>
+        <%= button_to t('rejected'), reject_admin_user_path(@user), method: :patch, class: "btn btn-danger px-4" %>
+      </div>
       <% end %>
-    </p>
-
-    
-<% if @user.status == "pending" %>
-  <%= button_to "Approve", approve_admin_user_path(@user), method: :patch, class: "btn btn-success" %>
-  <%= button_to "Reject", reject_admin_user_path(@user), method: :patch, class: "btn btn-danger" %>
-<% end %>
 
 
-    <%= link_to t('Back to Users'), admin_users_path, class: "btn btn-secondary mt-3" %>
+      <div class="text-center mt-3">
+        <%= link_to t('back_to_users'), admin_users_path, class: "btn btn-secondary px-5" %>
+      </div>
+    </div>
   </div>
 </div>

@@ -1,69 +1,55 @@
-<div class="layout-page" style="margin-left: 250px;">
-  <nav class="layout-navbar navbar navbar-expand-lg navbar-detached align-items-center bg-navbar-theme position-fixed top-3" id="layout-navbar" style="height: 60px; padding: 15px 25px; z-index: 1030; 
-              width: calc(100% - 280px); left: 260px; 
-              margin: 15px 20px 0px; /* Added margin for spacing */
-              border-radius: 12px; /* Rounded border */
-              background: white; /* Ensure a clean background */
-              box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); /* Improved shadow */">
+<nav class="layout-navbar navbar navbar-expand-lg navbar-detached align-items-center fixed-top custom-navbar shadow-sm" id="layout-navbar">
+  <div class="container-fluid d-flex justify-content-between">
 
-    <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0 d-lg-none">
-      <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
-        <i class="bx bx-menu bx-md"></i>
-      </a>
-    </div>
-
-    <div class="navbar-nav-right d-flex align-items-center w-100" id="navbar-collapse">
-      <ul class="navbar-nav flex-row align-items-center ms-auto">
-
-        <!-- Language Switcher Dropdown -->
-        <li class="nav-item dropdown px-5">
+    <!-- Right Section (Language Switcher & Profile) -->
+    <div class="navbar-nav-right d-flex align-items-center">
+      <ul class="navbar-nav flex-row align-items-center">
+        <!-- Language Switcher -->
+        <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
             🌍 <%= t('language_switch') %>
           </a>
-          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
+          <ul class="dropdown-menu dropdown-menu-end">
             <li><%= link_to "🇺🇸 English", url_for(locale: :en), class: "dropdown-item" %></li>
             <li><%= link_to "🇯🇵 日本語", url_for(locale: :ja), class: "dropdown-item" %></li>
           </ul>
         </li>
-        <!-- End Language Switcher -->
 
-        <li class="nav-item navbar-dropdown dropdown-user dropdown">
+        <!-- User Dropdown -->
+        <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);" data-bs-toggle="dropdown">
             <div class="avatar avatar-online">
-              <%= image_tag "avatars/1.png", alt: "Profile Picture", 
-                             class: "w-px-40 h-auto rounded-circle border border-2 border-primary shadow" %>
+              <%= image_tag current_user.image.attached? ? url_for(current_user.image) : "avatars/1.png", 
+                            alt: "Profile Picture", class: "profile-img rounded-circle" %>
             </div>
           </a>
           <ul class="dropdown-menu dropdown-menu-end">
             <li>
               <a class="dropdown-item" href="#">
                 <div class="d-flex">
-                  <div class="flex-shrink-0 me-3">
+                  <div class="flex-shrink-0 me-2">
                     <div class="avatar avatar-online">
-                      <%= image_tag "avatars/1.png", alt: "Profile Picture", 
-                                     class: "w-px-40 h-auto rounded-circle border border-2 border-primary shadow" %>
+                      <%= image_tag current_user.image.attached? ? url_for(current_user.image) : "avatars/1.png", 
+                                    alt: "Profile Picture", class: "profile-img rounded-circle" %>
                     </div>
                   </div>
                   <div class="flex-grow-1">
-                    <h6 class="mb-0">Harsh Trivedi</h6>
-                    <small class="text-muted">Accountant</small>
+                    <h6 class="mb-0"><%= current_user.name %></h6>
+                    <small class="text-muted"><%= current_user.role.titleize %></small>
                   </div>
                 </div>
               </a>
             </li>
-            <li>
-              <div class="dropdown-divider my-1"></div>
-            </li>
+            <li><div class="dropdown-divider"></div></li>
             <li>
               <div class="dropdown-item text-center">
                 <%= button_to t('logout.button'), destroy_user_session_path, method: :delete, 
-      class: "btn btn-primary w-100 fw-bold rounded shadow-sm" %>
+                              class: "btn btn-primary w-100 fw-bold rounded shadow-sm" %>
               </div>
-
             </li>
           </ul>
         </li>
       </ul>
     </div>
-  </nav>
-</div>
+  </div>
+</nav>

@@ -1,0 +1,78 @@
+<h1 class="text-center"><%= t('edit_profile') %></h1>
+
+<div class="card w-50 mx-auto shadow-lg p-4">
+  <div class="card-body">
+    <%= form_for(@user, url: user_path(@user), method: :patch, html: { multipart: true }) do |f| %>
+
+      <!-- Profile Image Upload -->
+      <div class="d-flex flex-column align-items-center text-center mb-4">
+        <%= image_tag(@user.profile_image.attached? ? @user.profile_image : "default_profile.png", alt: "Profile Image", id: "profilePreview", class: "img-thumbnail w-25 h-auto") %>
+        <input type="file" id="upload" name="user[profile_image]" class="d-none" accept="image/png, image/jpeg">
+        <div class="mt-2">
+          <label for="upload" class="btn btn-outline-primary btn-sm">
+            <i class="fas fa-upload"></i> <%= t('upload_image') %>
+          </label>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-3">
+            <%= f.label :name, t('name'), class: "form-label fw-bold" %>
+            <%= f.text_field :name, class: "form-control", required: true %>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3">
+            <%= f.label :email, t('email'), class: "form-label fw-bold" %>
+            <%= f.email_field :email, class: "form-control", required: true %>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3">
+            <%= f.label :phone, t('phone'), class: "form-label fw-bold" %>
+            <%= f.text_field :phone, class: "form-control" %>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3">
+            <%= f.label :company_name, t('company_name'), class: "form-label fw-bold" %>
+            <%= f.text_field :company_name, class: "form-control" %>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3">
+            <%= f.label :address, t('address'), class: "form-label fw-bold" %>
+            <%= f.text_field :address, class: "form-control" %>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3">
+            <%= f.label :role, t('role'), class: "form-label fw-bold" %>
+            <%= f.select :role, User::ROLES.map { |r| [t("roles.#{r.parameterize.underscore}"), r] }, {}, class: "form-select", disabled: true %>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-3">
+        <%= f.submit t('update_profile'), class: "btn btn-primary w-50" %>
+      </div>
+      
+    <% end %>
+  </div>
+</div>
+
+<script>
+  document.getElementById('upload').addEventListener('change', function(event) {
+    let reader = new FileReader();
+    reader.onload = function() {
+      document.getElementById('profilePreview').src = reader.result;
+    }
+    reader.readAsDataURL(event.target.files[0]);
+  });
+</script>

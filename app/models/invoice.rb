@@ -40,11 +40,6 @@ class Invoice < ApplicationRecord
   private
 
   # Ensures the invoice starts with a default status of "pending"
-  # def set_default_status
-  #   self.status ||= "pending"
-  # end
-
-  # Ensures the invoice starts with a default status of "pending"
   def set_default_status
     self.status ||= 0  # Ensure integer, not string
   end

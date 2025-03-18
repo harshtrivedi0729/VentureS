@@ -288,6 +288,9 @@ en:
   rejected: "Rejected"
   pending: "Pending"
   back_to_users: "Back to Users"
+  company: "Company Name"
+  phone: "Phone"
+  address: "Address"
   name: "Name"
   email: "Email"
   role: "Role"
@@ -320,4 +323,11 @@ en:
     save_changes: "Save Changes"
     cancel: "Cancel"
     upload_new_photo: "Upload New Photo"
+  user:
+    status:
+      approved: "Approved"
+      pending: "Pending"
+      rejected: "Rejected"
+      default: "Pending"
+
 

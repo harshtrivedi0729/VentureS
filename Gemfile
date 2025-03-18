@@ -74,6 +74,5 @@ gem "rotp"
 
 gem "dartsass-rails"
 gem "bootstrap", "~> 5.3.3"
-
-# gem 'kaminari'   # For pagination
+gem 'cancancan'
 gem "ransack"    # For searching & sorting

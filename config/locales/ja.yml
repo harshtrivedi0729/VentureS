@@ -263,6 +263,9 @@ ja:
   rejected: "拒否されました"
   pending: "保留中"
   back_to_users: "ユーザーに戻る"
+  company: "会社名"
+  phone: "電話"
+  address: "住所"
   name: "名前"
   email: "電子メール"
   role: "役割"
@@ -304,4 +307,11 @@ ja:
     company_name: "会社名"
     address: "住所"
     city: "市"
+  user:
+    status:
+      approved: "承認済み"
+      pending: "保留中"
+      rejected: "拒否されました"
+      default: "保留中"
+    
 

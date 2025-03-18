@@ -33,7 +33,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
   private
 
   def sign_up_params
-    params.require(:user).permit(:name, :email, :password, :password_confirmation, :role, :phone)
+    params.require(:user).permit(:name, :email, :password, :password_confirmation, :role, :phone, :company_name, :address, :city, :images)
   end
 
   def account_update_params

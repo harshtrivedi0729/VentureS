@@ -71,5 +71,6 @@ Rails.application.routes.draw do
 
     # Root route (Home Page) now supports locale-based URLs
     root to: "admin/home#index"
+    # root to: "admin/home#index"
   end
 end

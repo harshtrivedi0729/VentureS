@@ -382,6 +382,157 @@ body {
   box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.15);
 }
 
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff; /* Ensure background is white */
+  padding: 10px 20px;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1); /* Optional shadow */
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.navbar .change-language {
+  margin-right: 20px; /* Adjust spacing */
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #333;
+  padding: 10px;
+}
+
+.navbar a:hover {
+  color: #007bff;
+}
+
+
+.profile-preview {
+  max-width: 50px;
+  border-radius: 50%;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.layout-page {
+  margin-left: 250px;
+}
+
+#layout-navbar {
+  max-width: 80%; /* Reduce width of the navbar */
+  height: 50px !important; /* Reduce height */
+  padding: 5px 15px !important; /* Adjust padding */
+  margin: 0 auto; /* Center the navbar */
+  left: 10%; /* Adjust alignment */
+  right: 10%;
+  border-radius: 8px; /* Add some rounded corners if needed */
+}
+
+.navbar-nav-right {
+  margin-left: auto !important; /* Push items to the right */
+  display: flex;
+  align-items: center;
+}
+
+.navbar-nav-right .nav-item {
+  margin-left: 15px; /* Add spacing between elements */
+}
+
+.profile-img {
+  width: 30px !important;
+  height: 30px !important;
+}
+
+
+.navbar-nav-right .nav-item {
+  margin-left: 15px; /* Space between elements */
+}
+
+
+.dropdown-menu {
+  border-radius: 8px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 991px) {
+  #layout-navbar {
+    width: 100%;
+    left: 0;
+    border-radius: 0;
+  }
+}
+
+
+#profilePreview {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+}
+
+.custom-card {
+  max-width: 600px;
+  width: 100%;
+}
+
+.custom-menu-icon {
+  font-size: 24px;
+  color: #000; /* Equivalent to text-dark */
+}
+
+.custom-layout-menu {
+  width: 260px;
+  left: 0;
+  top: 0;
+  background-color: #f8f9fa;
+}
+
+.icon-large {
+  font-size: 24px;
+}
+
+.icon-size {
+  font-size: 24px;
+}
+
+
+.custom-navbar {
+  max-width: 90%; /* Adjust width to be smaller */
+  margin: 0 auto; /* Center the navbar */
+  min-height: 55px; /* Reduce height */
+  padding: 8px 15px; /* Reduce padding */
+  border-radius: 10px; /* Optional: Add rounded edges */
+  background: #fff; /* Ensure background color remains */
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05); /* Light shadow */
+}
+
+.navbar-nav .nav-item {
+  margin-right: 10px; /* Space between items */
+}
+
+.profile-img {
+  width: 35px; /* Adjust profile image size */
+  height: 35px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.dropdown-menu {
+  min-width: 180px; /* Make dropdown width smaller */
+}
+
+.dropdown-item {
+  font-size: 14px; /* Reduce font size slightly */
+}
+
+
 /* Footer */
 .footer {
   width: 100%;
