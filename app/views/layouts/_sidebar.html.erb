@@ -1,7 +1,10 @@
 <aside id="layout-menu" class="layout-menu menu-vertical bg-menu-theme d-flex flex-column vh-100 position-fixed custom-layout-menu">
+  <!-- Brand Logo -->
   <div class="app-brand demo d-flex align-items-center justify-content-center py-8">
     <a href="/" class="app-brand-link text-decoration-none">
-      <span class="app-brand-text demo fw-bold ms-0 fs-3 text-primary"><%= t('app_name') %></span>
+      <span class="app-brand-text demo fw-bold ms-0 fs-3 text-primary">
+        <%= t('app_name') %>
+      </span>
     </a>
   </div>
 
@@ -12,7 +15,9 @@
     <li class="menu-item">
       <a href="/" class="menu-link d-flex align-items-center py-3 text-dark">
         <i class="menu-icon tf-icons bx bx-home me-3 custom-menu-icon"></i>
-        <span class="fs-5 fw-bold text-dark"><%= t('sidebar.menu.dashboard') %></span>
+        <span class="fs-5 fw-bold text-dark">
+          <%= t('sidebar.menu.dashboard') %>
+        </span>
       </a>
     </li>
 
@@ -20,19 +25,33 @@
     <li class="menu-item">
       <a href="<%= account_path %>" class="menu-link d-flex align-items-center py-3 text-dark">
         <i class="bx bx-user-circle me-3 text-dark icon-large"></i>
-        <span class="fs-5 fw-bold text-dark"><%= t('sidebar.menu.account') %></span>
+        <span class="fs-5 fw-bold text-dark">
+          <%= t('sidebar.menu.account') %>
+        </span>
       </a>
     </li>
 
     <% if current_user&.role == "Accountant" %>
-    <!-- User Management -->
-    <li class="menu-item">
-      <a href="<%= admin_users_path %>" class="menu-link d-flex align-items-center py-3 text-dark">
-        <i class="bx bx-group me-3 text-dark icon-size"></i>
+      <!-- User Management -->
+      <li class="menu-item">
+        <a href="<%= admin_users_path %>" class="menu-link d-flex align-items-center py-3 text-dark">
+          <i class="bx bx-group me-3 text-dark icon-size"></i>
+          <span class="fs-5 fw-bold text-dark">
+            <%= t('user_management') %>
+          </span>
+        </a>
+      </li>
 
-        <span class="fs-5 fw-bold text-dark"><%=t('user_management')%></span>
-      </a>
-    </li>
+      <!-- Permissions -->
+      <li class="menu-item">
+        <a href="<%= admin_permissions_path %>" class="menu-link d-flex align-items-center py-3 text-dark">
+          <i class="bx bx-shield-quarter me-3 text-dark icon-size"></i>
+          <span class="fs-5 fw-bold text-dark">
+            <%= t('permissions.table_title') %>
+          </span>
+        </a>
+      </li>
     <% end %>
+
   </ul>
 </aside>

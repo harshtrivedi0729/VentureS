@@ -1,4 +1,5 @@
 class Admin::InvoicesController < ApplicationController
+  load_and_authorize_resource  # Automatically applies authorization
   before_action :set_contract, only: [ :index, :new, :create ]
   before_action :set_invoice, only: [ :show, :edit, :update, :destroy, :mark_as_paid ]
 

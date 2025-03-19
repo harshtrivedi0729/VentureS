@@ -2,6 +2,7 @@ class Admin::UsersController < ApplicationController
   before_action :authenticate_user!
   before_action :authorize_admin  # Ensure only Super Admin can access
   before_action :find_user, only: [ :show, :update ]
+  before_action :set_user, only: [:assign_permissions]
 
 
   def index
@@ -27,6 +28,16 @@ class Admin::UsersController < ApplicationController
     end
     redirect_to admin_users_path
   end
+
+  def assign_permissions
+    if @user.sales_head?
+      @user.update(permissions: params[:permissions] || [])
+      redirect_to admin_users_path, notice: "Permissions updated successfully."
+    else
+      redirect_to admin_users_path, alert: "Only Sales-Head permissions can be updated."
+    end
+  end
+
 
   private
 

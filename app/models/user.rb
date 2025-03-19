@@ -16,6 +16,40 @@ class User < ApplicationRecord
               message: "must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
             }, if: -> { password.present? }
 
+
+  
+
+  # Method to check roles
+  def accountant?
+    role == 'Accountant'
+  end
+          
+  def sales_head?
+    role == 'Sales-Head'
+  end
+          
+  def sales?
+    role == 'Sales'
+  end
+
+
+  # Convert permissions to an array
+  def permissions
+    (read_attribute(:permissions) || "").split(",")
+  end
+
+  # Add a new permission
+  def add_permission(permission)
+    new_permissions = (permissions + [permission]).uniq
+    update(permissions: new_permissions.join(","))
+  end
+
+  # Remove a permission
+  def remove_permission(permission)
+    new_permissions = permissions - [permission]
+    update(permissions: new_permissions.join(","))
+  end
+
   # before_create :generate_otp
   after_initialize :set_default_status, if: :new_record?
   has_one_attached :image

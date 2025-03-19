@@ -3,6 +3,10 @@ class ApplicationController < ActionController::Base
 
   before_action :authenticate_user!, unless: -> { devise_controller? }
 
+  rescue_from CanCan::AccessDenied do |exception|
+    redirect_to root_path, alert: exception.message
+  end
+
     # Redirect to login page after sign-up
     def after_sign_up_path_for(resource)
       new_user_session_path

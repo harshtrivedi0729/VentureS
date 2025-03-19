@@ -1,4 +1,5 @@
 class Admin::ContractsController < ApplicationController
+  load_and_authorize_resource  # Automatically applies authorization
   before_action :set_contract, only: %i[show edit update destroy]
 
   # GET /contracts

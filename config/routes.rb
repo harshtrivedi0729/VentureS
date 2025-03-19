@@ -39,11 +39,13 @@ Rails.application.routes.draw do
     namespace :admin do
       resources :users do
         member do
+          patch :assign_permissions  # This creates assign_permissions_admin_user_path
           patch :approve
           patch :reject
         end
       end
       resources :profiles,  only: [ :show, :edit, :update ]
+      resources :permissions, only: [:index, :update]  # Controller for permissions page
 
       resources :contracts do
         resources :invoices, only: [ :index, :show, :new, :create, :edit, :update, :destroy ]

@@ -313,5 +313,17 @@ ja:
       pending: "保留中"
       rejected: "拒否されました"
       default: "保留中"
-    
+  permissions:
+    table_title: "権限テーブル"
+    type: "種類"
+    contract: "契約"
+    invoice: "請求書"
+    feedback_form: "フィードバックフォーム"
+    create: "作成"
+    read: "閲覧"
+    update: "更新"
+    delete: "削除"
+    save_changes: "変更を保存"
+    updated_successfully: "権限が正常に更新されました！"
+
 
