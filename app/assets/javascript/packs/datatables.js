@@ -27,4 +27,5 @@ document.addEventListener("DOMContentLoaded", function () {
   initializeDataTable("usersTable");
   initializeDataTable("contracts-table");
   initializeDataTable("invoices-table");
+  initializeDataTable("formsTable"); 
 });

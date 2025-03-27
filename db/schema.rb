@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_18_141141) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_21_115330) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -55,6 +55,34 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_18_141141) do
     t.string "status"
   end
 
+  create_table "form_approvals", force: :cascade do |t|
+    t.bigint "form_id", null: false
+    t.integer "approved_by_id"
+    t.string "status"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["form_id"], name: "index_form_approvals_on_form_id"
+  end
+
+  create_table "form_submits", force: :cascade do |t|
+    t.bigint "form_id", null: false
+    t.integer "contract_id"
+    t.integer "sales_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["form_id"], name: "index_form_submits_on_form_id"
+  end
+
+  create_table "forms", force: :cascade do |t|
+    t.integer "created_by_id"
+    t.string "status"
+    t.string "form_type"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "title"
+    t.integer "contract_id", null: false
+  end
+
   create_table "invoices", force: :cascade do |t|
     t.bigint "contract_id", null: false
     t.decimal "amount", precision: 10, scale: 2, null: false
@@ -63,6 +91,44 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_18_141141) do
     t.date "due_date", null: false
     t.integer "status", default: 0, null: false
     t.index ["contract_id"], name: "index_invoices_on_contract_id"
+  end
+
+  create_table "options", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "option_text"
+    t.integer "question_id"
+  end
+
+  create_table "question_answers", force: :cascade do |t|
+    t.bigint "form_submit_id", null: false
+    t.bigint "question_id", null: false
+    t.text "answer_text"
+    t.jsonb "option_ids"
+    t.text "additional_remark"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["form_submit_id"], name: "index_question_answers_on_form_submit_id"
+    t.index ["question_id"], name: "index_question_answers_on_question_id"
+  end
+
+  create_table "question_types", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "questions", force: :cascade do |t|
+    t.bigint "form_id", null: false
+    t.bigint "question_type_id", null: false
+    t.text "question_text"
+    t.boolean "is_remark"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "is_required", default: false
+    t.integer "order", default: 0
+    t.index ["form_id"], name: "index_questions_on_form_id"
+    t.index ["question_type_id"], name: "index_questions_on_question_type_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -92,5 +158,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_18_141141) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "form_approvals", "forms"
+  add_foreign_key "form_submits", "forms"
+  add_foreign_key "forms", "contracts"
   add_foreign_key "invoices", "contracts"
+  add_foreign_key "question_answers", "form_submits"
+  add_foreign_key "question_answers", "questions"
+  add_foreign_key "questions", "forms"
+  add_foreign_key "questions", "question_types"
 end

@@ -20,6 +20,11 @@ class ApplicationController < ActionController::Base
     new_session_path(resource_name) # Redirects to the login page
   end
 
+  def authenticate_accountant!
+    redirect_to root_path, alert: "Access denied." unless current_user.accountant?
+  end
+
+
   private
 
   def set_locale

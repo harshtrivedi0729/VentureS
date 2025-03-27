@@ -1,0 +1,48 @@
+<div class="container my-7">
+  <h2 class="text-center my-4 mt-12 mb-7">Forms Management</h2>
+
+  <div class="d-flex justify-content-end mb-3">
+    <%= link_to 'Create New Form', new_admin_form_path, class: 'btn btn-primary' %>
+  </div>
+
+  <div class="card p-4 shadow-lg">
+    <div class="table-responsive">
+      <table id="formsTable" class="table table-hover table-bordered text-center">
+        <thead class="table-primary">
+          <tr>
+            <th>Title</th>
+            <th class="text-center">Status</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @forms.each do |form| %>
+          <tr>
+            <td><%= form.title %></td>
+            <td class="text-center">
+              <% status_class = case form.status.to_s
+                when 'approved' then 'bg-success'
+                when 'pending' then 'bg-warning text-dark'
+                when 'rejected' then 'bg-danger'
+                else 'bg-secondary'
+              end %>
+              <span class="badge <%= status_class %>">
+                <%= form.status.to_s.present? ? form.status.capitalize : "Pending" %>
+              </span>
+            </td>
+            <td class="text-center">
+              <div class="btn-group">
+                <%= link_to 'View', admin_form_path(form), class: "btn btn-primary btn-sm mx-1" %>
+                <% if current_user.role == "Accountant" && form.status == "pending" %>
+                <%= button_to 'Approve', admin_form_path(form, status: "approved"), method: :patch, class: "btn btn-success btn-sm mx-1" %>
+                <%= button_to 'Reject', admin_form_path(form, status: "rejected"), method: :patch, class: "btn btn-danger btn-sm mx-1" %>
+                <% end %>
+              </div>
+            </td>
+          </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

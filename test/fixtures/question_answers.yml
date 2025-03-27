@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  form_submit: one
+  question: one
+  answer_text: MyText
+  option_ids: 
+  additional_remark: MyText
+
+two:
+  form_submit: two
+  question: two
+  answer_text: MyText
+  option_ids: 
+  additional_remark: MyText

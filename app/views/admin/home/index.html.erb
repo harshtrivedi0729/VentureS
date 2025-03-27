@@ -20,8 +20,10 @@
           <% end %>
         </div>
         <div class="card-custom">
-          <%= image_tag "avatars/feedbackform.jpeg", alt: t('dashboard.cards.feedback_form'), width: "200", height: "200", class: "rounded img-fluid mb-2" %>
-          <p class="mt-2 fs-5"><%= t('dashboard.cards.feedback_form') %></p>
+          <%= link_to admin_forms_path do %>
+            <%= image_tag "avatars/feedbackform.jpeg", alt: t('dashboard.cards.feedback_form'), width: "200", height: "200", class: "rounded img-fluid mb-2" %>
+            <p class="mt-2 fs-5"><%= t('dashboard.cards.feedback_form') %></p>
+          <% end %>
         </div>
       </div>
     </div>

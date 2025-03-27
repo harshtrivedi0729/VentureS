@@ -1,7 +1,18 @@
 <div class="container-xxl">
   <div class="authentication-wrapper authentication-basic container-p-y">
     <div class="authentication-inner">
-      <div class="card px-sm-6 px-0">
+      <div class="d-flex justify-content-center mb-3">
+        <div class="dropdown">
+          <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            🌐 <%= t('language.switch') %>
+          </button>
+          <ul class="dropdown-menu text-center" aria-labelledby="languageDropdown">
+            <li><%= link_to "🇺🇸 English", url_for(locale: :en), class: "dropdown-item" %></li>
+            <li><%= link_to "🇯🇵 日本語", url_for(locale: :ja), class: "dropdown-item" %></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card px-sm-6 px-0"> 
         <div class="card-body">
 
           <!-- Flash Messages (Alert Box) -->
@@ -62,11 +73,3 @@
     </div>
   </div>
 </div>
-
-
-
-
-
-
-
-

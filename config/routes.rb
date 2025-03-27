@@ -4,15 +4,12 @@ Rails.application.routes.draw do
     get "users/approve"
     get "users/reject"
   end
+
   # Wrap all routes in a locale scope (Supports English & Japanese)
   scope "(:locale)", locale: /en|ja/ do
-    # Bootstrap test route (remove if not needed)
     get "bootstrap/test"
 
-    # Contracts & Invoices (Nested)
-
-
-    # Devise authentication routes (Moved inside locale scope for language support)
+    # Devise authentication routes
     devise_for :users, controllers: {
       sessions: "users/sessions",
       registrations: "users/registrations",
@@ -23,46 +20,50 @@ Rails.application.routes.draw do
 
     get "profile/account", to: "admin/profiles#account", as: :account
 
-    # namespace :admin do
-    #   resources :users, only: [:index, :show] do
-    #     member do
-    #       patch :approve
-    #       patch :reject
-    #     end
-    #   end
-    # end
-
-    # namespace :admin do
-    #   resources :users, only: [:index, :show, :update, :destroy]
-    # end
-
     namespace :admin do
       resources :users do
         member do
-          patch :assign_permissions  # This creates assign_permissions_admin_user_path
+          patch :assign_permissions
           patch :approve
           patch :reject
         end
       end
-      resources :profiles,  only: [ :show, :edit, :update ]
-      resources :permissions, only: [:index, :update]  # Controller for permissions page
+
+      resources :profiles, only: [:show, :edit, :update]
+      resources :permissions, only: [:index, :update]
 
       resources :contracts do
-        resources :invoices, only: [ :index, :show, :new, :create, :edit, :update, :destroy ]
-        # do
-        #   member do
-        #     patch :mark_as_paid  # Route to mark an invoice as paid
-        #   end
-        # end
+        resources :invoices, only: [:index, :show, :new, :create, :edit, :update, :destroy]
       end
-      # Standalone invoices routes (for managing invoices outside contract context)
-      resources :invoices, only: [ :index, :show, :create, :new, :edit, :update, :destroy ] do
+
+      resources :invoices, only: [:index, :show, :create, :new, :edit, :update, :destroy] do
         patch :mark_as_paid, on: :member
+      end
+
+      # Forms now correctly handle submissions & nested resources
+      resources :forms do
+        member do
+          patch :approve
+          patch :reject
+          post :submit_form
+        end
+
+        # Questions nested under forms
+        resources :questions, only: [:new, :create] do
+          collection do
+            # AJAX action to load appropriate option fields based on question type.
+            get :load_options
+          end
+          # Answers nested inside questions
+          resources :question_answers, only: [:new, :create]
+        end
       end
     end
 
+    # Add standalone question_answers route outside admin (if needed)
+    resources :question_answers, only: [:new, :create]
 
-    # OTP verification routes (Now supports locale-based URLs)
+    # OTP verification routes
     devise_scope :user do
       get "verify_otp", to: "users/sessions#verify_otp"
       post "confirm_otp", to: "users/sessions#confirm_otp"
@@ -71,8 +72,107 @@ Rails.application.routes.draw do
     # Health check route
     get "up" => "rails/health#show", as: :rails_health_check
 
-    # Root route (Home Page) now supports locale-based URLs
+    # Root route
     root to: "admin/home#index"
-    # root to: "admin/home#index"
   end
 end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Rails.application.routes.draw do
+#   namespace :admin do
+#     get "users/index"
+#     get "users/approve"
+#     get "users/reject"
+#   end
+
+#   # Wrap all routes in a locale scope (Supports English & Japanese)
+#   scope "(:locale)", locale: /en|ja/ do
+#     get "bootstrap/test"
+
+#     # Devise authentication routes
+#     devise_for :users, controllers: {
+#       sessions: "users/sessions",
+#       registrations: "users/registrations",
+#       passwords: "users/passwords",
+#       confirmations: "users/confirmations",
+#       unlocks: "users/unlocks"
+#     }
+
+#     get "profile/account", to: "admin/profiles#account", as: :account
+
+#     namespace :admin do
+#       resources :users do
+#         member do
+#           patch :assign_permissions
+#           patch :approve
+#           patch :reject
+#         end
+#       end
+
+#       resources :profiles, only: [:show, :edit, :update]
+#       resources :permissions, only: [:index, :update]
+
+#       resources :contracts do
+#         resources :invoices, only: [:index, :show, :new, :create, :edit, :update, :destroy]
+#       end
+
+#       resources :invoices, only: [:index, :show, :create, :new, :edit, :update, :destroy] do
+#         patch :mark_as_paid, on: :member
+#       end
+
+#       # ✅ Forms now correctly handle submissions & nested resources
+#       resources :forms do
+#         member do
+#           patch :approve
+#           patch :reject
+#           post :submit_form
+#         end
+
+#         # ✅ Questions nested under forms
+#         resources :questions do
+#           # ✅ Answers correctly nested inside questions
+#           resources :question_answers, only: [:new, :create]
+#         end
+#       end
+#     end
+
+#     # ✅ Add standalone question_answers route outside admin (if needed)
+#     resources :question_answers, only: [:new, :create]
+
+#     # OTP verification routes
+#     devise_scope :user do
+#       get "verify_otp", to: "users/sessions#verify_otp"
+#       post "confirm_otp", to: "users/sessions#confirm_otp"
+#     end
+
+#     # Health check route
+#     get "up" => "rails/health#show", as: :rails_health_check
+
+#     # Root route
+#     root to: "admin/home#index"
+#   end
+# end

@@ -1,15 +1,25 @@
 <div class="container-xxl">
   <div class="authentication-wrapper authentication-basic container-p-y">
     <div class="authentication-inner">
+      <div class="d-flex justify-content-center mb-3">
+        <div class="dropdown">
+          <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            🌐 <%= t('language.switch') %>
+          </button>
+          <ul class="dropdown-menu text-center" aria-labelledby="languageDropdown">
+            <li><%= link_to "🇺🇸 English", url_for(locale: :en), class: "dropdown-item" %></li>
+            <li><%= link_to "🇯🇵 日本語", url_for(locale: :ja), class: "dropdown-item" %></li>
+          </ul>
+        </div>
+      </div>
       <div class="card px-sm-6 px-0">
         <div class="card-body">
-          <!-- Logo -->
-          <div class="app-brand justify-content-center mb-6">
+          <!-- Centered "Venture Support" Heading -->
+          <div class="text-center mb-4">
             <a href="index.html" class="app-brand-link gap-2">
-              <span class="app-brand-text demo text-heading fw-bold"><%= t('app_name') %></span>
+              <span class="app-brand-text demo text-heading fw-bold fs-3"><%= t('app_name') %></span>
             </a>
           </div>
-          <!-- /Logo -->
 
           <% if flash[:alert] %>
           <div class="alert alert-danger alert-dismissible fade show" role="alert">
@@ -18,32 +28,32 @@
           </div>
           <% end %>
 
-          <h4 class="mb-1"><%= t('sessions.welcome')%>👋</h4>
-          <p class="mb-6"><%= t('sessions.sign_in_message') %></p>
+          <h4 class="mb-1 text-center"><%= t('sessions.welcome') %> 👋</h4>
+          <p class="mb-4 text-center"><%= t('sessions.sign_in_message') %></p>
 
           <%= form_for(User.new, url: session_path(:user), html: { id: "login-form" }) do |f| %>
-            <div class="mb-3">
-              <%= f.label :email, t('sessions.email'), class: "form-label fs-5 fw-bold" %>
-              <%= f.email_field :email, class: "form-control", autofocus: true, autocomplete: "email", placeholder: t('sessions.email_placeholder'), required: true, id: "email" %>
-              <span class="text-danger" id="email-error"></span>
-            </div>
+          <div class="mb-3">
+            <%= f.label :email, t('sessions.email'), class: "form-label fs-5 fw-bold" %>
+            <%= f.email_field :email, class: "form-control", autofocus: true, autocomplete: "email", placeholder: t('sessions.email_placeholder'), required: true, id: "email" %>
+            <span class="text-danger" id="email-error"></span>
+          </div>
 
-            <div class="mb-3">
-              <%= f.label :password, t('sessions.password'), class: "form-label fs-5 fw-bold" %>
-              <%= f.password_field :password, class: "form-control", autocomplete: "current-password", placeholder: "••••••••", required: true, id: "password" %>
-              <span class="text-danger" id="password-error"></span>
-            </div>
+          <div class="mb-3">
+            <%= f.label :password, t('sessions.password'), class: "form-label fs-5 fw-bold" %>
+            <%= f.password_field :password, class: "form-control", autocomplete: "current-password", placeholder: "••••••••", required: true, id: "password" %>
+            <span class="text-danger" id="password-error"></span>
+          </div>
 
-            <% if devise_mapping.rememberable? %>
-            <div class="mb-3 form-check">
-              <%= f.check_box :remember_me, class: "form-check-input" %>
-              <%= f.label :remember_me, t('sessions.remember_me'), class: "form-check-label" %>
-            </div>
-            <% end %>
+          <% if devise_mapping.rememberable? %>
+          <div class="mb-3 form-check">
+            <%= f.check_box :remember_me, class: "form-check-input" %>
+            <%= f.label :remember_me, t('sessions.remember_me'), class: "form-check-label" %>
+          </div>
+          <% end %>
 
-            <div class="text-center py-3">
-              <%= f.submit t('sessions.login_button'), class: "btn btn-primary w-50" %>
-            </div>
+          <div class="text-center py-3">
+            <%= f.submit t('sessions.login_button'), class: "btn btn-primary w-50" %>
+          </div>
           <% end %>
 
           <p class="text-center">

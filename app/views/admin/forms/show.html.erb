@@ -1,0 +1,78 @@
+<h1><%= @form.title %></h1>
+<p><strong>Form Type:</strong> <%= @form.form_type.capitalize %></p>
+<p><strong>Contract ID:</strong> <%= @form.contract_id %></p>
+
+<% @form.questions.each do |question| %>
+  <h4>Question: <%= question.question_text %></h4>
+  <ul>
+    <% question.options.each do |option| %>
+      <li><%= option.option_text %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+
+<% question_types = { 1 => "Text", 2 => "Multiple Choice", 3 => "Rating", 4 => "Selection", 5 => "Checkbox", 6 => "Radio Button" } %>
+
+<% if @form.questions.any? %>
+  <% @form.questions.each do |question| %>
+    <div class="question-box border p-3 mb-3 rounded bg-light">
+      <h4>
+        <%= question.question_text %> 
+        <% if question.is_required %>
+          <span class="text-danger">(Required)</span>
+        <% end %>
+      </h4>
+      <p><strong>Question Type:</strong> <%= question_types[question.question_type_id.to_i] %></p>
+
+      <% case question.question_type_id.to_i
+        when 1 %> <!-- Text Field -->
+        <input type="text" class="form-control" placeholder="Your answer here" disabled>
+
+      <% when 2 %> <!-- Multiple Choice (Checkbox) -->
+        <% question.options.each do |option| %>
+          <div class="form-check">
+            <input type="checkbox" class="form-check-input" disabled>
+            <label class="form-check-label"><%= option.option_text %></label>
+          </div>
+        <% end %>
+
+      <% when 3 %> <!-- Rating -->
+        <select class="form-control" disabled>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+        </select>
+
+      <% when 4 %> <!-- Selection (Dropdown) -->
+        <select class="form-control" disabled>
+          <option>Select an option</option>
+          <% question.options.each do |option| %>
+            <option><%= option.option_text %></option>
+          <% end %>
+        </select>
+
+      <% when 5 %> <!-- Checkbox -->
+        <% question.options.each do |option| %>
+          <div class="form-check">
+            <input type="checkbox" class="form-check-input" disabled>
+            <label class="form-check-label"><%= option.option_text %></label>
+          </div>
+        <% end %>
+
+      <% when 6 %> <!-- Radio Button -->
+        <% question.options.each do |option| %>
+          <div class="form-check">
+            <input type="radio" class="form-check-input" disabled>
+            <label class="form-check-label"><%= option.option_text %></label>
+          </div>
+        <% end %>
+      <% end %>
+
+    </div>
+  <% end %>
+<% else %>
+  <p>No questions available for this form.</p>
+<% end %>

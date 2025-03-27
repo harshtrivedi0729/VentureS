@@ -1,0 +1,26 @@
+<%= form_with(model: question, local: true) do |f| %>
+  <div>
+    <%= f.label :question_text, "Question:" %>
+    <%= f.text_field :question_text %>
+  </div>
+  
+  <div>
+    <%= f.label :question_type, "Question Type:" %>
+    <%# We use a separate remote form for updating the options container %>
+    <%= form_with url: load_options_questions_path, method: :get, local: false, html: { id: "load_options_form" } do |of| %>
+      <%= select_tag :question_type,
+            options_for_select([["Radio", "radio"], ["Checkbox", "checkbox"], ["Dropdown", "dropdown"], ["Text Field", "text_field"]], question.question_type),
+            prompt: "Select Question Type",
+            onchange: "this.form.submit();" %>
+    <% end %>
+  </div>
+  
+  <div id="options_container">
+    <%# If a question type is already selected (e.g. when re-rendering after an AJAX update), load the appropriate options partial %>
+    <%= render partial: "#{question.question_type}_options" if question.question_type.present? %>
+  </div>
+  
+  <div>
+    <%= f.submit "Save Question" %>
+  </div>
+<% end %>

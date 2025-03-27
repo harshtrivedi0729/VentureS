@@ -1,0 +1,38 @@
+<h1>Submit Feedback</h1>
+
+<%= form_with model: @form_submit, url: form_question_answers_path(@form), local: true do |f| %>
+  <%= f.hidden_field :form_id, value: @form.id %>
+  <%= f.hidden_field :contract_id, value: @form.contract_id %>
+
+  <% @form.questions.each do |question| %>
+    <div class="mb-3">
+      <p><strong><%= question.question_text %></strong></p>
+
+      <% if question.question_type.name == "Textbox" %>
+        <%= text_field_tag "question_answers[][answer_text]", nil, class: "form-control" %>
+      <% elsif question.question_type.name == "Radio Button" %>
+        <% question.question_options.each do |option| %>
+          <div class="form-check">
+            <%= radio_button_tag "question_answers[][option_ids]", option.id, false, class: "form-check-input" %>
+            <%= label_tag "question_answers[][option_ids]", option.option_text, class: "form-check-label" %>
+          </div>
+        <% end %>
+      <% elsif question.question_type.name == "Checkbox" %>
+        <% question.question_options.each do |option| %>
+          <div class="form-check">
+            <%= check_box_tag "question_answers[][option_ids][]", option.id, false, class: "form-check-input" %>
+            <%= label_tag "question_answers[][option_ids][]", option.option_text, class: "form-check-label" %>
+          </div>
+        <% end %>
+      <% elsif question.question_type.name == "Selection" %>
+        <%= select_tag "question_answers[][option_ids][]", options_for_select(question.question_options.map { |o| [o.option_text, o.id] }), class: "form-control" %>
+      <% end %>
+
+      <% if question.is_remark %>
+        <%= text_area_tag "question_answers[][additional_remark]", nil, class: "form-control", placeholder: "Additional remarks (optional)" %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= f.submit "Submit Feedback", class: "btn btn-primary" %>
+<% end %>

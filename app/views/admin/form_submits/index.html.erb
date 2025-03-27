@@ -1,0 +1,24 @@
+<h1>Submitted Feedback</h1>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Form</th>
+      <th>Submitted By</th>
+      <th>Contract</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @form_submits.each do |form_submit| %>
+      <tr>
+        <td><%= form_submit.form.form_type.capitalize %></td>
+        <td><%= form_submit.sales.email %></td>
+        <td><%= form_submit.contract_id %></td>
+        <td>
+          <%= link_to 'View', form_submit_path(form_submit), class: 'btn btn-info' %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

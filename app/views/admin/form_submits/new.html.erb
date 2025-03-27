@@ -1,0 +1,24 @@
+<h1>Fill Form: <%= @form.title %></h1>
+
+<%= form_with model: @form_submit, url: form_submits_path, local: true do |f| %>
+  <%= f.hidden_field :form_id, value: @form.id %>
+  
+  <% @form.questions.each do |question| %>
+    <div>
+      <label><%= question.question_text %></label>
+      <% if question.question_type_id == 1 %> 
+        <input type="text" name="answers[<%= question.id %>][answer_text]" required>
+      <% elsif question.question_type_id == 2 %>
+        <% question.question_options.each do |opt| %>
+          <input type="radio" name="answers[<%= question.id %>][option_ids]" value="<%= opt.id %>"> <%= opt.option_text %>
+        <% end %>
+      <% elsif question.question_type_id == 3 %>
+        <% question.question_options.each do |opt| %>
+          <input type="checkbox" name="answers[<%= question.id %>][option_ids][]" value="<%= opt.id %>"> <%= opt.option_text %>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= f.submit "Submit Form" %>
+<% end %>

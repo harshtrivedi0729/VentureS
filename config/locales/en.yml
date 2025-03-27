@@ -50,6 +50,8 @@ en:
     edit: "Edit"
     delete: "Delete"
     view: "View"
+    save_form: "Save Form"
+    cancel: "Cancel"
   invoices:
     new: "New Invoice"
     edit: "Edit Invoice"
@@ -341,5 +343,23 @@ en:
     delete: "Delete"
     save_changes: "Save Changes"
     updated_successfully: "Permissions updated successfully!"
+  forms:
+    new_form: "New Form"
+    select_contract: "Select Contract"
+    choose_contract: "Choose a contract"
+    title: "Form Title"
+    enter_title: "Enter form title"
+    form_type: "Form Type"
+    types:
+      daily: "Daily"
+      weekly: "Weekly"
+      monthly: "Monthly"
+      single_time: "Single Time"
+    questions: "Questions"
+    add_question: "Add Question"    
+  errors:
+    messages:
+      failure: "There were some errors, please check below:"
+
 
 

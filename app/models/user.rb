@@ -2,6 +2,8 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
+  has_many :forms, foreign_key: :created_by_id, dependent: :destroy
+
   STATUSES = [ "pending", "approved", "rejected" ].freeze
   ROLES = [ "Accountant", "Sales-Head", "Sales" ].freeze
 
@@ -16,20 +18,17 @@ class User < ApplicationRecord
               message: "must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
             }, if: -> { password.present? }
 
-
-  
-
   # Method to check roles
   def accountant?
-    role == 'Accountant'
+    role == "Accountant"
   end
-          
+
   def sales_head?
-    role == 'Sales-Head'
+    role == "Sales-Head"
   end
-          
+
   def sales?
-    role == 'Sales'
+    role == "Sales"
   end
 
 
@@ -40,13 +39,13 @@ class User < ApplicationRecord
 
   # Add a new permission
   def add_permission(permission)
-    new_permissions = (permissions + [permission]).uniq
+    new_permissions = (permissions + [ permission ]).uniq
     update(permissions: new_permissions.join(","))
   end
 
   # Remove a permission
   def remove_permission(permission)
-    new_permissions = permissions - [permission]
+    new_permissions = permissions - [ permission ]
     update(permissions: new_permissions.join(","))
   end
 

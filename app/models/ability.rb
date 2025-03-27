@@ -2,20 +2,25 @@ class Ability
   include CanCan::Ability
 
   def initialize(user)
-    user ||= User.new  # Guest user
+    return unless user.present?  # If no user is logged in, deny access
 
     if user.accountant?
       can :manage, :all  # Super Admin can manage everything
+      can :approve, Form, status: "pending"
 
     elsif user.sales_head?
       can :read, Contract
       can :manage, Invoice
-    
+      can :manage, Form
 
     elsif user.sales?
       can :read, Contract  # Sales can only view contracts
       can :read, Invoice   # Sales can only view invoices
+      can :read, Form, status: "approved"
+      can :fill_feedback, Form, status: "approved"
     end
+    can :manage, Form if user.role == "Accountant" || user.role == "Sales-Head"
+    can :read, Form if user.role == "Sales"
   end
 end
 
@@ -50,15 +55,15 @@ end
 #     elsif user.sales_head?
 #       Array(user.permissions).each do |perm|
 #         next unless perm.is_a?(String) # Ensure it's a valid string
-    
+
 #         resource, action = perm.split('_')  # Example: "contract_create"
 #         next unless resource && action # Skip invalid data
-    
+
 #         model_class = resource.singularize.classify.safe_constantize
 #         can action.to_sym, model_class if model_class
 #       end
 #     end
-    
+
 
 #     elsif user.sales?
 #       can :read, Contract  # Sales can only view contracts
@@ -254,13 +259,3 @@ end
 
 #   end
 # end
-
-
-
-
-
-
-
-
-
-

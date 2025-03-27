@@ -1,0 +1,53 @@
+<h1>Submit Your Answer</h1>
+<%= form_with model: @question_answer, url: admin_form_question_question_answers_path, method: :post, local: true do |f| %>
+  <%= f.hidden_field :form_submit_id, value: @form_submit&.id %>
+  <%= f.hidden_field :question_id, value: @question&.id %>
+
+  <div class="form-group">
+    <%= f.label :answer_text, "Your Answer" %>
+    <%= f.text_field :answer_text, class: "form-control", required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :additional_remark, "Remarks (Optional)" %>
+    <%= f.text_area :additional_remark, class: "form-control" %>
+  </div>
+
+  <%= f.submit "Submit Answer", class: "btn btn-primary" %>
+<% end %>
+
+
+
+
+<%
+=begin%>
+ <h1>Submit Your Answer</h1>
+
+<%= form_with model: @question_answer, url: question_answers_path, local: true do |f| %>
+  <%= f.hidden_field :form_submit_id, value: @form_submit.id %>
+  <%= f.hidden_field :question_id, value: @question.id %>
+
+  <% if @question.question_type == 'text' %>
+    <%= f.label :answer_text, "Your Answer" %>
+    <%= f.text_field :answer_text, class: "form-control" %>
+  <% elsif @question.question_type == 'multiple_choice' || @question.question_type == 'checkbox' %>
+    <%= f.label :option_ids, "Select Options" %>
+    <% @question.options.each do |option| %>
+      <div>
+        <%= check_box_tag "question_answer[option_ids][]", option.id %>
+        <%= label_tag "question_answer[option_ids][]", option.option_text %>
+      </div>
+    <% end %>
+  <% elsif @question.question_type == 'radio_button' %>
+    <% @question.options.each do |option| %>
+      <div>
+        <%= radio_button_tag "question_answer[option_ids]", option.id %>
+        <%= label_tag "question_answer[option_ids]", option.option_text %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <%= f.submit "Save Answer", class: "btn btn-primary" %>
+<% end %> 
+<%
+=end%>

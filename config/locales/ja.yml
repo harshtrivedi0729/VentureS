@@ -21,6 +21,8 @@ ja:
     edit: "編集"
     delete: "削除"
     view: "表示"
+    save_form: "フォームを保存"
+    cancel: "キャンセル"
   invoices:
     new: "新しい請求書"
     edit: "請求書を編集"
@@ -325,5 +327,20 @@ ja:
     delete: "削除"
     save_changes: "変更を保存"
     updated_successfully: "権限が正常に更新されました！"
-
-
+  forms:
+    new_form: "新しいフォーム"
+    select_contract: "契約を選択"
+    choose_contract: "契約を選んでください"
+    title: "フォームのタイトル"
+    enter_title: "フォームのタイトルを入力"
+    form_type: "フォームの種類"
+    types:
+      daily: "毎日"
+      weekly: "毎週"
+      monthly: "毎月"
+      single_time: "一回のみ"
+    questions: "質問"
+    add_question: "質問を追加"
+  errors:
+    messages:
+      failure: "エラーが発生しました。以下を確認してください:"

@@ -44,6 +44,33 @@ document.getElementById("upload").addEventListener("change", function(event) {
   reader.readAsDataURL(event.target.files[0]);
 });
 
+// Listen for the AJAX success event on the question type form.
+$(document).on('ajax:success', '[data-type="html"]', function(event) {
+  var data = event.detail[0];  // The HTML returned from load_options
+  // Use the id of the form to find the matching container.
+  // If your form has an id like "question_type_form_123", then your container should be "options_container_123".
+  // You can extract the index from the form id, or set it explicitly.
+  var formId = $(this).attr('id');
+  var index = formId.replace('question_type_form_', '');
+  $("#options_container_" + index).html(data);
+});
+
+
+$(document).on("change", ".question-type-select", function () {
+  let questionTypeId = $(this).val();
+  let url = $(this).data("url");
+  let container = $(this).data("container");
+
+  $.ajax({
+    url: url,
+    type: "GET",
+    data: { question_type_id: questionTypeId, container_id: container },
+    dataType: "script"
+  });
+});
+
+
+
 import $ from "jquery";
 import "datatables.net-bs5";
 
@@ -68,3 +95,10 @@ import "controllers";
 import "@hotwired/turbo-rails";
 import Rails from "@rails/ujs";
 Rails.start();
+import $ from 'jquery';
+import 'datatables.net-bs5';
+import 'datatables.net-responsive-bs5';
+import 'datatables.net-buttons-bs5';
+import 'datatables.net-buttons/js/buttons.html5';
+import 'datatables.net-buttons/js/buttons.print';
+import 'datatables.net-buttons/js/buttons.colVis';

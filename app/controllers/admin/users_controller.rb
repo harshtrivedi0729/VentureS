@@ -2,7 +2,7 @@ class Admin::UsersController < ApplicationController
   before_action :authenticate_user!
   before_action :authorize_admin  # Ensure only Super Admin can access
   before_action :find_user, only: [ :show, :update ]
-  before_action :set_user, only: [:assign_permissions]
+  before_action :set_user, only: [ :assign_permissions ]
 
 
   def index
