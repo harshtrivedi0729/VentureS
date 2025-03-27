@@ -1,9 +1,6 @@
 class Invoice < ApplicationRecord
   belongs_to :contract
 
-    # Define status as an enum with integer values
-    # enum status: { pending: 0, completed: 1, cancelled: 2 }
-
     # Define statuses manually
     STATUSES = {
       0 => "pending",

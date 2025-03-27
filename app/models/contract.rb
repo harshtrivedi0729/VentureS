@@ -1,6 +1,6 @@
 class Contract < ApplicationRecord
   has_many :invoices, dependent: :destroy
-
+  has_many :forms, dependent: :destroy
   # Define allowed statuses
   STATUSES = [ "active", "pending", "completed", "cancelled" ].freeze
 

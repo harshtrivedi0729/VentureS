@@ -26,8 +26,6 @@ class Admin::InvoicesController < ApplicationController
 
   # Render form for a new invoice
   def new
-    # @contract = Contract.find(params[:contract_id]) # Ensure contract_id is provided
-    # @invoice = @contract.invoices.new
     if params[:contract_id].present?
       @contract = Contract.find(params[:contract_id])
       @invoice = @contract.invoices.new
@@ -62,7 +60,6 @@ class Admin::InvoicesController < ApplicationController
 
   #  Render edit form for an invoice
   def edit
-    # @invoice = Invoice.find(params[:id]) # Fetch the invoice
   end
 
   def update

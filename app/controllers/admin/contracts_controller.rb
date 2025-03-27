@@ -55,12 +55,10 @@ class Admin::ContractsController < ApplicationController
   end
 
   private
-
   # Find contract before actions
   def set_contract
     @contract = Contract.find(params[:id])
   end
-
   # Strong parameters
   def contract_params
     params.require(:contract).permit(:title, :description, :amount, :client_name, :total_amount, :start_date, :end_date, :status)
