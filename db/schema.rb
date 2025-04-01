@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_21_115330) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_01_091908) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -70,7 +70,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_21_115330) do
     t.integer "sales_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
     t.index ["form_id"], name: "index_form_submits_on_form_id"
+    t.index ["user_id"], name: "index_form_submits_on_user_id"
   end
 
   create_table "forms", force: :cascade do |t|
@@ -104,10 +106,14 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_21_115330) do
     t.bigint "form_submit_id", null: false
     t.bigint "question_id", null: false
     t.text "answer_text"
-    t.jsonb "option_ids"
     t.text "additional_remark"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "option_id"
+    t.bigint "options_id", default: [], array: true
+    t.bigint "all_options", default: [], array: true
+    t.bigint "form_id"
+    t.index ["form_id"], name: "index_question_answers_on_form_id"
     t.index ["form_submit_id"], name: "index_question_answers_on_form_submit_id"
     t.index ["question_id"], name: "index_question_answers_on_question_id"
   end
@@ -160,9 +166,11 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_21_115330) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "form_approvals", "forms"
   add_foreign_key "form_submits", "forms"
+  add_foreign_key "form_submits", "users"
   add_foreign_key "forms", "contracts"
   add_foreign_key "invoices", "contracts"
   add_foreign_key "question_answers", "form_submits"
+  add_foreign_key "question_answers", "forms"
   add_foreign_key "question_answers", "questions"
   add_foreign_key "questions", "forms"
   add_foreign_key "questions", "question_types"

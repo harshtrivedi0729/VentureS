@@ -1,5 +1,5 @@
 class Admin::FormsController < ApplicationController
-  before_action :set_form, only: %i[show edit update destroy approve reject]
+  before_action :set_form, only: %i[show edit update destroy approve reject submit_form]
 
   def index
     @forms = Form.all
@@ -16,7 +16,6 @@ class Admin::FormsController < ApplicationController
     @form = Form.new(form_params)
     @form.created_by_id = current_user.id
     @form.status = 'pending'
-    
     if @form.save
       redirect_to admin_forms_path, notice: 'Form successfully created!'
     else
@@ -67,29 +66,107 @@ class Admin::FormsController < ApplicationController
     redirect_to admin_forms_path, notice: 'Form deleted successfully.'
   end
 
+
+
+  # def submit_form
+  #   @form_submit = FormSubmit.create(form_id: params[:form][:id])
+  
+    # Convert option_ids into an array to prevent errors
+    # if params[:form][:questions_attributes].present?
+    #   params[:form][:questions_attributes].each do |_key, value|
+    #     value[:option_ids] = Array(value[:option_ids]) if value[:option_ids].present?
+    #   end
+    # end
+
+    # if params[:form][:questions_attributes].present?
+    #   if params[:form][:questions_attributes].is_a?(Hash)
+    #     params[:form][:questions_attributes].each do |_key, value|
+    #       if value.is_a?(Hash) && value["option_ids"].present?
+    #         value["option_ids"] = Array(value["option_ids"])
+    #       end
+    #     end
+    #   elsif params[:form][:questions_attributes].is_a?(Array)
+    #     params[:form][:questions_attributes].each do |question|
+    #       if question.is_a?(Hash) && question["option_ids"].present?
+    #         question["option_ids"] = Array(question["option_ids"])
+    #       end
+    #     end
+    #   end
+    # end
+    
+  
+  #   if params[:form][:answer_text].present?
+  #     QuestionAnswer.create(
+  #       form_submit_id: @form_submit.id,
+  #       question_id: params[:form][:question_id],
+  #       answer_text: params[:form][:answer_text]
+  #     )
+  #   end
+  
+  #   if params[:form][:questions_attributes][:option_ids].present?
+  #     question_type = @form.questions.first.question_type.name
+  
+  #     if question_type == "Checkbox"
+  #       QuestionAnswer.create(
+  #         form_submit_id: @form_submit.id,
+  #         question_id: params[:form][:questions_attributes][:question_id],
+  #         options_id: params[:form][:questions_attributes][:option_ids]
+  #       )
+  #     elsif ["Rating", "Radio Button", "Selection"].include?(question_type)
+  #       QuestionAnswer.create(
+  #         form_submit_id: @form_submit.id,
+  #         question_id: params[:form][:questions_attributes][:question_id],
+  #         option_id: params[:form][:questions_attributes][:option_ids]
+  #       )
+  #     end
+  #   end
+  # end
+  
+  
+  
+  # Working for Text question type.
   def submit_form
     @form = Form.find(params[:id])
-    @form_submit = FormSubmit.create!(form_id: @form.id, user_id: current_user.id)
 
-    params[:answers].each do |question_id, answer_data|
-      QuestionAnswer.create!(
-        form_submit_id: @form_submit.id,
-        question_id: question_id,
-        answer_text: answer_data[:answer_text],
-        additional_remark: answer_data[:additional_remark],
-        option_ids: answer_data[:option_ids]
-      )
+    @form_submit = FormSubmit.create!( form_id: @form.id, user_id: current_user.id, contract_id: @form.contract_id )
+        
+    if params[:form][:questions_attributes][:option_ids].present?
+      # if @form.questions.first.question_type.name == "Selection" || @form.questions.first.question_type.name == "Rating"  || @form.questions.first.question_type.name == "Radio Button"
+      #   QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], option_id: params[:form][:questions_attributes][:option_ids])
+      # end
+      @form.questions.each do |question|
+        debugger
+        if question.question_type.name == "Text"
+          QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], answer_text: params[:form][:answer_text])
+        end
+        if question.question_type.name == "Checkbox"
+          QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], options_id: params[:form][:questions_attributes][:option_ids])
+        end
+        if question.question_type.name == "Radio Button"
+          QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], option_id: params[:form][:questions_attributes][:option_ids])
+        end
+        if question.question_type.name == "Selection"
+          QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], option_id: params[:form][:questions_attributes][:option_ids])
+        end
+      end
     end
-
-    redirect_to forms_path, notice: "Form submitted successfully."
+     redirect_to admin_forms_path, notice: "Form submitted successfully."
   end
+    
+    
 
-  private
+      private
+      
+      def set_form
+        @form = Form.find(params[:id])
+      end
+      
+      def form_submit_params
+        params.permit(:form, :contract, responses: {})
+      end
 
-  def set_form
-    @form = Form.find(params[:id])
-  end
 
+      
   def form_params
     params.require(:form).permit(
       :title, :form_type, :contract_id, :status,
@@ -99,4 +176,106 @@ class Admin::FormsController < ApplicationController
       ]
     )
   end 
+      
+  # def form_params
+  #   params.require(:form).permit(
+  #     :title, :form_type, :contract_id, :status,
+  #     questions_attributes: [
+  #       :id, :question_text, :question_type_id, :_destroy,
+  #       { option_ids: [] }, # Ensure option_ids is an array
+  #       options_attributes: [:id, :option_text, :_destroy]
+  #     ]
+  #   )
+  # end
+  
 end
+
+
+
+# 28/03/2025
+# =============================================
+# <div class="container mt-4">
+#   <div class="card shadow-lg">
+#     <div class="card-body">
+#       <h2 class="card-title text-primary"><%= @form.title %></h2>
+#       <p><strong>Form Type:</strong> <%= @form.form_type.capitalize %></p>
+#       <p><strong>Contract ID:</strong> <%= @form.contract_id %></p>
+#     </div>
+#   </div>
+
+#   <% question_types = { 1 => "Text", 2 => "Multiple Choice", 3 => "Rating", 4 => "Selection", 5 => "Checkbox", 6 => "Radio Button" } %>
+
+#   <% if @form.questions.any? %>
+#   <%= form_with model: @form, url: submit_form_admin_form_path,method: "post", local: true, class: "needs-validation" do |f| %>
+#   <div class="mt-4">
+#     <% @form.questions.each do |question| %>
+#     <div class="card mb-3 border-0 shadow-sm">
+#       <div class="card-body bg-light rounded">
+#         <h5 class="card-title">
+#           <%= question.question_text %>
+#           <% if question.is_required %>
+#           <span class="text-danger">(Required)</span>
+#           <% end %>
+#         </h5>
+#         <p><strong>Question Type:</strong> <%= question_types[question.question_type_id.to_i] %></p>
+
+#         <% case question.question_type_id.to_i
+#               when 1 %>
+#         <!-- Text Field -->
+#         <input type="text" class="form-control bg-white border-secondary" placeholder="Your answer here">
+
+#         <% when 2, 5 %>
+#         <!-- Multiple Choice (Checkbox) & Checkbox -->
+#         <% question.options.each do |option| %>
+#         <div class="form-check">
+#           <input type="checkbox" class="form-check-input">
+#           <label class="form-check-label"><%= option.option_text %></label>
+#         </div>
+#         <% end %>
+
+#         <% when 3 %>
+#         <!-- Rating -->
+#         <div class="d-flex align-items-center">
+#           <span class="me-2">Rate:</span>
+#           <select class="form-select w-auto bg-white border-secondary">
+#             <option>1</option>
+#             <option>2</option>
+#             <option>3</option>
+#             <option>4</option>
+#             <option>5</option>
+#           </select>
+#         </div>
+
+#         <% when 4 %>
+#         <!-- Selection (Dropdown) -->
+#         <select class="form-select bg-white border-secondary">
+#           <option>Select an option</option>
+#           <% question.options.each do |option| %>
+#           <option><%= option.option_text %></option>
+#           <% end %>
+#         </select>
+
+#         <% when 6 %>
+#         <!-- Radio Button -->
+#         <% question.options.each do |option| %>
+#         <div class="form-check">
+#           <input type="radio" id=<%="#{option.id}" %> name=<%= "#{option.question_id}" %> value=<%= "#{option.option_text}"  %> class="form-check-input">
+#           <label class="form-check-label" for=<%="#{option.id}"%>><%= option.option_text %></label>
+#         </div>
+#         <% end %>
+#         <% end %>
+
+#       </div>
+#     </div>
+#     <% end %>
+#     <div class="d-flex justify-content-end mt-3">
+#       <%= f.submit "Save Form", class: "btn btn-success fs-5 px-4 py-2 me-3" %>
+#       <%= link_to "Cancel", admin_forms_path, class: "btn btn-secondary fs-5 px-4 py-2" %>
+#     </div>
+#     <% end %>
+#   </div>
+#   <% else %>
+#   <div class="alert alert-warning mt-3">No questions available for this form.</div>
+#   <% end %>
+# </div>
+
