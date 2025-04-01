@@ -22,24 +22,24 @@
                 <% end %>
               </h5>
               <p><strong>Question Type:</strong> <%= question_types[question.question_type_id.to_i] %></p>
-              
-              <%= f.fields_for :questions_attributes, question do |q| %>
-                <%= q.hidden_field :question_id, value: question.id %>
+
+              <div class="form-group">
+                <%= f.hidden_field :questions_attributes, { name: "form[questions_attributes][][question_id]", value: question.id } %>
 
                 <% case question.question_type_id.to_i %>
                 <% when 1 %>
                   <!-- Text Input -->
-                  <%= f.text_field :answer_text, class: "form-control bg-white border-secondary" %>
+                  <%= f.text_field :answer_text, class: "form-control bg-white border-secondary", name: "form[questions_attributes][][answer_text]" %>
 
                 <% when 4 %>
-                  <!-- Rating/Dropdown Selection -->
-                  <%= q.select :option_ids, question.options.map { |o| [o.option_text, o.id] }, { include_blank: "Select" }, class: "form-select bg-white border-secondary" %>
+                  <!-- Dropdown Selection -->
+                  <%= f.select :option_ids, question.options.map { |o| [o.option_text, o.id] }, { include_blank: "Select" }, class: "form-select bg-white border-secondary", name: "form[questions_attributes][][option_ids]" %>
 
                 <% when 5 %>
-                  <!--  Checkbox -->
+                  <!-- Checkbox -->
                   <% question.options.each do |option| %>
                     <div class="form-check">
-                      <%= q.check_box :option_ids, { multiple: true, class: "form-check-input" }, option.id %>
+                      <%= f.check_box :option_ids, { multiple: true, class: "form-check-input", name: "form[questions_attributes][][option_ids][]" }, option.id, nil %>
                       <label class="form-check-label"><%= option.option_text %></label>
                     </div>
                   <% end %>
@@ -48,12 +48,13 @@
                   <!-- Radio Button -->
                   <% question.options.each do |option| %>
                     <div class="form-check">
-                      <%= q.radio_button :option_ids, option.id, class: "form-check-input" %>
+                      <%= f.radio_button :option_ids, option.id, { class: "form-check-input", name: "form[questions_attributes][][option_ids]" } %>
                       <label class="form-check-label"><%= option.option_text %></label>
                     </div>
                   <% end %>
+
                 <% end %>
-              <% end %>
+              </div>
             </div>
           </div>
         <% end %>
@@ -68,4 +69,4 @@
     <div class="alert alert-warning mt-3">No questions available for this form.</div>
   <% end %>
 </div>
-
+ 

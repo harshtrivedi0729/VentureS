@@ -124,35 +124,67 @@ class Admin::FormsController < ApplicationController
   
   
   
-  # Working for Text question type.
+  # Working for all question type.,but gives bad request.
+  # def submit_form
+  #   @form = Form.find(params[:id])
+
+  #   @form_submit = FormSubmit.create!( form_id: @form.id, user_id: current_user.id, contract_id: @form.contract_id )
+        
+  #   if params[:form][:questions_attributes][:option_ids].present?
+  #     # if @form.questions.first.question_type.name == "Selection" || @form.questions.first.question_type.name == "Rating"  || @form.questions.first.question_type.name == "Radio Button"
+  #     #   QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], option_id: params[:form][:questions_attributes][:option_ids])
+  #     # end
+  #     @form.questions.each do |question|
+  #       debugger
+  #       if question.question_type.name == "Text"
+  #         QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], answer_text: params[:form][:answer_text])
+  #       end
+  #       if question.question_type.name == "Checkbox"
+  #         QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], options_id: params[:form][:questions_attributes][:option_ids])
+  #       end
+  #       if question.question_type.name == "Radio Button"
+  #         QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], option_id: params[:form][:questions_attributes][:option_ids])
+  #       end
+  #       if question.question_type.name == "Selection"
+  #         QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], option_id: params[:form][:questions_attributes][:option_ids])
+  #       end
+  #     end
+  #   end
+  #    redirect_to admin_forms_path, notice: "Form submitted successfully."
+  # end
+
+
   def submit_form
     @form = Form.find(params[:id])
-
-    @form_submit = FormSubmit.create!( form_id: @form.id, user_id: current_user.id, contract_id: @form.contract_id )
-        
-    if params[:form][:questions_attributes][:option_ids].present?
-      # if @form.questions.first.question_type.name == "Selection" || @form.questions.first.question_type.name == "Rating"  || @form.questions.first.question_type.name == "Radio Button"
-      #   QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], option_id: params[:form][:questions_attributes][:option_ids])
-      # end
-      @form.questions.each do |question|
-        debugger
-        if question.question_type.name == "Text"
-          QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], answer_text: params[:form][:answer_text])
-        end
-        if question.question_type.name == "Checkbox"
-          QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], options_id: params[:form][:questions_attributes][:option_ids])
-        end
-        if question.question_type.name == "Radio Button"
-          QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], option_id: params[:form][:questions_attributes][:option_ids])
-        end
-        if question.question_type.name == "Selection"
-          QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], option_id: params[:form][:questions_attributes][:option_ids])
+    @form_submit = FormSubmit.create!(form_id: @form.id, user_id: current_user.id, contract_id: @form.contract_id)
+  debugger
+    # Loop through each question to process the answers
+    params[:form][:questions_attributes].each do |question_param|
+      question_id = question_param[:question_id]
+      question = @form.questions.find_by(id: question_id)
+  
+      if question
+        case question.question_type.name
+        when "Text"
+          # Handle Text-based answers
+          answer_text = question_param[:answer_text]
+          QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: question.id, answer_text: answer_text) if answer_text.present?
+  
+        when "Checkbox"
+          # Handle Checkboxes
+          option_ids = question_param[:option_ids] # This should be an array of selected option IDs
+          QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: question.id, options_id: option_ids) if option_ids.present?
+  
+        when "Radio Button", "Selection"
+          # Handle Radio Buttons or Dropdown Selections
+          option_id = question_param[:option_ids] # This should be a single option ID
+          QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: question.id, option_id: option_id) if option_id.present?
         end
       end
     end
-     redirect_to admin_forms_path, notice: "Form submitted successfully."
+  
+    redirect_to admin_forms_path, notice: "Form submitted successfully."
   end
-    
     
 
       private
@@ -176,6 +208,9 @@ class Admin::FormsController < ApplicationController
       ]
     )
   end 
+
+
+  
       
   # def form_params
   #   params.require(:form).permit(
