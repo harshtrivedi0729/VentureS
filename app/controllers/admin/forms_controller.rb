@@ -176,6 +176,7 @@ class Admin::FormsController < ApplicationController
           QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: question.id, options_id: option_ids) if option_ids.present?
   
         when "Radio Button", "Selection"
+          binding.pry
           # Handle Radio Buttons or Dropdown Selections
           option_id = question_param[:option_ids] # This should be a single option ID
           QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: question.id, option_id: option_id) if option_id.present?
@@ -190,16 +191,19 @@ class Admin::FormsController < ApplicationController
       private
       
       def set_form
+       
         @form = Form.find(params[:id])
       end
       
       def form_submit_params
+    
         params.permit(:form, :contract, responses: {})
       end
 
 
       
   def form_params
+    
     params.require(:form).permit(
       :title, :form_type, :contract_id, :status,
       questions_attributes: [

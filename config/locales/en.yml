@@ -371,11 +371,10 @@ en:
     enter_form_title: "Enter Form Title"
     form_type: "Form Type"
     choose_form_type: "Choose Form Type"
-    form_types:
-      daily: "Daily"
-      weekly: "Weekly"
-      monthly: "Monthly"
-      single_time: "Single Time"
+    daily: "Daily"
+    weekly: "Weekly"
+    monthly: "Monthly"
+    single_time: "Single Time"
     enter_question: "Enter Question"
     question_type: "Question Type"
     choose_question_type: "Choose Question Type"
@@ -398,11 +397,6 @@ en:
     save_form: "Save Form"
     cancel: "Cancel"
     no_questions: "No questions available for this form."
-    types:
-      daily: "Daily"
-      weekly: "Weekly"
-      monthly: "Monthly"
-      single_time: "Single Time"
     questions: "Questions"
     add_question: "Add Question"  
   errors:
