@@ -360,6 +360,21 @@ en:
   errors:
     messages:
       failure: "There were some errors, please check below:"
+  forms:
+    management: "Forms Management"
+    create_new: "Create New Form"
+    title: "Title"
+    status: "Status"
+    actions: "Actions"
+    statuses:
+      approved: "Approved"
+      pending: "Pending"
+      rejected: "Rejected"
+    view: "View"
+    approve: "Approve"
+    reject: "Reject"
+    confirm_approve: "Are you sure you want to approve this form?"
+    confirm_reject: "Are you sure you want to reject this form?"
 
 
 

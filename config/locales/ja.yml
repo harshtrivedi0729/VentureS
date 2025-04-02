@@ -344,3 +344,18 @@ ja:
   errors:
     messages:
       failure: "エラーが発生しました。以下を確認してください:"
+  forms:
+    management: "フォーム管理"
+    create_new: "新しいフォームを作成"
+    title: "タイトル"
+    status: "ステータス"
+    actions: "アクション"
+    statuses:
+      approved: "承認済み"
+      pending: "保留中"
+      rejected: "却下"
+    view: "表示"
+    approve: "承認"
+    reject: "却下"
+    confirm_approve: "このフォームを承認してもよろしいですか？"
+    confirm_reject: "このフォームを却下してもよろしいですか？"

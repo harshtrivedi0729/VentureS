@@ -1,8 +1,8 @@
 <div class="container my-7">
-  <h2 class="text-center my-4 mt-12 mb-7">Forms Management</h2>
+  <h2 class="text-center my-4 mt-12 mb-4"><%= t("forms.management") %></h2>
 
   <div class="d-flex justify-content-end mb-3">
-    <%= link_to 'Create New Form', new_admin_form_path, class: 'btn btn-primary' %>
+    <%= link_to t("forms.create_new"), new_admin_form_path, class: 'btn btn-primary' %>
   </div>
 
   <div class="card p-4 shadow-lg">
@@ -10,9 +10,9 @@
       <table id="formsTable" class="table table-hover table-bordered text-center">
         <thead class="table-primary">
           <tr>
-            <th>Title</th>
-            <th class="text-center">Status</th>
-            <th class="text-center">Actions</th>
+            <th><%= t("forms.title") %></th>
+            <th class="text-center"><%= t("forms.status") %></th>
+            <th class="text-center"><%= t("forms.actions") %></th>
           </tr>
         </thead>
         <tbody>
@@ -27,17 +27,15 @@
                 else 'bg-secondary'
               end %>
               <span class="badge <%= status_class %>">
-                <%= form.status.to_s.present? ? form.status.capitalize : "Pending" %>
+                <%= form.status.to_s.present? ? t("forms.statuses.#{form.status}") : t("forms.statuses.pending") %>
               </span>
             </td>
             <td class="text-center">
               <div class="btn-group">
-                <%= link_to 'View', admin_form_path(form), class: "btn btn-primary btn-sm mx-1" %>
+                <%= link_to t("forms.view"), admin_form_path(form), class: "btn btn-primary btn-sm mx-1" %>
                 <% if current_user.role == "Accountant" && form.status == "pending" %>
-                <%= button_to "Approve", approve_admin_form_path(form), method: :patch, class: "btn btn-success", data: { confirm: "Are you sure you want to approve this form?" } %>
-
-<%= button_to "Reject", reject_admin_form_path(form), method: :patch, class: "btn btn-danger", data: { confirm: "Are you sure you want to reject this form?" } %>
-
+                  <%= button_to t("forms.approve"), approve_admin_form_path(form), method: :patch, class: "btn btn-success btn-sm mx-1", data: { confirm: t("forms.confirm_approve") } %>
+                  <%= button_to t("forms.reject"), reject_admin_form_path(form), method: :patch, class: "btn btn-danger btn-sm mx-1", data: { confirm: t("forms.confirm_reject") } %>
                 <% end %>
               </div>
             </td>
