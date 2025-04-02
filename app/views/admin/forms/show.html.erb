@@ -48,11 +48,12 @@
                   <!-- Radio Button -->
                   <% question.options.each do |option| %>
                     <div class="form-check">
-                      <%= f.radio_button :option_ids, option.id, { class: "form-check-input", name: "form[questions_attributes][][option_ids]" } %>
-                      <label class="form-check-label"><%= option.option_text %></label>
+                      <%= f.radio_button :option_ids, option.id, { class: "form-check-input", id: "question_#{question.id}_option_#{option.id}", value: option.id } %>
+                      <label class="form-check-label" for="question_<%= question.id %>_option_<%= option.id %>">
+                        <%= option.option_text %>
+                      </label>
                     </div>
                   <% end %>
-
                 <% end %>
               </div>
             </div>

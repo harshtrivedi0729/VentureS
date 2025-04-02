@@ -350,17 +350,6 @@ en:
     title: "Form Title"
     enter_title: "Enter form title"
     form_type: "Form Type"
-    types:
-      daily: "Daily"
-      weekly: "Weekly"
-      monthly: "Monthly"
-      single_time: "Single Time"
-    questions: "Questions"
-    add_question: "Add Question"    
-  errors:
-    messages:
-      failure: "There were some errors, please check below:"
-  forms:
     management: "Forms Management"
     create_new: "Create New Form"
     title: "Title"
@@ -375,6 +364,39 @@ en:
     reject: "Reject"
     confirm_approve: "Are you sure you want to approve this form?"
     confirm_reject: "Are you sure you want to reject this form?"
+    new_form: "Create New Form"
+    select_contract: "Select Contract"
+    choose_contract: "Choose Contract"
+    form_title: "Form Title"
+    enter_form_title: "Enter Form Title"
+    form_type: "Form Type"
+    choose_form_type: "Choose Form Type"
+    form_types:
+      daily: "Daily"
+      weekly: "Weekly"
+      monthly: "Monthly"
+      single_time: "Single Time"
+    enter_question: "Enter Question"
+    question_type: "Question Type"
+    choose_question_type: "Choose Question Type"
+    enter_option: "Enter Option"
+    add_option: "Add Option"
+    remove_option: "Remove Option"
+    add_question: "Add Question"
+    remove_question: "Remove Question"
+    save_form: "Save Form"
+    cancel: "Cancel"
+    types:
+      daily: "Daily"
+      weekly: "Weekly"
+      monthly: "Monthly"
+      single_time: "Single Time"
+    questions: "Questions"
+    add_question: "Add Question"  
+  errors:
+    messages:
+      failure: "There were some errors, please check below:"
+  
 
 
 

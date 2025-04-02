@@ -334,17 +334,6 @@ ja:
     title: "フォームのタイトル"
     enter_title: "フォームのタイトルを入力"
     form_type: "フォームの種類"
-    types:
-      daily: "毎日"
-      weekly: "毎週"
-      monthly: "毎月"
-      single_time: "一回のみ"
-    questions: "質問"
-    add_question: "質問を追加"
-  errors:
-    messages:
-      failure: "エラーが発生しました。以下を確認してください:"
-  forms:
     management: "フォーム管理"
     create_new: "新しいフォームを作成"
     title: "タイトル"
@@ -359,3 +348,35 @@ ja:
     reject: "却下"
     confirm_approve: "このフォームを承認してもよろしいですか？"
     confirm_reject: "このフォームを却下してもよろしいですか？"
+    new_form: "新しいフォームを作成"
+    select_contract: "契約を選択"
+    choose_contract: "契約を選択してください"
+    form_title: "フォームのタイトル"
+    enter_form_title: "フォームのタイトルを入力"
+    form_type: "フォームの種類"
+    choose_form_type: "フォームの種類を選択"
+    form_types:
+      daily: "毎日"
+      weekly: "毎週"
+      monthly: "毎月"
+      single_time: "一度だけ"
+    enter_question: "質問を入力"
+    question_type: "質問の種類"
+    choose_question_type: "質問の種類を選択"
+    enter_option: "オプションを入力"
+    add_option: "オプションを追加"
+    remove_option: "オプションを削除"
+    add_question: "質問を追加"
+    remove_question: "質問を削除"
+    save_form: "フォームを保存"
+    cancel: "キャンセル"
+    types:
+      daily: "毎日"
+      weekly: "毎週"
+      monthly: "毎月"
+      single_time: "一回のみ"
+    questions: "質問"
+    add_question: "質問を追加"
+  errors:
+    messages:
+      failure: "エラーが発生しました。以下を確認してください:"
