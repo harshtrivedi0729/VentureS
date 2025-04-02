@@ -44,114 +44,51 @@ class Admin::FormsController < ApplicationController
     end
   end
   
+  # def approve
+  #   if @form.update(status: 'approved')
+  #     redirect_to admin_forms_path, notice: 'Form approved successfully.'
+  #   else
+  #     redirect_to admin_forms_path, alert: 'Failed to approve form.'
+  #   end
+  # end
+
+  # def reject
+  #   @form = Form.find(params[:id]) # Ensure @form is fetched
+  #   if @form.update(status: 'rejected')
+  #     redirect_to admin_forms_path, notice: 'Form rejected successfully.'
+  #   else
+  #     redirect_to admin_forms_path, alert: 'Failed to reject form.'
+  #   end
+  # end
+
   def approve
     if @form.update(status: 'approved')
+      # Create a record in form_approvals table
+      FormApproval.create(form_id: @form.id, approved_by_id: current_user.id, status: 'approved')
+  
       redirect_to admin_forms_path, notice: 'Form approved successfully.'
     else
       redirect_to admin_forms_path, alert: 'Failed to approve form.'
     end
   end
-
+  
   def reject
-    @form = Form.find(params[:id]) # Ensure @form is fetched
     if @form.update(status: 'rejected')
+      # Create a record in form_approvals table
+      FormApproval.create(form_id: @form.id, approved_by_id: current_user.id, status: 'rejected')
+  
       redirect_to admin_forms_path, notice: 'Form rejected successfully.'
     else
       redirect_to admin_forms_path, alert: 'Failed to reject form.'
     end
   end
+  
 
   def destroy
     @form.destroy
     redirect_to admin_forms_path, notice: 'Form deleted successfully.'
   end
-
-
-
-  # def submit_form
-  #   @form_submit = FormSubmit.create(form_id: params[:form][:id])
   
-    # Convert option_ids into an array to prevent errors
-    # if params[:form][:questions_attributes].present?
-    #   params[:form][:questions_attributes].each do |_key, value|
-    #     value[:option_ids] = Array(value[:option_ids]) if value[:option_ids].present?
-    #   end
-    # end
-
-    # if params[:form][:questions_attributes].present?
-    #   if params[:form][:questions_attributes].is_a?(Hash)
-    #     params[:form][:questions_attributes].each do |_key, value|
-    #       if value.is_a?(Hash) && value["option_ids"].present?
-    #         value["option_ids"] = Array(value["option_ids"])
-    #       end
-    #     end
-    #   elsif params[:form][:questions_attributes].is_a?(Array)
-    #     params[:form][:questions_attributes].each do |question|
-    #       if question.is_a?(Hash) && question["option_ids"].present?
-    #         question["option_ids"] = Array(question["option_ids"])
-    #       end
-    #     end
-    #   end
-    # end
-    
-  
-  #   if params[:form][:answer_text].present?
-  #     QuestionAnswer.create(
-  #       form_submit_id: @form_submit.id,
-  #       question_id: params[:form][:question_id],
-  #       answer_text: params[:form][:answer_text]
-  #     )
-  #   end
-  
-  #   if params[:form][:questions_attributes][:option_ids].present?
-  #     question_type = @form.questions.first.question_type.name
-  
-  #     if question_type == "Checkbox"
-  #       QuestionAnswer.create(
-  #         form_submit_id: @form_submit.id,
-  #         question_id: params[:form][:questions_attributes][:question_id],
-  #         options_id: params[:form][:questions_attributes][:option_ids]
-  #       )
-  #     elsif ["Rating", "Radio Button", "Selection"].include?(question_type)
-  #       QuestionAnswer.create(
-  #         form_submit_id: @form_submit.id,
-  #         question_id: params[:form][:questions_attributes][:question_id],
-  #         option_id: params[:form][:questions_attributes][:option_ids]
-  #       )
-  #     end
-  #   end
-  # end
-  
-  
-  
-  # Working for all question type.,but gives bad request.
-  # def submit_form
-  #   @form = Form.find(params[:id])
-
-  #   @form_submit = FormSubmit.create!( form_id: @form.id, user_id: current_user.id, contract_id: @form.contract_id )
-        
-  #   if params[:form][:questions_attributes][:option_ids].present?
-  #     # if @form.questions.first.question_type.name == "Selection" || @form.questions.first.question_type.name == "Rating"  || @form.questions.first.question_type.name == "Radio Button"
-  #     #   QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], option_id: params[:form][:questions_attributes][:option_ids])
-  #     # end
-  #     @form.questions.each do |question|
-  #       debugger
-  #       if question.question_type.name == "Text"
-  #         QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], answer_text: params[:form][:answer_text])
-  #       end
-  #       if question.question_type.name == "Checkbox"
-  #         QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], options_id: params[:form][:questions_attributes][:option_ids])
-  #       end
-  #       if question.question_type.name == "Radio Button"
-  #         QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], option_id: params[:form][:questions_attributes][:option_ids])
-  #       end
-  #       if question.question_type.name == "Selection"
-  #         QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: params[:form][:questions_attributes][:question_id], option_id: params[:form][:questions_attributes][:option_ids])
-  #       end
-  #     end
-  #   end
-  #    redirect_to admin_forms_path, notice: "Form submitted successfully."
-  # end
 
 
   def submit_form
@@ -187,21 +124,16 @@ class Admin::FormsController < ApplicationController
     redirect_to admin_forms_path, notice: "Form submitted successfully."
   end
     
-
       private
       
       def set_form
-       
         @form = Form.find(params[:id])
       end
       
       def form_submit_params
-    
         params.permit(:form, :contract, responses: {})
       end
 
-
-      
   def form_params
     
     params.require(:form).permit(
@@ -212,20 +144,6 @@ class Admin::FormsController < ApplicationController
       ]
     )
   end 
-
-
-  
-      
-  # def form_params
-  #   params.require(:form).permit(
-  #     :title, :form_type, :contract_id, :status,
-  #     questions_attributes: [
-  #       :id, :question_text, :question_type_id, :_destroy,
-  #       { option_ids: [] }, # Ensure option_ids is an array
-  #       options_attributes: [:id, :option_text, :_destroy]
-  #     ]
-  #   )
-  # end
   
 end
 
