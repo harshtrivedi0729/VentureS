@@ -6,85 +6,86 @@
           <h3 class="mb-0 fs-3 fw-bold"><%= t('forms.new_form') %></h3>
         </div>
 
+        <!-- Added scrollable container -->
         <div class="card-body p-4" style="max-height: 500px; overflow-y: auto;">
           <% if @form.errors.any? %>
-            <div class="alert alert-danger">
-              <ul>
-                <% @form.errors.full_messages.each do |message| %>
-                  <li class="fs-5"><%= message %></li>
-                <% end %>
-              </ul>
-            </div>
+          <div class="alert alert-danger">
+            <ul>
+              <% @form.errors.full_messages.each do |message| %>
+              <li class="fs-5"><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
           <% end %>
 
+          <!-- Add this to pass the options to JavaScript -->
+          <div id="question-type-options" data-options="<%= raw(QuestionType.all.collect { |qt| "<option value='#{qt.id}'>#{qt.name}</option>" }.join) %>"></div>
+
           <%= form_with model: @form, url: admin_forms_path, local: true, class: "needs-validation" do |f| %>
-            <!-- Contract Selection -->
-            <div class="mb-3">
-              <%= f.label :contract_id, t('forms.select_contract'), class: "form-label fs-5 fw-bold" %>
-              <span class="text-danger">*</span>
-              <%= f.select :contract_id, @contracts.map { |c| [c.title, c.id] }, { prompt: t('forms.choose_contract') }, class: "form-select fs-5", required: true %>
-            </div>
+          <!-- Contract Selection -->
+          <div class="mb-3">
+            <%= f.label :contract_id, t('forms.select_contract'), class: "form-label fs-5 fw-bold" %>
+            <span class="text-danger">*</span>
+            <%= f.select :contract_id, @contracts.map { |c| [c.title, c.id] }, { prompt: t('forms.choose_contract') }, class: "form-select fs-5", required: true %>
+          </div>
 
-            <!-- Form Title -->
-            <div class="mb-3">
-              <%= f.label :title, t('forms.form_title'), class: "form-label fs-5 fw-bold" %>
-              <span class="text-danger">*</span>
-              <%= f.text_field :title, class: "form-control fs-5", placeholder: t('forms.enter_form_title'), required: true %>
-            </div>
+          <!-- Form Title -->
+          <div class="mb-3">
+            <%= f.label :title, t('forms.form_title'), class: "form-label fs-5 fw-bold" %>
+            <span class="text-danger">*</span>
+            <%= f.text_field :title, class: "form-control fs-5", placeholder: t('forms.enter_form_title'), required: true %>
+          </div>
 
-            <!-- Form Type -->
-            <div class="mb-3">
-              <%= f.label :form_type, t('forms.form_type'), class: "form-label fs-5 fw-bold" %>
-              <span class="text-danger">*</span>
-              <%= f.select :form_type, [
-                  [t('forms.form_types.daily'), "daily"],
-                  [t('forms.form_types.weekly'), "weekly"],
-                  [t('forms.form_types.monthly'), "monthly"],
-                  [t('forms.form_types.single_time'), "single-time"]
-                ], { prompt: t('forms.choose_form_type') }, class: "form-select fs-5", required: true %>
-            </div>
+          <!-- Form Type -->
+          <div class="mb-3">
+            <%= f.label :form_type, t('forms.form_type'), class: "form-label fs-5 fw-bold" %>
+            <span class="text-danger">*</span>
+            <%= f.select :form_type, [[t('forms.daily'), "daily"], [t('forms.weekly'), "weekly"], [t('forms.monthly'), "monthly"], [t('forms.single_time'), "single-time"]], { prompt: t('forms.choose_form_type') }, class: "form-select fs-5", required: true %>
+          </div>
 
-            <!-- Questions Section -->
-            <div id="questions">
-              <%= f.fields_for :questions do |q| %>
-                <div class="question-fields border p-3 mb-3">
-                  <%= q.label :question_text, t('forms.enter_question'), class: "form-label fs-5 fw-bold" %>
-                  <%= q.text_field :question_text, class: "form-control fs-5", required: true %>
+          <!-- Questions Section -->
+          <div id="questions">
+            <%= f.fields_for :questions do |q| %>
+            <div class="question-fields border p-3 mb-3">
+              <!-- Question Text -->
+              <%= q.label :question_text, t('forms.enter_question'), class: "form-label fs-5 fw-bold" %>
+              <%= q.text_field :question_text, class: "form-control fs-5", required: true %>
 
-                  <%= q.label :question_type_id, t('forms.question_type'), class: "form-label fs-5 fw-bold mt-2" %>
-                  <%= q.select :question_type_id, QuestionType.all.collect { |qt| [qt.name, qt.id] }, { prompt: t('forms.choose_question_type') }, class: "form-select fs-5", required: true %>
+              <!-- Question Type -->
+              <%= q.label :question_type_id, t('forms.question_type'), class: "form-label fs-5 fw-bold mt-2" %>
+              <%= q.select :question_type_id, QuestionType.all.collect { |qt| [qt.name, qt.id] }, { prompt: t('forms.choose_question_type') }, class: "form-select fs-5", required: true %>
 
-                  <div class="mt-3 options-container" data-question-name="<%= q.object_name %>">
-                    <%= q.fields_for :options do |o| %>
-                      <div class="option-fields mb-2">
-                        <%= o.text_field :option_text, class: "form-control fs-5", placeholder: t('forms.enter_option'), required: true %>
-                        <%= o.hidden_field :_destroy %>
-                        <%= link_to t('forms.remove_option'), "#", class: "btn btn-danger btn-sm remove-option" %>
-                      </div>
-                    <% end %>
-                    <%= link_to t('forms.add_option'), "#", class: "btn btn-secondary btn-sm add-option mt-2" %>
-                  </div>
-
-                  <%= q.hidden_field :_destroy %>
-                  <%= link_to t('forms.remove_question'), "#", class: "btn btn-danger btn-sm remove-question mt-2" %>
+              <!-- Options Section -->
+              <div class="mt-3 options-container" data-question-name="<%= q.object_name %>">
+                <%= q.fields_for :options do |o| %>
+                <div class="option-fields mb-2">
+                  <%= o.text_field :option_text, class: "form-control fs-5", placeholder: t('forms.enter_option'), required: true %>
+                  <%= o.hidden_field :_destroy %>
+                  <%= link_to t('forms.remove_option'), "#", class: "btn btn-danger btn-sm remove-option" %>
                 </div>
-              <% end %>
-            </div>
+                <% end %>
+                <%= link_to t('forms.add_option'), "#", class: "btn btn-secondary btn-sm add-option mt-2" %>
+              </div>
 
-            <a href="#" class="btn btn-primary btn-sm add-question mt-3"><%= t('forms.add_question') %></a>
-
-            <!-- Submit and Cancel Buttons -->
-            <div class="d-flex justify-content-end mt-3">
-              <%= f.submit t('forms.save_form'), class: "btn btn-success fs-5 px-4 py-2 me-3" %>
-              <%= link_to t('forms.cancel'), admin_forms_path, class: "btn btn-secondary fs-5 px-4 py-2" %>
+              <%= q.hidden_field :_destroy %>
+              <%= link_to t('forms.remove_question'), "#", class: "btn btn-danger btn-sm remove-question mt-2" %>
             </div>
+            <% end %>
+          </div>
+
+          <a href="#" class="btn btn-primary btn-sm add-question mt-3"><%= t('forms.add_question') %></a>
+
+          <!-- Submit and Cancel Buttons -->
+          <div class="d-flex justify-content-end mt-3">
+            <%= f.submit t('forms.save_form'), class: "btn btn-success fs-5 px-4 py-2 me-3" %>
+            <%= link_to t('forms.cancel'), admin_forms_path, class: "btn btn-secondary fs-5 px-4 py-2" %>
+          </div>
           <% end %>
         </div>
       </div>
     </div>
   </div>
 </div>
-
 
 
 
@@ -138,29 +139,29 @@
           e.preventDefault();
 
           let newQuestionHTML = `
-            <div class="question-fields border p-3 mb-3">
-              <label class="form-label fs-5 fw-bold">Enter Question</label>
-              <input type="text" name="form[questions_attributes][${questionIndex}][question_text]" class="form-control fs-5" required>
+  <div class="question-fields border p-3 mb-3">
+    <label class="form-label fs-5 fw-bold">Enter Question</label>
+    <input type="text" name="form[questions_attributes][${questionIndex}][question_text]" class="form-control fs-5" required>
 
-              <label class="form-label fs-5 fw-bold mt-2">Question Type</label>
-              <select name="form[questions_attributes][${questionIndex}][question_type_id]" class="form-select fs-5 question-type-dropdown" required>
-                <option value="">Choose Question Type</option>
-                ${questionTypeOptions}
-              </select>
+    <label class="form-label fs-5 fw-bold mt-2">Question Type</label>
+    <select name="form[questions_attributes][${questionIndex}][question_type_id]" class="form-select fs-5 question-type-dropdown" required>
+      <option value="">Choose Question Type</option>
+      ${questionTypeOptions}
+    </select>
 
-              <div class="mt-3 options-container" data-question-name="form[questions_attributes][${questionIndex}]">
-                <div class="option-fields mb-2">
-                  <input type="text" name="form[questions_attributes][${questionIndex}][options_attributes][0][option_text]" class="form-control fs-5" placeholder="Enter Option" required>
-                  <input type="hidden" name="form[questions_attributes][${questionIndex}][options_attributes][0][_destroy]" value="false">
-                  <a href="#" class="btn btn-danger btn-sm remove-option">Remove Option</a>
-                </div>
-                <a href="#" class="btn btn-secondary btn-sm add-option mt-2">Add Option</a>
-              </div>
+    <div class="mt-3 options-container" data-question-name="form[questions_attributes][${questionIndex}]">
+      <div class="option-fields mb-2">
+        <input type="text" name="form[questions_attributes][${questionIndex}][options_attributes][0][option_text]" class="form-control fs-5" placeholder="Enter Option" required>
+        <input type="hidden" name="form[questions_attributes][${questionIndex}][options_attributes][0][_destroy]" value="false">
+        <a href="#" class="btn btn-danger btn-sm remove-option">Remove Option</a>
+      </div>
+      <a href="#" class="btn btn-secondary btn-sm add-option mt-2">Add Option</a>
+    </div>
 
-              <input type="hidden" name="form[questions_attributes][${questionIndex}][_destroy]" value="false">
-              <a href="#" class="btn btn-danger btn-sm remove-question mt-2">Remove Question</a>
-            </div>
-          `;
+    <input type="hidden" name="form[questions_attributes][${questionIndex}][_destroy]" value="false">
+    <a href="#" class="btn btn-danger btn-sm remove-question mt-2">Remove Question</a>
+  </div>
+`;
 
           // Append the new question to the questions container
           $("#questions").append(newQuestionHTML);
@@ -168,5 +169,5 @@
           // Increment the question index for the next question
           questionIndex++;
 
-  });
+        });
 </script>

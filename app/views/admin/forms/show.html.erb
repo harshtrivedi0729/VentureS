@@ -2,12 +2,12 @@
   <div class="card shadow-lg">
     <div class="card-body">
       <h2 class="card-title text-primary"><%= @form.title %></h2>
-      <p><strong>Form Type:</strong> <%= @form.form_type.capitalize %></p>
-      <p><strong>Contract ID:</strong> <%= @form.contract_id %></p>
+      <p><strong><%= t('forms.form_type') %>:</strong> <%= @form.form_type.capitalize %></p>
+      <p><strong><%= t('forms.contract_id') %>:</strong> <%= @form.contract_id %></p>
     </div>
   </div>
 
-  <% question_types = { 1 => "Text", 4 => "Selection", 5 => "Checkbox", 6 => "Radio Button" } %>
+  <% question_types = { 1 => t('forms.text'), 4 => t('forms.selection'), 5 => t('forms.checkbox'), 6 => t('forms.radio_button') } %>
 
   <% if @form.questions.any? %>
     <%= form_with model: @form, url: submit_form_admin_form_path(@form), method: "post", local: true, class: "needs-validation" do |f| %>
@@ -18,10 +18,10 @@
               <h5 class="card-title">
                 <%= question.question_text %>
                 <% if question.is_required %>
-                  <span class="text-danger">(Required)</span>
+                  <span class="text-danger">(<%= t('forms.required') %>)</span>
                 <% end %>
               </h5>
-              <p><strong>Question Type:</strong> <%= question_types[question.question_type_id.to_i] %></p>
+              <p><strong><%= t('forms.question_type') %>:</strong> <%= question_types[question.question_type_id.to_i] %></p>
 
               <div class="form-group">
                 <%= f.hidden_field :questions_attributes, { name: "form[questions_attributes][][question_id]", value: question.id } %>
@@ -33,7 +33,7 @@
 
                 <% when 4 %>
                   <!-- Dropdown Selection -->
-                  <%= f.select :option_ids, question.options.map { |o| [o.option_text, o.id] }, { include_blank: "Select" }, class: "form-select bg-white border-secondary", name: "form[questions_attributes][][option_ids]" %>
+                  <%= f.select :option_ids, question.options.map { |o| [o.option_text, o.id] }, { include_blank: t('forms.select') }, class: "form-select bg-white border-secondary", name: "form[questions_attributes][][option_ids]" %>
 
                 <% when 5 %>
                   <!-- Checkbox -->
@@ -62,12 +62,11 @@
       </div>
 
       <div class="d-flex justify-content-end mt-3">
-        <%= f.submit "Save Form", class: "btn btn-success fs-5 px-4 py-2 me-3" %>
-        <%= link_to "Cancel", admin_forms_path, class: "btn btn-secondary fs-5 px-4 py-2" %>
+        <%= f.submit t('forms.save_form'), class: "btn btn-success fs-5 px-4 py-2 me-3" %>
+        <%= link_to t('forms.cancel'), admin_forms_path, class: "btn btn-secondary fs-5 px-4 py-2" %>
       </div>
     <% end %>
   <% else %>
-    <div class="alert alert-warning mt-3">No questions available for this form.</div>
+    <div class="alert alert-warning mt-3"><%= t('forms.no_questions') %></div>
   <% end %>
 </div>
- 
