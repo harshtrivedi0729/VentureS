@@ -532,7 +532,6 @@ body {
   font-size: 14px; /* Reduce font size slightly */
 }
 
-
 /* Footer */
 .footer {
   width: 100%;
@@ -568,3 +567,6 @@ body {
 :root {
   --bs-body-font-family: "Public Sans", "Segoe UI", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif !important;
 }
+
+
+

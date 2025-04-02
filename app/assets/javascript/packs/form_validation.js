@@ -48,3 +48,57 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 });
+
+
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const otpForm = document.getElementById("otp-form");
+    const otpInput = document.getElementById("otp-input");
+    const otpError = document.getElementById("otp-error");
+    const otpContainer = document.getElementById("otp-container");
+    const otpLength = 6; // OTP length
+    let hasClickedSubmit = false; // Track if the user clicked "Verify OTP"
+
+    otpInput.addEventListener("input", function () {
+      if (hasClickedSubmit) {
+        validateOTP();
+      }
+    });
+
+    otpForm.addEventListener("submit", function (event) {
+      hasClickedSubmit = true; // Enable validation messages after clicking submit
+      if (!validateOTP()) {
+        event.preventDefault(); // Prevent submission if OTP is invalid
+      }
+    });
+
+    function validateOTP() {
+      const otpValue = otpInput.value.trim();
+      const isNumeric = /^\d+$/.test(otpValue);
+
+      if (!otpValue) {
+        showError("OTP is required.");
+        return false;
+      } else if (otpValue.length !== otpLength || !isNumeric) {
+        showError(`OTP must be ${otpLength} digits long and contain only numbers.`);
+        return false;
+      } else {
+        hideError();
+        return true;
+      }
+    }
+
+    function showError(message) {
+      otpError.textContent = message;
+      otpError.style.display = "block";
+      otpInput.classList.add("border-danger");
+      otpContainer.classList.add("bg-light-danger", "p-2", "rounded");
+    }
+
+    function hideError() {
+      otpError.style.display = "none";
+      otpInput.classList.remove("border-danger");
+      otpContainer.classList.remove("bg-light-danger", "p-2", "rounded");
+    }
+  });
+

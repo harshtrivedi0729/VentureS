@@ -4,9 +4,7 @@
       <div class="card">
         <div class="card-header text-center">
           <h3 class="mb-0 fs-3 fw-bold"><%= t('forms.new_form') %></h3>
-        </div>
-
-        <!-- Added scrollable container -->
+        </div>       
         <div class="card-body p-4" style="max-height: 500px; overflow-y: auto;">
           <% if @form.errors.any? %>
           <div class="alert alert-danger">
@@ -86,11 +84,3 @@
     </div>
   </div>
 </div>
-
-
-
-
-
-
-
-

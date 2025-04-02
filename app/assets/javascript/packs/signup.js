@@ -15,6 +15,15 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 });
 
+document.getElementById('upload').addEventListener('change', function(event) {
+  let reader = new FileReader();
+  reader.onload = function() {
+    document.getElementById('profilePreview').src = reader.result;
+  }
+  reader.readAsDataURL(event.target.files[0]);
+});
+
+
 
 document.getElementById("upload").addEventListener("change", function(event) {
   var reader = new FileReader();
@@ -23,3 +32,4 @@ document.getElementById("upload").addEventListener("change", function(event) {
   };
   reader.readAsDataURL(event.target.files[0]);
 });
+
