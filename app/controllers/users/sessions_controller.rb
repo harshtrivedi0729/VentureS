@@ -35,25 +35,10 @@ class Users::SessionsController < Devise::SessionsController
       # Render OTP verification form
     end
 
-    # def confirm_otp
-    #   debugger
-    #   user = User.find_by(id: session[:otp_user_id])
-    #   if user&.authenticate_otp(params[:otp_code])
-    #     # Sign in the user and clear OTP session
-    #     sign_in(user)
-    #     session.delete(:otp_user_id)
-    #     redirect_to root_path, notice: 'Signed in successfully.'
-    #   else
-    #     flash[:alert] = 'Invalid OTP code'
-    #     render :verify_otp
-    #   end
-    # end
-
     def confirm_otp
       user = User.find_by(id: session[:otp_user_id])
 
-      # Debugging: Print stored and entered OTP to check if they match
-      puts "Stored OTP: #{user&.otp_code}, Entered OTP: #{params[:otp_code]}"
+      # puts "Stored OTP: #{user&.otp_code}, Entered OTP: #{params[:otp_code]}"
 
       if user&.authenticate_otp(params[:otp_code])
         # Sign in user
@@ -73,37 +58,16 @@ class Users::SessionsController < Devise::SessionsController
 
 
     # Ensure user is redirected to OTP verification if not verified
-    def after_sign_in_path_for(resource)
-      if session[:otp_user_id].present?
-        verify_otp_path
-      else
-        super
-      end
-  end
-
-    def destroy
+  def after_sign_in_path_for(resource)
+    if session[:otp_user_id].present?
+      verify_otp_path
+    else
       super
     end
+  end
 
-  # GET /resource/sign_in
-  # def new
-  #   super
-  # end
+  def destroy
+    super
+  end
 
-  # POST /resource/sign_in
-  # def create
-  #   super
-  # end
-
-  # DELETE /resource/sign_out
-  # def destroy
-  #   super
-  # end
-
-  # protected
-
-  # If you have extra params to permit, append them to the sanitizer.
-  # def configure_sign_in_params
-  #   devise_parameter_sanitizer.permit(:sign_in, keys: [:attribute])
-  # end
 end

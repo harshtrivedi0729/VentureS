@@ -614,6 +614,19 @@ body {
   display: none; /* For Chrome, Safari, and Opera */
 }
 
+.question-title::before {
+  content: "•"; /* Big dark bullet point */
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #000; /* Dark color */
+  margin-right: 10px;
+}
+
+.question-title {
+  font-weight: bold; /* Make the question text bold */
+}
+
+
 /* Footer */
 .footer {
   width: 100%;
