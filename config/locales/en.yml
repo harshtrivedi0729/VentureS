@@ -402,7 +402,13 @@ en:
   errors:
     messages:
       failure: "There were some errors, please check below:"
-  
+  users:
+    rejection_message:
+      subject: "Account Rejection Notice"
+      greeting: "Dear %{email},"
+      body: "Unfortunately, your account request was rejected. Please sign up again with the correct role."
+      user_not_found: "User not found."
+
 
 
 

@@ -1,6 +1,6 @@
-<div class="container-xxl">
+<div class="container-xxl mb-3 scrollable-container">
   <div class="authentication-wrapper authentication-basic container-p-y">
-    <div class="authentication-inner mx-auto w-75">
+    <div class="authentication-inner mx-auto w-50">
       <div class="d-flex justify-content-center mb-3">
         <div class="dropdown">
           <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown" aria-expanded="false">
@@ -139,13 +139,3 @@
   </div>
 </div>
 
-<!-- Image Preview Script -->
-<script>
-  document.getElementById('upload').addEventListener('change', function(event) {
-    let reader = new FileReader();
-    reader.onload = function() {
-      document.getElementById('profilePreview').src = reader.result;
-    }
-    reader.readAsDataURL(event.target.files[0]);
-  });
-</script>

@@ -31,14 +31,6 @@
         </div>
       </div>
 
-      <% if @user.status == "pending" %>
-      <div class="d-flex justify-content-center gap-3 mt-3">
-        <%= button_to t('approved'), approve_admin_user_path(@user), method: :patch, class: "btn btn-success px-4" %>
-        <%= button_to t('rejected'), reject_admin_user_path(@user), method: :patch, class: "btn btn-danger px-4" %>
-      </div>
-      <% end %>
-
-
       <div class="text-center mt-3">
         <%= link_to t('back_to_users'), admin_users_path, class: "btn btn-secondary px-5" %>
       </div>

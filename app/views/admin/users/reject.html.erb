@@ -1,2 +1,6 @@
-<p>Dear <%= @user.email %>,</p>
-<p>Unfortunately, your account request was rejected. Please sign up again with the correct role.</p>
+<% if @user.present? %>
+  <p><%= t('users.rejection_message.greeting', email: @user.email) %></p>
+  <p><%= t('users.rejection_message.body') %></p>
+<% else %>
+  <p><%= t('users.rejection_message.user_not_found') %></p>
+<% end %>

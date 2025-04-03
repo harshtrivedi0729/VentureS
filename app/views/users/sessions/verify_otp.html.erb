@@ -1,7 +1,7 @@
 <div class="container-xxl">
   <div class="authentication-wrapper authentication-basic container-p-y">
     <div class="authentication-inner">
-    <div class="d-flex justify-content-center mb-3">
+      <div class="d-flex justify-content-center mb-3">
         <div class="dropdown">
           <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown" aria-expanded="false">
             🌐 <%= t('language.switch') %>
@@ -16,21 +16,28 @@
         <div class="card-body">
           <!-- Logo -->
           <div class="app-brand justify-content-center mb-6">
-              <span class="app-brand-text demo text-heading fw-bold"><%=t('app_name')%></span>  
+            <span class="app-brand-text demo text-heading fw-bold"><%=t('app_name')%></span>
           </div>
           <!-- /Logo -->
 
           <h4 class="mb-1"><%= t('otp_verification.title') %> 🔐</h4>
           <p class="mb-6"><%= t('otp_verification.instruction') %></p>
 
-          <%= form_with url: confirm_otp_path, method: :post do |form| %>
-          <div class="mb-3">
+          <%= form_with url: confirm_otp_path, method: :post, id: "otp-form" do |form| %>
+          <div class="mb-3" id="otp-container">
             <%= form.label :otp_code, t('otp_verification.enter_otp'), class: "form-label fs-5 fw-bold" %>
-            <%= form.text_field :otp_code, class: "form-control", autofocus: true, required: true, placeholder: t('otp_verification.otp_placeholder') %>
+            <%= form.text_field :otp_code, class: "form-control", id: "otp-input", autofocus: true, required: true, placeholder: t('otp_verification.otp_placeholder') %>
+            <span id="otp-error" class="text-danger d-block mt-2" style="display: none;"></span>
           </div>
 
+          <% if flash[:alert] %>
+          <span id="otp-error" class="text-danger d-block"><%= flash[:alert] %></span>
+          <% else %>
+          <span id="otp-error" class="text-danger d-block" style="display: none;"></span>
+          <% end %>
+
           <div class="text-center py-3">
-            <%= form.submit t('otp_verification.verify'), class: "btn btn-primary w-50" %>
+            <%= form.submit t('otp_verification.verify'), class: "btn btn-primary w-50", id: "otp-submit" %>
           </div>
           <% end %>
         </div>

@@ -381,7 +381,6 @@ ja:
     save_form: "フォームを保存"
     cancel: "キャンセル"
     no_questions: "このフォームには質問がありません。"
-
     types:
       daily: "毎日"
       weekly: "毎週"
@@ -392,3 +391,9 @@ ja:
   errors:
     messages:
       failure: "エラーが発生しました。以下を確認してください:"
+  users:
+    rejection_message:
+      subject: "アカウント拒否のお知らせ"
+      greeting: "%{email} 様、"
+      body: "申し訳ありませんが、アカウントリクエストは拒否されました。正しい役割で再登録してください。"
+      user_not_found: "ユーザーが見つかりません。"

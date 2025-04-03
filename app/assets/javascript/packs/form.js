@@ -69,5 +69,86 @@ document.addEventListener("DOMContentLoaded", function()
 
     // Increment the question index for the next question
     questionIndex++;
+  })
+});
 
+
+
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function() {
+  let questionIndex = $("#questions .question-fields").length; // Ensure unique index
+
+  // Fetch the options for the question type dropdown
+  let questionTypeOptions = $("#question-type-options").data("options");
+
+  // Remove Option
+  $(document).on("click", ".remove-option", function(e) {
+    e.preventDefault();
+    $(this).closest(".option-fields").remove();
+  });
+
+  // Remove Question
+  $(document).on("click", ".remove-question", function(e) {
+    e.preventDefault();
+    $(this).closest(".question-fields").remove();
+  });
+
+  // Add Option (Ensure Unique Index for Each Option)
+  $(document).on("click", ".add-option", function(e) {
+    e.preventDefault();
+    let container = $(this).closest(".options-container");
+    let questionName = container.data("question-name");
+    let newOptionIndex = container.find(".option-fields").length;
+
+    let newOptionHTML = `
+<div class="option-fields mb-2">
+  <input type="text" name="${questionName}[options_attributes][${newOptionIndex}][option_text]" class="form-control fs-5" placeholder="Enter Option" required>
+  <input type="hidden" name="${questionName}[options_attributes][${newOptionIndex}][_destroy]" value="false">
+  <a href="#" class="btn btn-danger btn-sm remove-option">Remove Option</a>
+</div>
+`;
+    container.append(newOptionHTML);
+  });
+
+  // Add Question (Ensure Unique Indexing for Each Question)
+  $(document).on("click", ".add-question", function(e) {
+    e.preventDefault();
+
+    let newQuestionHTML = `
+<div class="question-fields border p-3 mb-3">
+<label class="form-label fs-5 fw-bold">Enter Question</label>
+<input type="text" name="form[questions_attributes][${questionIndex}][question_text]" class="form-control fs-5" required>
+
+<label class="form-label fs-5 fw-bold mt-2">Question Type</label>
+<select name="form[questions_attributes][${questionIndex}][question_type_id]" class="form-select fs-5 question-type-dropdown" required>
+<option value="">Choose Question Type</option>
+${questionTypeOptions}
+</select>
+
+<div class="mt-3 options-container" data-question-name="form[questions_attributes][${questionIndex}]">
+<div class="option-fields mb-2">
+  <input type="text" name="form[questions_attributes][${questionIndex}][options_attributes][0][option_text]" class="form-control fs-5" placeholder="Enter Option" required>
+  <input type="hidden" name="form[questions_attributes][${questionIndex}][options_attributes][0][_destroy]" value="false">
+  <a href="#" class="btn btn-danger btn-sm remove-option">Remove Option</a>
+</div>
+<a href="#" class="btn btn-secondary btn-sm add-option mt-2">Add Option</a>
+</div>
+
+<input type="hidden" name="form[questions_attributes][${questionIndex}][_destroy]" value="false">
+<a href="#" class="btn btn-danger btn-sm remove-question mt-2">Remove Question</a>
+</div>
+`;
+
+    // Append the new question to the questions container
+    $("#questions").append(newQuestionHTML);
+
+    // Increment the question index for the next question
+    questionIndex++;
+
+  });
 });

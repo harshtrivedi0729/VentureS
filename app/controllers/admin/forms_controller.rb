@@ -1,10 +1,15 @@
 class Admin::FormsController < ApplicationController
+  load_and_authorize_resource
   before_action :set_form, only: %i[show edit update destroy approve reject submit_form]
 
   def index
-    @forms = Form.all
+    @forms = if current_user.accountant?
+               Form.all
+             else
+               Form.where(status: "approved")
+             end
   end
-
+  
   def new
     @form = Form.new
     @contracts = Contract.all  # Fetch all contracts
@@ -44,23 +49,6 @@ class Admin::FormsController < ApplicationController
     end
   end
   
-  # def approve
-  #   if @form.update(status: 'approved')
-  #     redirect_to admin_forms_path, notice: 'Form approved successfully.'
-  #   else
-  #     redirect_to admin_forms_path, alert: 'Failed to approve form.'
-  #   end
-  # end
-
-  # def reject
-  #   @form = Form.find(params[:id]) # Ensure @form is fetched
-  #   if @form.update(status: 'rejected')
-  #     redirect_to admin_forms_path, notice: 'Form rejected successfully.'
-  #   else
-  #     redirect_to admin_forms_path, alert: 'Failed to reject form.'
-  #   end
-  # end
-
   def approve
     if @form.update(status: 'approved')
       # Create a record in form_approvals table
@@ -88,13 +76,11 @@ class Admin::FormsController < ApplicationController
     @form.destroy
     redirect_to admin_forms_path, notice: 'Form deleted successfully.'
   end
-  
-
 
   def submit_form
     @form = Form.find(params[:id])
     @form_submit = FormSubmit.create!(form_id: @form.id, user_id: current_user.id, contract_id: @form.contract_id)
-  debugger
+
     # Loop through each question to process the answers
     params[:form][:questions_attributes].each do |question_param|
       question_id = question_param[:question_id]
@@ -112,10 +98,23 @@ class Admin::FormsController < ApplicationController
           option_ids = question_param[:option_ids] # This should be an array of selected option IDs
           QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: question.id, options_id: option_ids) if option_ids.present?
   
-        when "Radio Button", "Selection"
-          binding.pry
+        # when "Radio Button", "Selection"
+       
+        #   # Handle Radio Buttons or Dropdown Selections
+        # debugger
+        #   option_id = question_param[:option_ids] # This should be a single option ID
+        #   QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: question.id, option_id: option_id) if option_id.present?
+        when "Selection"
+       
           # Handle Radio Buttons or Dropdown Selections
           option_id = question_param[:option_ids] # This should be a single option ID
+          QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: question.id, option_id: option_id) if option_id.present?
+        when "Radio Button"
+       
+          # Handle Radio Buttons or Dropdown Selections
+        debugger
+          # option_id = question_param[:option_ids] # This should be a single option ID
+          option_id = question_param[:option_ids][question_param[:question_id]]# This should be a single option ID
           QuestionAnswer.create(form_submit_id: @form_submit.id, question_id: question.id, option_id: option_id) if option_id.present?
         end
       end
@@ -124,18 +123,17 @@ class Admin::FormsController < ApplicationController
     redirect_to admin_forms_path, notice: "Form submitted successfully."
   end
     
-      private
+  private
       
-      def set_form
-        @form = Form.find(params[:id])
-      end
+  def set_form
+    @form = Form.find(params[:id])
+  end
       
-      def form_submit_params
-        params.permit(:form, :contract, responses: {})
-      end
+  def form_submit_params
+    params.permit(:form, :contract, responses: {})
+  end
 
   def form_params
-    
     params.require(:form).permit(
       :title, :form_type, :contract_id, :status,
       questions_attributes: [
@@ -144,95 +142,4 @@ class Admin::FormsController < ApplicationController
       ]
     )
   end 
-  
 end
-
-
-
-# 28/03/2025
-# =============================================
-# <div class="container mt-4">
-#   <div class="card shadow-lg">
-#     <div class="card-body">
-#       <h2 class="card-title text-primary"><%= @form.title %></h2>
-#       <p><strong>Form Type:</strong> <%= @form.form_type.capitalize %></p>
-#       <p><strong>Contract ID:</strong> <%= @form.contract_id %></p>
-#     </div>
-#   </div>
-
-#   <% question_types = { 1 => "Text", 2 => "Multiple Choice", 3 => "Rating", 4 => "Selection", 5 => "Checkbox", 6 => "Radio Button" } %>
-
-#   <% if @form.questions.any? %>
-#   <%= form_with model: @form, url: submit_form_admin_form_path,method: "post", local: true, class: "needs-validation" do |f| %>
-#   <div class="mt-4">
-#     <% @form.questions.each do |question| %>
-#     <div class="card mb-3 border-0 shadow-sm">
-#       <div class="card-body bg-light rounded">
-#         <h5 class="card-title">
-#           <%= question.question_text %>
-#           <% if question.is_required %>
-#           <span class="text-danger">(Required)</span>
-#           <% end %>
-#         </h5>
-#         <p><strong>Question Type:</strong> <%= question_types[question.question_type_id.to_i] %></p>
-
-#         <% case question.question_type_id.to_i
-#               when 1 %>
-#         <!-- Text Field -->
-#         <input type="text" class="form-control bg-white border-secondary" placeholder="Your answer here">
-
-#         <% when 2, 5 %>
-#         <!-- Multiple Choice (Checkbox) & Checkbox -->
-#         <% question.options.each do |option| %>
-#         <div class="form-check">
-#           <input type="checkbox" class="form-check-input">
-#           <label class="form-check-label"><%= option.option_text %></label>
-#         </div>
-#         <% end %>
-
-#         <% when 3 %>
-#         <!-- Rating -->
-#         <div class="d-flex align-items-center">
-#           <span class="me-2">Rate:</span>
-#           <select class="form-select w-auto bg-white border-secondary">
-#             <option>1</option>
-#             <option>2</option>
-#             <option>3</option>
-#             <option>4</option>
-#             <option>5</option>
-#           </select>
-#         </div>
-
-#         <% when 4 %>
-#         <!-- Selection (Dropdown) -->
-#         <select class="form-select bg-white border-secondary">
-#           <option>Select an option</option>
-#           <% question.options.each do |option| %>
-#           <option><%= option.option_text %></option>
-#           <% end %>
-#         </select>
-
-#         <% when 6 %>
-#         <!-- Radio Button -->
-#         <% question.options.each do |option| %>
-#         <div class="form-check">
-#           <input type="radio" id=<%="#{option.id}" %> name=<%= "#{option.question_id}" %> value=<%= "#{option.option_text}"  %> class="form-check-input">
-#           <label class="form-check-label" for=<%="#{option.id}"%>><%= option.option_text %></label>
-#         </div>
-#         <% end %>
-#         <% end %>
-
-#       </div>
-#     </div>
-#     <% end %>
-#     <div class="d-flex justify-content-end mt-3">
-#       <%= f.submit "Save Form", class: "btn btn-success fs-5 px-4 py-2 me-3" %>
-#       <%= link_to "Cancel", admin_forms_path, class: "btn btn-secondary fs-5 px-4 py-2" %>
-#     </div>
-#     <% end %>
-#   </div>
-#   <% else %>
-#   <div class="alert alert-warning mt-3">No questions available for this form.</div>
-#   <% end %>
-# </div>
-

@@ -11,21 +11,18 @@ class Ability
     elsif user.sales_head?
       can :read, Contract
       can :manage, Invoice
-      can :manage, Form
+      can :create, Form
+      can :read, Form, status: "approved"
+      # can :submit_form, Form, status: "approved"  # Allow Sales Head to submit forms
 
     elsif user.sales?
-      can :read, Contract  # Sales can only view contracts
-      can :read, Invoice   # Sales can only view invoices
+      can :read, Contract
+      can :read, Invoice   
       can :read, Form, status: "approved"
-      can :fill_feedback, Form, status: "approved"
+      can :submit_form, Form, status: "approved"
     end
-    can :manage, Form if user.role == "Accountant" || user.role == "Sales-Head"
-    can :read, Form if user.role == "Sales"
   end
 end
-
-
-
 
 
 
