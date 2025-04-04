@@ -60,7 +60,6 @@ class Invoice < ApplicationRecord
   # Updates the remaining contract amount when an invoice is created
   def update_contract_remaining_amount
     return unless contract.present?
-
     contract.update(remaining_amount: contract.remaining_amount - amount)
   end
 

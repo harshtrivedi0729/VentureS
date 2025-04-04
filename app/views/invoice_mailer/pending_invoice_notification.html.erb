@@ -1,0 +1,18 @@
+<p>Hello <%= @user.name %>,</p>
+
+<p>You have the following pending invoices:</p>
+
+<ul>
+  <% @invoices.each do |invoice| %>
+    <li>
+      
+      Invoice ID: <%= invoice.id %>, Amount: <%= invoice.amount %>, 
+      Due Date: <%= invoice.due_date.strftime("%B %d, %Y") %>
+    </li>
+  <% end %>
+</ul>
+
+<p>Please take action as soon as possible.</p>
+
+<p>Best regards,<br>
+Venture Support</p>

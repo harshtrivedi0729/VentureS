@@ -1,5 +1,5 @@
 class UserMailer < ApplicationMailer
-  default from: "admin@example.com"
+  default from: "harshtrivedi07@gmail.com"
   def approval_email(user)
     @user = user
     mail(to: @user.email, subject: "Your account has been approved!")

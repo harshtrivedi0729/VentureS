@@ -14,6 +14,8 @@ class Contract < ApplicationRecord
 
   # Scope to get active contracts
   scope :active, -> { where(status: "active") }
+  scope :nearing_expiry, -> { where("end_date <= ?", 7.days.from_now) }
+  
 
   # Method to check if contract is fully paid
   def update_status_if_fully_paid
