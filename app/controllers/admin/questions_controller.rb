@@ -1,4 +1,4 @@
-class Admin::QuestionsController < ApplicationController
+class Admin::QuestionsController < Admin::BaseAdminController
 
   def create
     @form = Form.find(params[:form_id])
@@ -22,5 +22,3 @@ class Admin::QuestionsController < ApplicationController
     )
   end
 end
-
-

@@ -77,4 +77,4 @@ gem "bootstrap", "~> 5.3.3"
 gem "cancancan"
 gem "ransack"    # For searching & sorting
 gem 'whenever', require: false
-
+gem "jwt"

@@ -1,4 +1,4 @@
-class Admin::UsersController < ApplicationController
+class Admin::UsersController < Admin::BaseAdminController
   before_action :authenticate_user!
   before_action :authorize_admin  # Ensure only Super Admin can access
   before_action :find_user, only: [ :show, :update ]

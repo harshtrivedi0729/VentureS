@@ -1,4 +1,4 @@
-class Admin::PermissionsController < ApplicationController
+class Admin::PermissionsController < Admin::BaseAdminController
   before_action :set_sales_heads, only: [ :index ]
 
   def index

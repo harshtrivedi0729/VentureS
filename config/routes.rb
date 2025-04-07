@@ -40,7 +40,6 @@ Rails.application.routes.draw do
         patch :mark_as_paid, on: :member
       end
 
-      # Forms now correctly handle submissions & nested resources
       resources :forms do
         member do
           patch :approve
@@ -48,19 +47,15 @@ Rails.application.routes.draw do
           post :submit_form
         end
 
-        # Questions nested under forms
         resources :questions, only: [:new, :create] do
           collection do
-            # AJAX action to load appropriate option fields based on question type.
             get :load_options
           end
-          # Answers nested inside questions
           resources :question_answers, only: [:new, :create]
         end
       end
     end
 
-    # Add standalone question_answers route outside admin (if needed)
     resources :question_answers, only: [:new, :create]
 
     # OTP verification routes
@@ -75,4 +70,14 @@ Rails.application.routes.draw do
     # Root route
     root to: "admin/home#index"
   end
+
+  #  API route
+  namespace :api do
+    namespace :v1 do
+        post 'login', to: 'sessions#create'
+        post 'verify_otp', to: 'sessions#confirm_otp'
+        delete 'logout', to: 'sessions#destroy'
+    end
+  end
 end
+

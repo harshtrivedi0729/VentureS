@@ -1,5 +1,5 @@
 module Admin
-  class Admin::QuestionAnswersController < ApplicationController
+  class Admin::QuestionAnswersController < Admin::BaseAdminController
     before_action :set_form
     before_action :set_question, only: [:new, :create]
 

@@ -1,4 +1,4 @@
-class Admin::ProfilesController < ApplicationController
+class Admin::ProfilesController < Admin::BaseAdminController
   skip_before_action :verify_authenticity_token, only: [ :update ]  # Disable CSRF only for update
 
   before_action :authenticate_user!

@@ -1,4 +1,4 @@
-class Admin::FormSubmitsController < ApplicationController
+class Admin::FormSubmitsController < Admin::BaseAdminController
   before_action :authenticate_user!
 
   def index

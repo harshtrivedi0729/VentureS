@@ -1,4 +1,4 @@
-class Admin::OtpController < ApplicationController
+class Admin::OtpController < Admin::BaseAdminController
   before_action :find_user
 
   def verify

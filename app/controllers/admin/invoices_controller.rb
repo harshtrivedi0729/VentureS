@@ -1,41 +1,32 @@
-class Admin::InvoicesController < ApplicationController
+class Admin::InvoicesController < Admin::BaseAdminController
+  include InvoiceConcern
   load_and_authorize_resource  # Automatically applies authorization
-  before_action :set_contract, only: [ :index, :new, :create ]
-  before_action :set_invoice, only: [ :show, :edit, :update, :destroy, :mark_as_paid ]
 
-  # List all invoices (Under a contract or all invoices)
   def index
     if params[:contract_id].present?  # Check if a specific contract is provided
       @contract = Contract.find_by(id: params[:contract_id])  # Use find_by to avoid errors
       if @contract
-        # @invoices = @contract.invoices.order(created_at: :desc).page(params[:page]).per(5)
         @invoices = @contract.invoices.order(created_at: :desc)
       else
         flash[:alert] = "Contract not found."
         redirect_to contracts_path and return
       end
-    else  # Show all invoices
-      # @invoices = Invoice.includes(:contract).order(created_at: :desc).page(params[:page]).per(5)
+    else
       @invoices = Invoice.includes(:contract).order(created_at: :desc)
     end
   end
 
-  #  Show a single invoice
-  def show
-  end
+  def show; end
 
-  # Render form for a new invoice
   def new
     if params[:contract_id].present?
       @contract = Contract.find(params[:contract_id])
       @invoice = @contract.invoices.new
-      # @invoice = @contract.invoices.build  # Pre-fill contract_id
     else
       @invoice = Invoice.new
     end
   end
 
-  # Create a new invoice
   def create
     @contract = Contract.find_by(id: params[:invoice][:contract_id])
 
@@ -58,26 +49,22 @@ class Admin::InvoicesController < ApplicationController
     end
   end
 
-  #  Render edit form for an invoice
-  def edit
-  end
+  def edit; end
 
   def update
     @invoice = Invoice.find(params[:id])
-    @contract = @invoice.contract  # Ensure @contract is assigned
+    @contract = @invoice.contract
 
-    updated_params = invoice_params.dup # Duplicate params to modify safely
+    updated_params = invoice_params.dup
 
-    # Convert "paid" to 1 before updating and deduct only paid amount
     if updated_params[:status] == "paid"
       updated_params[:status] = 1
 
-      unless @invoice.status == 1 # Deduct amount only if status is changing to paid
+      unless @invoice.status == 1
         @contract.update(remaining_amount: @contract.remaining_amount - @invoice.amount)
       end
     end
 
-    # Contract date validation
     if @contract.start_date.present? && @contract.end_date.present?
       if @invoice.due_date < @contract.start_date || @invoice.due_date > @contract.end_date
         @invoice.errors.add(:due_date, "must be within the contract period")
@@ -95,7 +82,6 @@ class Admin::InvoicesController < ApplicationController
     end
   end
 
-  #  Delete an invoice
   def destroy
     @invoice = Invoice.find(params[:id])
     @contract = @invoice.contract
@@ -112,12 +98,11 @@ class Admin::InvoicesController < ApplicationController
     end
   end
 
-  #  Mark invoice as paid
   def mark_as_paid
-    @invoice = Invoice.find(params[:id])  # Find the invoice
+    @invoice = Invoice.find(params[:id])
 
-    if @invoice.status.to_i == 0  # Ensure status is compared as an integer
-      if @invoice.update(status: 1)  # Change status to "paid"
+    if @invoice.status.to_i == 0
+      if @invoice.update(status: 1)
         flash[:success] = "Invoice marked as paid successfully."
       else
         flash[:error] = "Something went wrong. Please try again."
@@ -126,23 +111,6 @@ class Admin::InvoicesController < ApplicationController
       flash[:alert] = "Invoice is already paid."
     end
 
-    redirect_to admin_invoice_path(@invoice) #  Redirects to the same invoice page
-  end
-
-  private
-
-  def set_contract
-    @contract = Contract.find(params[:contract_id]) if params[:contract_id]
-  end
-
-  def set_invoice
-    @invoice = Invoice.find_by(id: params[:id])
-    unless @invoice
-      redirect_to admin_contracts_path, alert: "Invoice not found."
-    end
-  end
-
-  def invoice_params
-    params.require(:invoice).permit(:amount, :due_date, :status, :contract_id)
+    redirect_to admin_invoice_path(@invoice)
   end
 end

@@ -21,46 +21,9 @@
         </h4>
 
         <div class="form-group card-body">
-          <%= f.hidden_field :questions_attributes, { name: "form[questions_attributes][][question_id]", value: question.id } %>
-
-          <% case question.question_type_id.to_i %>
-          <% when 1 %>
-          <!-- Text Input -->
-          <%= f.text_field :answer_text, class: "form-control bg-white border-secondary required-text", name: "form[questions_attributes][][answer_text]", data: { question_id: question.id }, required: question.is_required %>
-          <div class="invalid-feedback">You have to answer this question.</div>
-
-          <% when 4 %>
-          <!-- Dropdown Selection -->
-          <%= f.select :option_ids, question.options.map { |o| [o.option_text, o.id] }, { include_blank: t('forms.select') }, class: "form-select bg-white border-secondary required-select", name: "form[questions_attributes][][option_ids]", data: { question_id: question.id }, required: question.is_required %>
-          <div class="invalid-feedback">You must select an option.</div>
-
-          <% when 5 %>
-          <!-- Checkbox Group -->
-          <div class="checkbox-group border p-2 rounded" data-question-id="<%= question.id %>">
-            <% question.options.each do |option| %>
-            <div class="form-check">
-              <%= f.check_box :option_ids, { multiple: true, class: "form-check-input required-checkbox", name: "form[questions_attributes][][option_ids][]", data: { question_id: question.id } }, option.id, nil %>
-              <label class="form-check-label"><%= option.option_text %></label>
-            </div>
-            <% end %>
-            <div class="invalid-feedback d-none">Please select at least one option.</div>
-          </div>
-
-          <% when 6 %>
-          <!-- Radio Button Group -->
-          <div class="radio-group border p-2 rounded" data-question-id="<%= question.id %>">
-            <% question.options.each_with_index do |option, index| %>
-            <div class="form-check">
-              <%= f.radio_button :option_ids, option.id, { name: "form[questions_attributes][][option_ids][#{question.id}]", class: "form-check-input required-radio", id: "question_#{question.id}_option_#{option.id}", value: option.id, data: { question_id: question.id }, required: question.is_required && index == 0 } %>
-              <label class="form-check-label" for="question_<%= question.id %>_option_<%= option.id %>">
-                <%= option.option_text %>
-              </label>
-            </div>
-            <% end %>
-            <div class="invalid-feedback d-none">Please select one option.</div>
-          </div>
-          <% end %>
+          <%= render_form_input(f, question) %>
         </div>
+
       </div>
     </div>
     <% end %>
