@@ -3,48 +3,6 @@ class Admin::InvoicesController < Admin::BaseAdminController
   load_and_authorize_resource  # Automatically applies authorization
   before_action :ensure_user_authorized_for_invoice!, only: [:show, :edit, :update, :destroy, :mark_as_paid]
 
-
-  # def index
-  #   if params[:contract_id].present?  # Check if a specific contract is provided
-  #     @contract = Contract.find_by(id: params[:contract_id])  # Use find_by to avoid errors
-  #     if @contract
-  #       @invoices = @contract.invoices.order(created_at: :desc)
-  #     else
-  #       flash[:alert] = "Contract not found."
-  #       redirect_to contracts_path and return
-  #     end
-  #   else
-  #     @invoices = Invoice.includes(:contract).order(created_at: :desc)
-  #   end
-  # end
-
-  # def index
-  #   if params[:contract_id].present?
-  #     @contract = Contract.find_by(id: params[:contract_id])
-  
-  #     if @contract
-  #       if current_user.role == "Sales" && @contract.user_id != current_user.id
-  #         flash[:alert] = "You are not authorized to view this contract's invoices."
-  #         redirect_to admin_contracts_path and return
-  #       end
-  
-  #       @invoices = @contract.invoices.order(created_at: :desc)
-  #     else
-  #       flash[:alert] = "Contract not found."
-  #       redirect_to admin_contracts_path and return
-  #     end
-  #   else
-  #     if current_user.role == "Sales"
-  #       @invoices = Invoice.joins(:contract).where(contracts: { user_id: current_user.id }).order(created_at: :desc)
-  #     else
-  #       @invoices = Invoice.includes(:contract).order(created_at: :desc)
-  #     end
-  #   end
-  # end
-
-
-
-
   def index
     if params[:contract_id].present?
       @contract = Contract.find_by(id: params[:contract_id])
@@ -188,5 +146,5 @@ class Admin::InvoicesController < Admin::BaseAdminController
       redirect_to admin_invoices_path
     end
   end
-  
+
 end

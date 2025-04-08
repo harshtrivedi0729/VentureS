@@ -3,7 +3,7 @@ class Admin::OtpController < Admin::BaseAdminController
 
   def verify
   end
-  # && @user.otp_valid?
+  
   def check
     if @user.otp_code == params[:otp]
       sign_in(@user) # Devise sign-in after OTP verification

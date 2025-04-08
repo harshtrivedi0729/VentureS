@@ -6,11 +6,9 @@ class Admin::UsersController < Admin::BaseAdminController
 
 
   def index
-    # @users = User.where.not(role: "Super-Admin") # Show all users except super admin
     @users = User.all
   end
 
-  # Show user details
   def show
   end
 

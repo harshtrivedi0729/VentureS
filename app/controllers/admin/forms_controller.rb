@@ -3,10 +3,6 @@ class Admin::FormsController < Admin::BaseAdminController
 
   load_and_authorize_resource
 
-  # def index
-  #   @forms = current_user.accountant? ? Form.all : Form.where(status: "approved")
-  # end
-
   def index
     if current_user.accountant?
       @forms = Form.all

@@ -36,4 +36,3 @@ class Api::V1::FormsController < ApplicationController
     @form = Form.find(params[:id])
   end
 end
-
