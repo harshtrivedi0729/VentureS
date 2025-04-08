@@ -127,6 +127,9 @@ en:
     delete: "Delete"
     enter_title: "Contract Title"
     enter_client_name: "Enter Client Name"
+    contract_holder_name: "Contract Holder"
+    selectes:
+      contract_holder: "Select a Contact Holder"
     statuses:
       active: "Active"
       pending: "Pending"
@@ -268,7 +271,7 @@ en:
     login_link: "Login"
     minimum_length: "characters minimum"
   users:
-    management: "User Management"
+    usermanagement: "User Management"
     name: "Name"
     email: "Email"
     role: "Role"

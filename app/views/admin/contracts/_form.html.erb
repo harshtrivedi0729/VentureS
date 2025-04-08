@@ -17,7 +17,7 @@
             </ul>
           </div>
           <% end %>
-         <%= form_with model: @contract, 
+          <%= form_with model: @contract, 
               url: @contract.persisted? ? admin_contract_path(@contract) : admin_contracts_path, 
               local: true, 
               class: "needs-validation", 
@@ -42,11 +42,14 @@
               <%= f.number_field :amount, class: "form-control fs-5", step: "1", placeholder: t('contracts.total_amount'), required: true %>
             </div>
             <div class="col-md-6 mb-3">
-              <%= f.label :remaining_amount, t('contracts.remaining_amount'), class: "form-label fs-5 fw-bold" %>
-              <%= f.number_field :remaining_amount, class: "form-control fs-5", step: "1", value: @contract.remaining_amount, readonly: true %>
+              <%= f.label :user_id, t('contracts.contract_holder_name'), class: "form-label fs-5 fw-bold" %>
+              <span class="text-danger">*</span>
+              <%= f.select :user_id, @sales_users.map { |user| [user.name, user.id] }, 
+      { prompt: t('contracts.selectes.contract_holder') },
+      class: "form-select fs-5", required: true %>
+
             </div>
           </div>
-
           <div class="mb-3">
             <%= f.label :description, t('contracts.description'), class: "form-label fs-5 fw-bold" %>
             <span class="text-danger">*</span>

@@ -5,7 +5,6 @@ class Api::V1::SessionsController <  ActionController::Base
   respond_to :json
 
   def create
-    puts "---------------------------------------------#{params[:user][:email]}"
     user = User.find_by(email: params[:user][:email])
 
     if user&.valid_password?(params[:user][:password])

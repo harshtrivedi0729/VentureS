@@ -77,6 +77,14 @@ Rails.application.routes.draw do
         post 'login', to: 'sessions#create'
         post 'verify_otp', to: 'sessions#confirm_otp'
         delete 'logout', to: 'sessions#destroy'
+
+        resources :invoices, only: [:index]
+
+        resources :forms, only: [:index, :show] do
+          member do
+            post :submit
+          end
+        end
     end
   end
 end

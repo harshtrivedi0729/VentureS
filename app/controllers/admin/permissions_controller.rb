@@ -2,7 +2,6 @@ class Admin::PermissionsController < Admin::BaseAdminController
   before_action :set_sales_heads, only: [ :index ]
 
   def index
-    # This will load all Sales-Heads for display
   end
 
   def update

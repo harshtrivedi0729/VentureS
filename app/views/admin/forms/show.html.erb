@@ -15,9 +15,6 @@
       <div class="card-body bg-white rounded p-4">
         <h4 class="card-title question-title">
           <%= question.question_text %>
-          <% if question.is_required %>
-          <span class="text-danger">(<%= t('forms.required') %>)</span>
-          <% end %>
         </h4>
 
         <div class="form-group card-body">

@@ -101,6 +101,9 @@ ja:
     cancelled: "キャンセル"
     create_contract: "契約書の作成"
     list_description: "すべての契約は以下に記載されています。"
+    contract_holder_name: "契約担当者"
+    selectes:
+      contract_holder: "営業担当者を選択してください"
     show:
       contract_info: "契約情報"
       title: "契約タイトル"
@@ -243,7 +246,7 @@ ja:
     login_link: "ログイン"
     minimum_length: "文字以上"
   users:
-    management: "ユーザー管理"
+    usermanagement: "ユーザー管理"
     name: "名前"
     email: "メール"
     role: "役割"

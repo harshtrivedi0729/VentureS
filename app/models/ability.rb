@@ -17,7 +17,10 @@ class Ability
 
     elsif user.sales?
       can :read, Contract
-      can :read, Invoice   
+      # can :read, Invoice   
+      can :read, Invoice do |invoice|
+        user.role != "Sales" || invoice.contract.user_id == user.id
+      end
       can :read, Form, status: "approved"
       can :submit_form, Form, status: "approved"
     end

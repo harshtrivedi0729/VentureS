@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_01_091908) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_08_094219) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -53,6 +53,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_01_091908) do
     t.date "start_date"
     t.date "end_date"
     t.string "status"
+    t.bigint "user_id"
+    t.index ["user_id"], name: "index_contracts_on_user_id"
   end
 
   create_table "form_approvals", force: :cascade do |t|
@@ -67,7 +69,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_01_091908) do
   create_table "form_submits", force: :cascade do |t|
     t.bigint "form_id", null: false
     t.integer "contract_id"
-    t.integer "sales_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
@@ -106,14 +107,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_01_091908) do
     t.bigint "form_submit_id", null: false
     t.bigint "question_id", null: false
     t.text "answer_text"
-    t.text "additional_remark"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "option_id"
     t.bigint "options_id", default: [], array: true
-    t.bigint "all_options", default: [], array: true
-    t.bigint "form_id"
-    t.index ["form_id"], name: "index_question_answers_on_form_id"
     t.index ["form_submit_id"], name: "index_question_answers_on_form_submit_id"
     t.index ["question_id"], name: "index_question_answers_on_question_id"
   end
@@ -131,8 +128,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_01_091908) do
     t.boolean "is_remark"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.boolean "is_required", default: false
-    t.integer "order", default: 0
     t.index ["form_id"], name: "index_questions_on_form_id"
     t.index ["question_type_id"], name: "index_questions_on_question_type_id"
   end
@@ -164,13 +159,13 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_01_091908) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "contracts", "users"
   add_foreign_key "form_approvals", "forms"
   add_foreign_key "form_submits", "forms"
   add_foreign_key "form_submits", "users"
   add_foreign_key "forms", "contracts"
   add_foreign_key "invoices", "contracts"
   add_foreign_key "question_answers", "form_submits"
-  add_foreign_key "question_answers", "forms"
   add_foreign_key "question_answers", "questions"
   add_foreign_key "questions", "forms"
   add_foreign_key "questions", "question_types"

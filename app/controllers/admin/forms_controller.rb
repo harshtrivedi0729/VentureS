@@ -3,9 +3,20 @@ class Admin::FormsController < Admin::BaseAdminController
 
   load_and_authorize_resource
 
+  # def index
+  #   @forms = current_user.accountant? ? Form.all : Form.where(status: "approved")
+  # end
+
   def index
-    @forms = current_user.accountant? ? Form.all : Form.where(status: "approved")
+    if current_user.accountant?
+      @forms = Form.all
+    elsif current_user.sales_head?
+      @forms = Form.where(status: "approved", created_by_id: current_user.id)
+    else 
+      @forms = Form.joins(:contract).where(status: "approved", contracts: { user_id: current_user.id })
+    end
   end
+  
 
   def new
     @form = Form.new

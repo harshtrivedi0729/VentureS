@@ -4,5 +4,3 @@ namespace :invoices do
     PendingInvoiceNotificationJob.perform_later
   end
 end
-
-

@@ -10,7 +10,6 @@ class FormService
 
   def submit
     form_submit = FormSubmit.create!(form_id: @form.id, user_id: @user.id, contract_id: @form.contract_id)
-
     if @params[:form].present? && @params[:form][:questions_attributes].present?
       @params[:form][:questions_attributes].each do |question_param|
         question_id = question_param[:question_id]

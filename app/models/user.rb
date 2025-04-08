@@ -3,6 +3,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   has_many :forms, foreign_key: :created_by_id, dependent: :destroy
+  has_many :contracts, dependent: :destroy
 
   STATUSES = [ "pending", "approved", "rejected" ].freeze
   ROLES = [ "Accountant", "Sales-Head", "Sales" ].freeze

@@ -1,11 +1,16 @@
 class Admin::ContractsController < Admin::BaseAdminController
   load_and_authorize_resource  # Automatically applies authorization
   before_action :set_contract, only: %i[show edit update destroy]
+  before_action :sales_user, only: %i[new edit]
 
   # GET /contracts
   def index
-    @q = Contract.ransack(params[:q]) # Searching & Sorting
-    @contracts = Contract.all
+    if current_user.role == "Sales"
+      @contracts = current_user.contracts
+    else
+      @q = Contract.ransack(params[:q]) # Searching & Sorting
+      @contracts = Contract.all
+    end
   end
 
   # GET /contracts/1
@@ -56,11 +61,26 @@ class Admin::ContractsController < Admin::BaseAdminController
 
   private
   # Find contract before actions
+  # def set_contract
+  #   @contract = Contract.find(params[:id])
+  # end
+
   def set_contract
-    @contract = Contract.find(params[:id])
+    @contract = if current_user.role == "Sales"
+                  current_user.contracts.find(params[:id])
+                else
+                  Contract.find(params[:id])
+                end
   end
+  
+
+  def sales_user
+    @sales_users = User.where(role: "Sales")
+  end
+
+
   # Strong parameters
   def contract_params
-    params.require(:contract).permit(:title, :description, :amount, :client_name, :total_amount, :start_date, :end_date, :status)
+    params.require(:contract).permit(:title, :description, :amount, :client_name, :total_amount, :start_date, :end_date, :status, :user_id)
   end
 end

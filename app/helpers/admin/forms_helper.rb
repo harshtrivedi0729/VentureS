@@ -15,7 +15,6 @@ module Admin::FormsHelper
         class: "form-control bg-white border-secondary required-text",
         name: "form[questions_attributes][][answer_text]",
         data: { question_id: question.id },
-        required: question.is_required
       )
       html << content_tag(:div, "You have to answer this question.", class: "invalid-feedback")
 
@@ -26,7 +25,6 @@ module Admin::FormsHelper
         class: "form-select bg-white border-secondary required-select",
         name: "form[questions_attributes][][option_ids]",
         data: { question_id: question.id },
-        required: question.is_required
       )
       html << content_tag(:div, "You must select an option.", class: "invalid-feedback")
 
@@ -56,7 +54,6 @@ module Admin::FormsHelper
               id: "question_#{question.id}_option_#{option.id}",
               value: option.id,
               data: { question_id: question.id },
-              required: question.is_required && index == 0
             }) +
             label_tag("question_#{question.id}_option_#{option.id}", option.option_text, class: "form-check-label")
           end
