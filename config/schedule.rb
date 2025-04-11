@@ -19,7 +19,7 @@
 
 # Learn more: http://github.com/javan/whenever
 
-# set :output, "log/cron.log" # Log cron job output for debugging
+
 set :output, { error: 'log/cron_error.log', standard: 'log/cron.log' }
 # set :environment, "development" 
 set :environment, 'development'
@@ -34,4 +34,8 @@ end
 
 every 1.day, at: "9:00 am" do
   runner "PendingInvoiceNotificationJob.perform_later"
+end
+
+every 1.day, at: '10:00 am' do
+  rake "form_reminders:send"
 end

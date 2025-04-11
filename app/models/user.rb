@@ -18,6 +18,8 @@ class User < ApplicationRecord
               with: /\A(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}\z/,
               message: "must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
             }, if: -> { password.present? }
+  
+  # validates :image, content_type: ['image/png', 'image/jpg', 'image/jpeg'],size: { less_than: 5.megabytes , message: 'is too large (max is 5MB)' }
 
   # Method to check roles
   def accountant?
@@ -43,16 +45,18 @@ class User < ApplicationRecord
     new_permissions = (permissions + [ permission ]).uniq
     update(permissions: new_permissions.join(","))
   end
-
+  
   # Remove a permission
   def remove_permission(permission)
     new_permissions = permissions - [ permission ]
     update(permissions: new_permissions.join(","))
   end
-
+  
   # before_create :generate_otp
   after_initialize :set_default_status, if: :new_record?
   has_one_attached :image
+  
+  
 
   # Override active_for_authentication?
   def active_for_authentication?

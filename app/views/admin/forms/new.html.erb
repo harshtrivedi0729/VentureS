@@ -6,8 +6,8 @@
           <h3 class="mb-0 fs-3 fw-bold"><%= t('forms.new_form') %></h3>
         </div>
 
-        <!-- Added scrollable container -->
-        <div class="card-body p-4" style="max-height: 500px; overflow-y: auto;">
+        
+        <div class="card-body p-4 scrollable-container-form">
           <% if @form.errors.any? %>
           <div class="alert alert-danger">
             <ul>
@@ -18,15 +18,14 @@
           </div>
           <% end %>
 
-          <!-- Add this to pass the options to JavaScript -->
           <div id="question-type-options" data-options="<%= raw(QuestionType.all.collect { |qt| "<option value='#{qt.id}'>#{qt.name}</option>" }.join) %>"></div>
-
           <%= form_with model: @form, url: admin_forms_path, local: true, class: "needs-validation" do |f| %>
-          <!-- Contract Selection -->
+
           <div class="mb-3">
             <%= f.label :contract_id, t('forms.select_contract'), class: "form-label fs-5 fw-bold" %>
             <span class="text-danger">*</span>
-            <%= f.select :contract_id, @contracts.map { |c| [c.title, c.id] }, { prompt: t('forms.choose_contract') }, class: "form-select fs-5", required: true %>
+            <%#= f.select :contract_id, @contracts.map { |c| [c.title, c.id] }, { prompt: t('forms.choose_contract') }, class: "form-select fs-5", required: true %>
+            <%= f.collection_select :contract_id, Contract.active, :id, :title, { prompt: t('forms.choose_contract') }, class: "form-select fs-5", required: true %>
           </div>
 
           <!-- Form Title -->
@@ -53,7 +52,8 @@
 
               <!-- Question Type -->
               <%= q.label :question_type_id, t('forms.question_type'), class: "form-label fs-5 fw-bold mt-2" %>
-              <%= q.select :question_type_id, QuestionType.all.collect { |qt| [qt.name, qt.id] }, { prompt: t('forms.choose_question_type') }, class: "form-select fs-5", required: true %>
+              <%#= q.select :question_type_id, QuestionType.all.collect { |qt| [qt.name, qt.id] }, { prompt: t('forms.choose_question_type') }, class: "form-select fs-5 question-type-select", required: true %>
+              <%= q.select :question_type_id, QuestionType.all.collect { |qt| [qt.name, qt.id] },{ prompt: t('forms.choose_question_type') },class: "form-select fs-5 question-type-select",data: { question_name: q.object_name }, required: true %>
 
               <!-- Options Section -->
               <div class="mt-3 options-container" data-question-name="<%= q.object_name %>">
@@ -86,4 +86,3 @@
     </div>
   </div>
 </div>
-

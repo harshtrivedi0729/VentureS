@@ -1,4 +1,4 @@
-<div class="container-xxl flex-grow-1 container-p-y my-10">
+<div class="container-xxl flex-grow-1 container-p-y my-10 scrollable-container">
   <div class="row justify-content-center">
     <div class="col-lg-8">
       <div class="card">
@@ -8,83 +8,96 @@
 
         <div class="card-body p-4">
           <% if @contract.errors.any? %>
-          <div class="alert alert-danger">
-            <h6 class="alert-heading fs-5"><%= t('errors.messages.failure') %></h6>
-            <ul>
-              <% @contract.errors.full_messages.each do |message| %>
-              <li class="fs-5"><%= message %></li>
-              <% end %>
-            </ul>
-          </div>
+            <div class="alert alert-danger">
+              <h6 class="alert-heading fs-5"><%= t('errors.messages.failure') %></h6>
+              <ul>
+                <% @contract.errors.full_messages.each do |message| %>
+                  <li class="fs-5"><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
           <% end %>
-          <%= form_with model: @contract, 
-              url: @contract.persisted? ? admin_contract_path(@contract) : admin_contracts_path, 
-              local: true, 
-              class: "needs-validation", 
-              method: @contract.persisted? ? :patch : :post do |f| %>
-          <div class="row">
-            <div class="col-md-6 mb-3">
-              <%= f.label :title, t('contracts.title'), class: "form-label fs-5 fw-bold" %>
-              <span class="text-danger">*</span>
-              <%= f.text_field :title, class: "form-control fs-5", placeholder: t('contracts.enter_title'), required: true %>
-            </div>
-            <div class="col-md-6 mb-3">
-              <%= f.label :client_name, t('contracts.client_name'), class: "form-label fs-5 fw-bold" %>
-              <span class="text-danger">*</span>
-              <%= f.text_field :client_name, class: "form-control fs-5", placeholder: t('contracts.enter_client_name'), required: true %>
-            </div>
-          </div>
 
-          <div class="row">
-            <div class="col-md-6 mb-3">
-              <%= f.label :amount, t('contracts.total_amount'), class: "form-label fs-5 fw-bold" %>
-              <span class="text-danger">*</span>
-              <%= f.number_field :amount, class: "form-control fs-5", step: "1", placeholder: t('contracts.total_amount'), required: true %>
-            </div>
-            <div class="col-md-6 mb-3">
-              <%= f.label :user_id, t('contracts.contract_holder_name'), class: "form-label fs-5 fw-bold" %>
-              <span class="text-danger">*</span>
-              <%= f.select :user_id, @sales_users.map { |user| [user.name, user.id] }, 
-      { prompt: t('contracts.selectes.contract_holder') },
-      class: "form-select fs-5", required: true %>
+          <%= form_with model: @contract,
+                        url: @contract.persisted? ? admin_contract_path(@contract) : admin_contracts_path,
+                        local: true,
+                        class: "needs-validation",
+                        method: @contract.persisted? ? :patch : :post do |f| %>
 
-            </div>
-          </div>
-          <div class="mb-3">
-            <%= f.label :description, t('contracts.description'), class: "form-label fs-5 fw-bold" %>
-            <span class="text-danger">*</span>
-            <%= f.text_area :description, class: "form-control fs-5", rows: 5, placeholder: t('contracts.description'), required: true %>
-          </div>
+            <div class="row">
+              <div class="col-md-6 mb-3 form-group">
+                <%= f.label :title, t('contracts.title'), class: "form-label fs-5 fw-bold" %>
+                <span class="text-danger">*</span>
+                <%= f.text_field :title, class: "form-control fs-5", id: "contract_title", placeholder: t('contracts.enter_title'), required: true %>
+                <div class="text-danger small mt-1" id="error_title"></div>
+              </div>
 
-          <div class="row">
-            <div class="col-md-6 mb-3">
-              <%= f.label :start_date, t('contracts.start_date'), class: "form-label fs-5 fw-bold" %>
+              <div class="col-md-6 mb-3">
+                <%= f.label :client_name, t('contracts.client_name'), class: "form-label fs-5 fw-bold" %>
+                <span class="text-danger">*</span>
+                <%= f.text_field :client_name, class: "form-control fs-5", id: "contract_client_name", placeholder: t('contracts.enter_client_name'), required: true %>
+                <div class="text-danger mt-1" id="error_client_name"></div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <%= f.label :amount, t('contracts.total_amount'), class: "form-label fs-5 fw-bold" %>
+                <span class="text-danger">*</span>
+                <%= f.number_field :amount, class: "form-control fs-5", id: "contract_amount", placeholder: t('contracts.total_amount'), required: true %>
+                <div class="text-danger mt-1" id="error_amount"></div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <%= f.label :user_id, t('contracts.contract_holder_name'), class: "form-label fs-5 fw-bold" %>
+                <span class="text-danger">*</span>
+                <%= f.select :user_id, @sales_users.map { |user| [user.name, user.id] },
+                      { prompt: t('contracts.selectes.contract_holder') },
+                      class: "form-select fs-5", id: "contract_user_id", required: true %>
+                <div class="text-danger mt-1" id="error_user_id"></div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :description, t('contracts.description'), class: "form-label fs-5 fw-bold" %>
               <span class="text-danger">*</span>
-              <%= f.date_field :start_date, class: "form-control fs-5", required: true %>
+              <%= f.text_area :description, class: "form-control fs-5", id: "contract_description", rows: 5, placeholder: t('contracts.description'), required: true %>
+              <div class="text-danger mt-1" id="error_description"></div>
             </div>
-            <div class="col-md-6 mb-3">
-              <%= f.label :end_date, t('contracts.end_date'), class: "form-label fs-5 fw-bold" %>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <%= f.label :start_date, t('contracts.start_date'), class: "form-label fs-5 fw-bold" %>
+                <span class="text-danger">*</span>
+                <%= f.date_field :start_date, class: "form-control fs-5", id: "contract_start_date", required: true %>
+                <div class="text-danger mt-1" id="error_start_date"></div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <%= f.label :end_date, t('contracts.end_date'), class: "form-label fs-5 fw-bold" %>
+                <span class="text-danger">*</span>
+                <%= f.date_field :end_date, class: "form-control fs-5", id: "contract_end_date", required: true %>
+                <div class="text-danger mt-1" id="error_end_date"></div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :status, t('contracts.status'), class: "form-label fs-5 fw-bold" %>
               <span class="text-danger">*</span>
-              <%= f.date_field :end_date, class: "form-control fs-5", required: true %>
+              <%= f.select :status, [
+                    [t('contracts.statuses.active'), "active"],
+                    [t('contracts.statuses.pending'), "pending"],
+                    [t('contracts.statuses.completed'), "completed"]
+                  ],
+                  { prompt: t('contracts.selectes.status') },
+                  class: "form-select fs-5", id: "contract_status", required: true %>
+              <div class="text-danger mt-1" id="error_status"></div>
             </div>
-          </div>
 
-          <div class="mb-3">
-            <%= f.label :status, t('contracts.status'), class: "form-label fs-5 fw-bold" %>
-            <span class="text-danger">*</span>
-            <%= f.select :status, [
-                  [t('contracts.statuses.active'), "active"],
-                  [t('contracts.statuses.pending'), "pending"],
-                  [t('contracts.statuses.completed'), "completed"]
-                ],
-                { prompt: t('contracts.selectes.status') }, class: "form-select fs-5", required: true
-              %>
-          </div>
-
-          <div class="d-flex justify-content-end">
-            <%= f.submit @contract.new_record? ? t('buttons.submit') : t('buttons.edit'), class: "btn btn-primary fs-5 px-4 py-2 me-3" %>
-            <%= link_to t('buttons.cancel'), admin_contracts_path, class: "btn btn-secondary fs-5 px-4 py-2" %>
-          </div>
+            <div class="d-flex justify-content-end">
+              <%= f.submit @contract.new_record? ? t('buttons.submit') : t('buttons.edit'), class: "btn btn-primary fs-5 px-4 py-2 me-3" %>
+              <%= link_to t('buttons.cancel'), admin_contracts_path, class: "btn btn-secondary fs-5 px-4 py-2" %>
+            </div>
           <% end %>
         </div>
       </div>

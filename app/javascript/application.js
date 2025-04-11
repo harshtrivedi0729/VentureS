@@ -69,6 +69,21 @@ $(document).on("change", ".question-type-select", function () {
   });
 });
 
+document.addEventListener('DOMContentLoaded', () => {
+  const uploadInput = document.getElementById('upload');
+
+  if (uploadInput) {
+    uploadInput.addEventListener('change', function () {
+      const file = this.files[0];
+      const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+
+      if (file && !allowedTypes.includes(file.type)) {
+        alert('Only JPG, JPEG, and PNG files are allowed.');
+        this.value = ''; // Reset input
+      }
+    });
+  }
+});
 
 
 import $ from "jquery";

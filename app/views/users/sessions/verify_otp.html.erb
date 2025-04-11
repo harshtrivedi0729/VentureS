@@ -27,13 +27,13 @@
           <div class="mb-3" id="otp-container">
             <%= form.label :otp_code, t('otp_verification.enter_otp'), class: "form-label fs-5 fw-bold" %>
             <%= form.text_field :otp_code, class: "form-control", id: "otp-input", autofocus: true, required: true, placeholder: t('otp_verification.otp_placeholder') %>
-            <span id="otp-error" class="text-danger d-block mt-2" style="display: none;"></span>
+            <span id="otp-error" class="text-danger d-block mt-2" ></span>
           </div>
 
           <% if flash[:alert] %>
           <span id="otp-error" class="text-danger d-block"><%= flash[:alert] %></span>
           <% else %>
-          <span id="otp-error" class="text-danger d-block" style="display: none;"></span>
+          <span id="otp-error" class="text-danger d-block"></span>
           <% end %>
 
           <div class="text-center py-3">

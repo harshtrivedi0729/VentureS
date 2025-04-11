@@ -603,14 +603,45 @@ body {
   box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.15);
 }
 
+.d-none {
+  display: none !important;
+}
+
+.custom-container {
+  max-width: 900px !important;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+  padding: 1.5rem;
+  border-radius: 10px;
+  background-color: #ffffff; /* Optional: white background */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Optional: subtle shadow */
+}
+
+
+
+.maxWidth-600{
+  max-width: 600px !important;
+  width: 100% !important;
+}
+
 .scrollable-container {
-  max-height: 100vh;
+  max-height: 90vh;
   overflow-y: auto; /* Allow scrolling */
   scrollbar-width: none; /* For Firefox */
   -ms-overflow-style: none; /* For Internet Explorer & Edge */
 }
 
 .scrollable-container::-webkit-scrollbar {
+  display: none; /* For Chrome, Safari, and Opera */
+}
+
+.scrollable-container-form {
+  max-height: 50vh;
+  overflow-y: auto; /* Allow scrolling */
+  scrollbar-width: none; /* For Firefox */
+  -ms-overflow-style: none; /* For Internet Explorer & Edge */
+}
+.scrollable-container-form::-webkit-scrollbar {
   display: none; /* For Chrome, Safari, and Opera */
 }
 

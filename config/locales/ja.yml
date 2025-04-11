@@ -102,6 +102,7 @@ ja:
     create_contract: "契約書の作成"
     list_description: "すべての契約は以下に記載されています。"
     contract_holder_name: "契約担当者"
+    contract_name: "契約名"
     selectes:
       contract_holder: "営業担当者を選択してください"
     show:
@@ -144,6 +145,22 @@ ja:
     sign_in: "サインイン"
     sign_up: "サインアップ"
     forgot_password: "パスワードをお忘れですか？"
+    usermanagement: "ユーザー管理"
+    name: "名前"
+    email: "メール"
+    role: "役割"
+    status: "ステータス"
+    actions: "アクション"
+    view: "表示"
+    approve: "承認"
+    reject: "拒否"
+    form_title: "ユーザーフォーム"
+    submit: "送信"
+    pending: "保留中"
+    statuses:
+      approved: "承認済み"
+      pending: "保留中"
+      rejected: "却下"
   otp:
     verify_otp: "OTPを確認"
     enter_otp: "メールに送信されたOTPを入力してください"
@@ -245,19 +262,6 @@ ja:
     remember_password: "パスワードを覚えていますか？"
     login_link: "ログイン"
     minimum_length: "文字以上"
-  users:
-    usermanagement: "ユーザー管理"
-    name: "名前"
-    email: "メール"
-    role: "役割"
-    status: "ステータス"
-    actions: "アクション"
-    view: "表示"
-    approve: "承認"
-    reject: "拒否"
-    form_title: "ユーザーフォーム"
-    submit: "送信"
-    pending: "保留中"
   datatable:
     all: "すべて"
   images:
@@ -394,9 +398,4 @@ ja:
   errors:
     messages:
       failure: "エラーが発生しました。以下を確認してください:"
-  users:
-    rejection_message:
-      subject: "アカウント拒否のお知らせ"
-      greeting: "%{email} 様、"
-      body: "申し訳ありませんが、アカウントリクエストは拒否されました。正しい役割で再登録してください。"
-      user_not_found: "ユーザーが見つかりません。"
+

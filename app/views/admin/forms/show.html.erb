@@ -1,4 +1,4 @@
-<div class="container mt-5 mb-5 p-4" style="max-width: 900px; border-radius: 10px;">
+<div class="container custom-container"  >
   <div class="card shadow-lg">
     <div class="card-body p-4">
       <h2 class="card-title text-primary"><%= @form.title %></h2>
@@ -9,7 +9,7 @@
 
   <% if @form.questions.any? %>
   <%= form_with model: @form, url: submit_form_admin_form_path(@form), method: "post", local: true, class: "needs-validation", id: "dynamicForm", novalidate: true do |f| %>
-  <div class="scrollable-container card-body mt-4 p-3" style="max-height: 500px; overflow-y: auto; border-radius: 10px; background:rgb(253, 253, 253); border: 1px solid rgb(184, 213, 242);">
+  <div class="scrollable-container-form card-body mt-4 p-3">
     <% @form.questions.each do |question| %>
     <div class="card mb-4 border-0 shadow-sm">
       <div class="card-body bg-white rounded p-4">

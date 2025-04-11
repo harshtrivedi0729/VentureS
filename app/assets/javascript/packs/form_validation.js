@@ -39,12 +39,12 @@ document.addEventListener("DOMContentLoaded", function () {
         passwordError.textContent = "";
         password.classList.remove("is-invalid");
       }
-    
+
       // Prevent form submission if validation fails
       if (!isValid) {
         event.preventDefault();
       }
- 
+
     });
   }
 });
@@ -102,3 +102,39 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const TEXT_TYPE_ID = 1; // replace with actual ID of "Text"
+
+  function toggleOptions(selectElement) {
+    const selectedValue = parseInt(selectElement.value);
+    const questionName = selectElement.dataset.questionName;
+
+    const optionsContainer = document.querySelector(
+      `.options-container[data-question-name='${questionName}']`
+    );
+
+    if (optionsContainer) {
+      if (selectedValue === TEXT_TYPE_ID) {
+        optionsContainer.classList.add("d-none");
+      } else {
+        optionsContainer.classList.remove("d-none");
+      }
+    }
+  }
+
+  document.querySelectorAll(".question-type-select").forEach((select) => {
+    toggleOptions(select);
+    select.addEventListener("change", function () {
+      toggleOptions(this);
+    });
+  });
+
+  // For dynamically added questions (delegated)
+  document.addEventListener("change", function (e) {
+    if (e.target && e.target.classList.contains("question-type-select")) {
+      toggleOptions(e.target);
+    }
+  });
+});

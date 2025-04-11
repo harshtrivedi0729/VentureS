@@ -1,7 +1,7 @@
 class Admin::ContractsController < Admin::BaseAdminController
   load_and_authorize_resource  # Automatically applies authorization
   before_action :set_contract, only: %i[show edit update destroy]
-  before_action :sales_user, only: %i[new edit]
+  before_action :sales_user, only: %i[new edit create]
 
   # GET /contracts
   def index
@@ -75,7 +75,7 @@ class Admin::ContractsController < Admin::BaseAdminController
   
 
   def sales_user
-    @sales_users = User.where(role: "Sales")
+    @sales_users = User.where(role: "Sales", status: "approved")
   end
 
 

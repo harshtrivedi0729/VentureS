@@ -27,7 +27,8 @@
                 else 'bg-secondary'
               end %>
               <span class="badge <%= status_class %>">
-                <%= user.status.to_s.present? ? user.status.capitalize : "Pending" %>
+                <%#= user.status.to_s.present? ? user.status.capitalize : "Pending" %>
+                <%= t("users.statuses.#{user.status.presence || 'pending'}") %>
               </span>
             </td>
             <td class="text-center">

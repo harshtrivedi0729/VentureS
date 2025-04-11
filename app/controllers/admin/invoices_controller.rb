@@ -2,6 +2,7 @@ class Admin::InvoicesController < Admin::BaseAdminController
   include InvoiceConcern
   load_and_authorize_resource  # Automatically applies authorization
   before_action :ensure_user_authorized_for_invoice!, only: [:show, :edit, :update, :destroy, :mark_as_paid]
+  before_action :set_invoice, only: [:update]
 
   def index
     if params[:contract_id].present?
@@ -43,38 +44,86 @@ class Admin::InvoicesController < Admin::BaseAdminController
 
   def new
     if params[:contract_id].present?
-      @contract = Contract.find(params[:contract_id])
+      @contract = Contract.find_by(id: params[:contract_id])
       @invoice = @contract.invoices.new
     else
       @invoice = Invoice.new
+      @contract = nil # ← Make sure this line is added
     end
   end
-
+  
+  
   def create
     @contract = Contract.find_by(id: params[:invoice][:contract_id])
-
+  
     if @contract.nil?
       redirect_to admin_contracts_path, alert: "Contract not found."
       return
     end
-
+  
     if @contract.status != "active"
       redirect_to admin_contracts_path, alert: "Invoices can only be created for active contracts."
       return
     end
-
+  
     @invoice = @contract.invoices.build(invoice_params)
-
+  
     if @invoice.save
       redirect_to admin_invoices_path, notice: "Invoice created successfully."
     else
+      @contract = @invoice.contract #  Put it here, inside the else block
       render :new, status: :unprocessable_entity
     end
   end
+  
+  def edit
+    @contract = @invoice.contract
+  end
+  
 
-  def edit; end
+
+  
+
+  # def new
+  #   if params[:contract_id].present?
+  #     @contract = Contract.find(params[:contract_id])
+  #     @invoice = @contract.invoices.new
+  #   else
+  #     @invoice = Invoice.new
+  #   end
+  # end
+
+  # def create
+  #   @contract = Contract.find_by(id: params[:invoice][:contract_id])
+
+  #   if @contract.nil?
+  #     redirect_to admin_contracts_path, alert: "Contract not found."
+  #     return
+  #   end
+
+  #   if @contract.status != "active"
+  #     redirect_to admin_contracts_path, alert: "Invoices can only be created for active contracts."
+  #     return
+  #   end
+
+  #   @invoice = @contract.invoices.build(invoice_params)
+
+  #   if @invoice.save
+  #     redirect_to admin_invoices_path, notice: "Invoice created successfully."
+  #   else
+  #     render :new, status: :unprocessable_entity
+  #   end
+  # end
+
+  # def edit; 
+  # end
 
   def update
+    
+    if @invoice.status == 1
+      return render :edit, notice: "Invoice cant be updated after paid"
+    end
+    
     @invoice = Invoice.find(params[:id])
     @contract = @invoice.contract
 
@@ -145,6 +194,10 @@ class Admin::InvoicesController < Admin::BaseAdminController
       flash[:alert] = "You are not authorized to perform this action."
       redirect_to admin_invoices_path
     end
+  end
+
+  def set_invoice
+    @contract = @invoice.contract
   end
 
 end

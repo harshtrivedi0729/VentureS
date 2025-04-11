@@ -1,5 +1,5 @@
 <div class="container-xxl flex-grow-1 container-p-y d-flex flex-column align-items-center my-12">
-  <div class="card shadow-lg" style="max-width: 600px; width: 100%;">
+  <div class="card shadow-lg maxWidth-600">
     <div class="card-header text-center">
       <h3 class="mb-0 fw-bold fs-4">
         <%= @invoice.persisted? ? t('invoices.edit_title') : t('invoices.new_title') %>
@@ -23,9 +23,19 @@
       <div class="mb-3">
         <%= f.label :contract_id, t('invoices.contract_label'), class: "form-label fs-5 fw-bold" %>
         <span class="text-danger">*</span>
-        <%= f.collection_select :contract_id, Contract.all, :id, :title, { prompt: t('invoices.contract_prompt') }, 
-                                  class: "form-select fs-5", required: true %>
+        <%= f.collection_select :contract_id, Contract.active, :id, :title,
+              { prompt: t('invoices.contract_prompt') },
+              class: "form-select fs-5", required: true %>
       </div>
+
+      <!-- Show Contract Details if Present -->
+      <% if @contract.present? %>
+      <div class="bg-light border rounded p-3 mb-4">
+        <p class="mb-1"><strong>Contract Title:</strong> <%= @contract.title %></p>
+        <p class="mb-1"><strong>Client Name:</strong> <%= @contract.client_name %></p>
+        <p class="mb-1"><strong>Contract Holder:</strong> <%= @contract.user&.name || '-' %></p>
+      </div>
+      <% end %>
 
       <!-- Amount Field -->
       <div class="mb-3">
@@ -42,10 +52,11 @@
       </div>
 
       <div class="d-flex justify-content-end">
-        <%= f.submit @invoice.persisted? ? t('invoices.update_button') : t('invoices.create_button'), 
-                class: "btn btn-primary fs-6 fw-bold px-3 py-2 me-3" %>
-        <%= link_to t('invoices.cancel_button'), admin_invoices_path(locale: I18n.locale), class: "btn btn-secondary fs-6 fw-bold px-3 py-1" %>
+        <%= f.submit @invoice.persisted? ? t('invoices.update_button') : t('invoices.create_button'),
+                  class: "btn btn-primary fs-6 fw-bold px-3 py-2 me-3" %>
+        <%#= link_to "Create Invoice", new_admin_invoice_path(contract_id: @contract&.id || ""), class: "btn btn-primary" %>
 
+        <%= link_to t('invoices.cancel_button'), admin_invoices_path(locale: I18n.locale), class: "btn btn-secondary fs-6 fw-bold px-3 py-1" %>
       </div>
       <% end %>
     </div>
