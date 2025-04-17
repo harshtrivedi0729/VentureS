@@ -9,13 +9,24 @@ class Admin::ContractsController < Admin::BaseAdminController
       @contracts = current_user.contracts
     else
       @q = Contract.ransack(params[:q]) # Searching & Sorting
-      @contracts = Contract.all
+      # @contracts = Contract.all
+      # RSpec Change
+      @contracts = @q.result(distinct: true)
     end
   end
 
   # GET /contracts/1
+  # def show
+  #   @invoices = @contract.invoices.order(created_at: :desc) # Fetch invoices related to this contract
+  # end
+
+  # RSpec Changes
+
   def show
-    @invoices = @contract.invoices.order(created_at: :desc) # Fetch invoices related to this contract
+    # Authorization logic
+    if current_user.role == "Sales" && @contract.user_id != current_user.id
+      raise ActiveRecord::RecordNotFound
+    end
   end
 
   # GET /contracts/new
@@ -65,12 +76,21 @@ class Admin::ContractsController < Admin::BaseAdminController
   #   @contract = Contract.find(params[:id])
   # end
 
+  # def set_contract
+  #   @contract = if current_user.role == "Sales"
+  #                 current_user.contracts.find(params[:id])
+  #               else
+  #                 Contract.find(params[:id])
+  #               end
+  # end
+
+  # RSpec Change
   def set_contract
-    @contract = if current_user.role == "Sales"
-                  current_user.contracts.find(params[:id])
-                else
-                  Contract.find(params[:id])
-                end
+    # Ensure the current_user is restricted to their own contracts if they are Sales
+    @contract = current_user.role == "Sales" ? current_user.contracts.find_by(id: params[:id]) : Contract.find_by(id: params[:id])
+  
+    # If the contract is not found, raise ActiveRecord::RecordNotFound
+    raise ActiveRecord::RecordNotFound unless @contract
   end
   
 

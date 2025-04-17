@@ -50,21 +50,10 @@
             <%#= f.select :status, [[t('invoices.status_pending'), 'pending'], [t('invoices.status_paid'), 'paid']], 
                     { prompt: t('invoices.select_status') }, class: "form-select fs-5", required: true,%>
 
-<% status_options = Invoice::STATUSES.map { |k, v| [t("invoices.status_#{v}"), v] } %>
+            <% status_options = Invoice::STATUSES.map { |k, v| [t("invoices.status_#{v}"), v] } %>
 
-<%= f.label :status, t('invoices.status'), class: "form-label fs-5 fw-bold" %>
-<%= f.select :status,
-      status_options,
-      { prompt: t('invoices.select_status'), selected: status_options [@invoice.status] },
-      class: "form-select fs-5",
-      required: true,
-      disabled: @invoice.status.to_s == 'paid' || @invoice.status == 1 %>
-
-
-
-
-
-
+            <%= f.label :status, t('invoices.status'), class: "form-label fs-5 fw-bold" %>
+            <%= f.select :status,status_options,{ prompt: t('invoices.select_status'), selected: status_options [@invoice.status] },class: "form-select fs-5",required: true,disabled: @invoice.status.to_s == 'paid' || @invoice.status == 1 %>
           </div>
 
           <div class="d-flex justify-content-end">

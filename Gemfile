@@ -62,6 +62,7 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+  gem 'simplecov'
 end
 
 gem "devise"
@@ -77,4 +78,15 @@ gem "bootstrap", "~> 5.3.3"
 gem "cancancan"
 gem "ransack"    # For searching & sorting
 gem 'whenever', require: false
-gem "jwt"
+
+group :development, :test do
+  gem 'rspec-rails'
+  gem 'factory_bot_rails'
+  gem 'faker'
+  gem 'database_cleaner-active_record'
+  gem 'shoulda-matchers'
+  gem 'rails-controller-testing'
+end
+
+
+

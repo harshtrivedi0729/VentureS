@@ -1,12 +1,11 @@
 class Invoice < ApplicationRecord
   belongs_to :contract
 
-    # Define statuses manually
-    STATUSES = {
-      0 => "pending",
-      1 => "paid",
-      2 => "cancelled"
-    }.freeze
+  STATUSES = {
+    0 => "pending",
+    1 => "paid",
+    2 => "cancelled"
+  }.freeze
 
   # Validations
   validates :amount, presence: true, numericality: { greater_than: 0, message: "must be greater than 0" }
@@ -17,15 +16,29 @@ class Invoice < ApplicationRecord
   validate :contract_must_be_active
 
   # Callbacks
+  before_validation :set_default_status, on: :create
   before_create :set_default_status
   after_create :update_contract_remaining_amount
 
   # Helper method to apply Bootstrap classes based on status
+  # def status_class
+  #   case status
+  #   when "pending"
+  #     "badge bg-warning"
+  #   when "completed"
+  #     "badge bg-success"
+  #   when "cancelled"
+  #     "badge bg-danger"
+  #   else
+  #     "badge bg-secondary"
+  #   end
+  # end
+
   def status_class
-    case status
+    case STATUSES[status]
     when "pending"
       "badge bg-warning"
-    when "completed"
+    when "paid"
       "badge bg-success"
     when "cancelled"
       "badge bg-danger"

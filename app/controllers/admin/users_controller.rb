@@ -27,6 +27,7 @@ class Admin::UsersController < Admin::BaseAdminController
     redirect_to admin_users_path
   end
 
+  
   def assign_permissions
     if @user.sales_head?
       @user.update(permissions: params[:permissions] || [])
@@ -65,5 +66,9 @@ class Admin::UsersController < Admin::BaseAdminController
     else
       flash[:alert] = "Error rejecting the user."
     end
+  end
+  
+  def set_user
+    @user = User.find(params[:id])
   end
 end

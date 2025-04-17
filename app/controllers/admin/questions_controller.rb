@@ -6,10 +6,10 @@ class Admin::QuestionsController < Admin::BaseAdminController
 
     if @question.save
       flash[:notice] = "Question added successfully!"
-      redirect_to form_path(@form)
+      redirect_to admin_form_path(@form)
     else
       flash[:alert] = "Error saving question. Please check fields."
-      render :new
+    end
   end
 
   private

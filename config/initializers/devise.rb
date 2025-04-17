@@ -317,4 +317,7 @@ Devise.setup do |config|
   config.warden do |manager|
     manager.failure_app = Devise::FailureApp
   end
+
+  # Devise.add_mapping(:user, {})
+
 end

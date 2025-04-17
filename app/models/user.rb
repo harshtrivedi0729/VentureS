@@ -11,7 +11,8 @@ class User < ApplicationRecord
   validates :role, presence: true, inclusion: { in: ROLES, message: "Invalid role selected" }
   validates :status, inclusion: { in: STATUSES, message: "Invalid status" }
   validates :name, presence: true, length: { minimum: 3, maximum: 50 }
-  validates :phone, presence: true, uniqueness: true, length: { minimum: 10, maximum: 10 }
+  # validates :phone, presence: true, uniqueness: true, length: { minimum: 10, maximum: 10 }
+  validates :phone, presence: true, uniqueness: { case_sensitive: false }, length: { is: 10 }
   validates :company_name, :address, presence: true
   validates :password,
             format: {
@@ -36,21 +37,21 @@ class User < ApplicationRecord
 
 
   # Convert permissions to an array
-  def permissions
-    (read_attribute(:permissions) || "").split(",")
-  end
+  # def permissions
+  #   (read_attribute(:permissions) || "").split(",")
+  # end
 
   # Add a new permission
-  def add_permission(permission)
-    new_permissions = (permissions + [ permission ]).uniq
-    update(permissions: new_permissions.join(","))
-  end
+  # def add_permission(permission)
+  #   new_permissions = (permissions + [ permission ]).uniq
+  #   update(permissions: new_permissions.join(","))
+  # end
   
-  # Remove a permission
-  def remove_permission(permission)
-    new_permissions = permissions - [ permission ]
-    update(permissions: new_permissions.join(","))
-  end
+  # # Remove a permission
+  # def remove_permission(permission)
+  #   new_permissions = permissions - [ permission ]
+  #   update(permissions: new_permissions.join(","))
+  # end
   
   # before_create :generate_otp
   after_initialize :set_default_status, if: :new_record?

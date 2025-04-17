@@ -4,4 +4,3 @@ class FormApproval < ApplicationRecord
 
   validates :status, inclusion: { in: %w[approved rejected] }
 end
-
