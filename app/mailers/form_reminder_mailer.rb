@@ -1,5 +1,5 @@
 class FormReminderMailer < ApplicationMailer
-  default from: 'no-reply@ventures.com'
+  default from: 'harshtrivedi07@gmail.com'
 
   def reminder_email(user, form)
     @user = user

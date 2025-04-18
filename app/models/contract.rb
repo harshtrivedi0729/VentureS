@@ -1,5 +1,5 @@
 class Contract < ApplicationRecord
-  before_validation :set_remaining_amount, on: :create
+  # before_validation :set_remaining_amount, on: :create
   before_save :update_status_if_fully_paid
   has_many :invoices, dependent: :destroy
   has_many :forms, dependent: :destroy
@@ -54,7 +54,7 @@ class Contract < ApplicationRecord
   # end
 
   def set_remaining_amount
-    self.remaining_amount = amount if remaining_amount.blank? && amount.present?
+    self.remaining_amount = amount if amount.present?
   end
 
   def check_if_fully_paid_and_complete

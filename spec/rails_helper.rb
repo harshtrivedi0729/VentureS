@@ -10,7 +10,7 @@ require 'simplecov'
 require 'devise'
 require 'support/controller_macros'
 
-SimpleCov.start 'rails'
+SimpleCov.start 
 
 # Automatically require all files in spec/support (except *_spec.rb)
 Dir[Rails.root.join('spec/support/**/*.rb')].each { |f| require f }
