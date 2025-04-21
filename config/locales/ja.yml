@@ -61,6 +61,16 @@ ja:
     due_date: "期日"
     status: "ステータス"
     edit: "編集"
+    cannot_update_paid: "支払済みの請求書は更新できません。"
+    updated_successfully: "請求書は正常に更新されました。"
+    due_date_within_contract_period: "支払期限は契約期間内でなければなりません。"
+    due_date_missing_contract_dates: "契約の日付が欠落しているため、支払期限を検証できません。"
+    deleted_successfully: "請求書が正常に削除されました。"
+    delete_failed: "請求書の削除に失敗しました。"
+    marked_as_paid: "請求書が支払済みにマークされました。"
+    something_went_wrong: "問題が発生しました。もう一度お試しください。"
+    already_paid: "請求書はすでに支払済みです。"
+    not_authorized: "このページにアクセスする権限がありません。"
     statuses:
       pending: "保留"
       paid: "支払済み"
@@ -103,6 +113,10 @@ ja:
     list_description: "すべての契約は以下に記載されています。"
     contract_holder_name: "契約担当者"
     contract_name: "契約名"
+    created: "契約が正常に作成されました。"
+    updated: "契約が正常に更新されました。"
+    deleted: "契約が正常に削除されました。"
+    delete_failed: "契約の削除に失敗しました。"
     selectes:
       contract_holder: "営業担当者を選択してください"
     show:
@@ -157,6 +171,15 @@ ja:
     form_title: "ユーザーフォーム"
     submit: "送信"
     pending: "保留中"
+    status_updated: "ユーザーのステータスが正常に更新されました！"
+    invalid_status: "無効なステータスです！"
+    permissions_updated: "権限が正常に更新されました。"
+    sales_head_only_permissions: "Sales-Headの権限のみ更新可能です。"
+    access_denied: "アクセスが拒否されました！Accountantである必要があります。"
+    approved: "%{name} さんが承認されました。"
+    approve_error: "ユーザーの承認中にエラーが発生しました。"
+    rejected: "%{name} さんが拒否されました。"
+    reject_error: "ユーザーの拒否中にエラーが発生しました。"
     statuses:
       approved: "承認済み"
       pending: "保留中"
@@ -170,6 +193,8 @@ ja:
     label: "OTPを入力"
     placeholder: "OTPを入力してください"
     button: "確認する"
+    invalid: "無効なOTPコードです"
+    invalid_or_expired: "無効または期限切れのOTPです。もう一度お試しください。"
   messages:
     success: "操作が成功しました！"
     failure: "エラーが発生しました。もう一度お試しください。"
@@ -283,6 +308,7 @@ ja:
     failure:
       not_approved: "あなたのアカウントはまだ承認されていません。管理者の承認をお待ちください。"
       rejected: "アカウントは拒否されました。再度アカウントを作成してください。"
+      invalid: "メールアドレスまたはパスワードが正しくありません"
     sessions:
       signed_in: "ログインしました。"
       signed_out: "ログアウトしました。"
@@ -316,6 +342,9 @@ ja:
     company_name: "会社名"
     address: "住所"
     city: "市"
+    update_success: "アカウントが正常に更新されました。"
+    update_failure: "アカウントの更新に失敗しました。もう一度お試しください。"
+    request_submitted: "アカウントの申請が承認のために送信されました。"
   user:
     status:
       approved: "承認済み"
@@ -346,6 +375,18 @@ ja:
     title: "タイトル"
     status: "ステータス"
     actions: "アクション"
+    created: "フォームが正常に作成されました！"
+    updated: "フォームが正常に更新されました。"
+    invalid_data: "無効なフォームデータです。"
+    approved: "フォームが正常に承認されました。"
+    approve_failed: "フォームの承認に失敗しました。"
+    rejected: "フォームが正常に拒否されました。"
+    reject_failed: "フォームの拒否に失敗しました。"
+    deleted: "フォームが正常に削除されました。"
+    submitted: "フォームが正常に送信されました。"
+    submit_success: "フォームが正常に送信されました！"
+    submission_not_found: "フォームの提出が見つかりません。"
+    not_found: "フォームが見つかりません。"
     statuses:
       approved: "承認済み"
       pending: "保留中"
@@ -395,7 +436,17 @@ ja:
       single_time: "一回のみ"
     questions: "質問"
     add_question: "質問を追加"
+    not_found: "質問が見つかりません。"
   errors:
     messages:
       failure: "エラーが発生しました。以下を確認してください:"
-
+  permissions:
+    updated_successfully: "権限が正常に更新されました！"
+  user:
+    not_sales_head: "ユーザーはSales-Headではありません。"
+  answer:
+    saved_successfully: "回答が正常に保存されました。"
+  questions:
+    added_successfully: "質問が正常に追加されました！"
+    save_error: "質問の保存中にエラーが発生しました。フィールドを確認してください。"
+  

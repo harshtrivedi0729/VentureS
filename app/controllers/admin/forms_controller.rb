@@ -23,7 +23,9 @@ class Admin::FormsController < Admin::BaseAdminController
     @form.created_by_id = current_user.id
     @form.status = 'pending'
     if @form.save
-      redirect_to admin_forms_path, notice: 'Form successfully created!'
+      # redirect_to admin_forms_path, notice: 'Form successfully created!'
+      redirect_to admin_forms_path, notice: t('form.created')
+
     else
       render :new
     end
@@ -39,36 +41,45 @@ class Admin::FormsController < Admin::BaseAdminController
   def update
     if params[:form].present?
       if @form.update(form_params)
-        redirect_to admin_forms_path, notice: 'Form updated successfully.'
+        # redirect_to admin_forms_path, notice: 'Form updated successfully.'
+        redirect_to admin_forms_path, notice: t('form.updated')
       else
         render :edit, status: :unprocessable_entity
       end
     else
-      redirect_to admin_forms_path, alert: 'Invalid form data.'
+      # redirect_to admin_forms_path, alert: 'Invalid form data.'
+      redirect_to admin_forms_path, alert: t('form.invalid_data')
     end
   end
 
   def approve
     if @form.update(status: 'approved')
       FormApproval.create(form_id: @form.id, approved_by_id: current_user.id, status: 'approved')
-      redirect_to admin_forms_path, notice: 'Form approved successfully.'
+      # redirect_to admin_forms_path, notice: 'Form approved successfully.'
+      redirect_to admin_forms_path, notice: t('form.approved')
+
     else
-      redirect_to admin_forms_path, alert: 'Failed to approve form.'
+      # redirect_to admin_forms_path, alert: 'Failed to approve form.'
+      redirect_to admin_forms_path, alert: t('form.approve_failed')
+
     end
   end
 
   def reject
     if @form.update(status: 'rejected')
       FormApproval.create(form_id: @form.id, approved_by_id: current_user.id, status: 'rejected')
-      redirect_to admin_forms_path, notice: 'Form rejected successfully.'
+      # redirect_to admin_forms_path, notice: 'Form rejected successfully.'
+      redirect_to admin_forms_path, notice: t('form.rejected')
     else
-      redirect_to admin_forms_path, alert: 'Failed to reject form.'
+      # redirect_to admin_forms_path, alert: 'Failed to reject form.'
+      redirect_to admin_forms_path, alert: t('form.reject_failed')
     end
   end
 
   def destroy
     @form.destroy
-    redirect_to admin_forms_path, notice: 'Form deleted successfully.'
+    # redirect_to admin_forms_path, notice: 'Form deleted successfully.'
+    redirect_to admin_forms_path, notice: t('form.deleted')
   end
 
  
@@ -78,7 +89,9 @@ class Admin::FormsController < Admin::BaseAdminController
     service = FormService.new(@form, current_user, params)
 
     if service.submit
-      redirect_to admin_forms_path, notice: "Form submitted successfully."
+      # redirect_to admin_forms_path, notice: "Form submitted successfully."
+      redirect_to admin_forms_path, notice: t('form.submitted')
+
     else
       flash[:error] = service.errors.join("<br>").html_safe
       redirect_to request.referer || admin_forms_path

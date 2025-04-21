@@ -26,7 +26,8 @@ class Users::SessionsController < Devise::SessionsController
         # Redirect to OTP verification page
         redirect_to verify_otp_path, notice: "An OTP has been sent to your email."
       else
-        flash[:alert] = "Invalid email or password"
+        # flash[:alert] = "Invalid email or password"
+        flash[:alert] = t('devise.failure.invalid')
         render :new
       end
     end
@@ -50,7 +51,8 @@ class Users::SessionsController < Devise::SessionsController
 
         redirect_to root_path, notice: "Signed in successfully."
       else
-        flash[:alert] = "Invalid OTP code"
+        # flash[:alert] = "Invalid OTP code"
+        flash[:alert] = t('otp.invalid')
         render :verify_otp
       end
     end

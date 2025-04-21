@@ -8,7 +8,7 @@
   </div>
 
   <% if @form.questions.any? %>
-  <%= form_with model: @form, url: submit_form_admin_form_path(@form), method: "post", local: true, class: "needs-validation", id: "dynamicForm", novalidate: true do |f| %>
+  <%= form_with model: @form, url: submit_form_admin_form_path(@form), method: "post", local: true, class: "needs-validation feedback-form", id: "dynamicForm" do |f| %>
   <div class="scrollable-container-form card-body mt-4 p-3">
     <% @form.questions.each do |question| %>
     <div class="card mb-4 border-0 shadow-sm">

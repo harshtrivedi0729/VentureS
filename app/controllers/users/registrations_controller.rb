@@ -9,7 +9,8 @@ class Users::RegistrationsController < Devise::RegistrationsController
     resource.status = "pending" # Set user status to pending
 
     if resource.save
-      flash[:notice] = "Your account request has been submitted for approval."
+      # flash[:notice] = "Your account request has been submitted for approval."
+      flash[:notice] = t('account.request_submitted')
       redirect_to new_session_path(:user) # Redirect to login page
     else
       clean_up_passwords resource

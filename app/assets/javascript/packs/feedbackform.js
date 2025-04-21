@@ -74,7 +74,8 @@ ${questionTypeOptions}
 
 
 document.addEventListener("DOMContentLoaded", function () {
-    document.querySelector("form").addEventListener("submit", function (event) {
+    document.getElementsByClassName("feedback-form").addEventListener("submit", function (event) {
+        console.log( document.getElementsByClassName("feedback-form"))
         let isValid = true;
         let errorMessage = "This question is mandatory to answer.";
 

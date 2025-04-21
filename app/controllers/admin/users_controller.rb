@@ -20,9 +20,12 @@ class Admin::UsersController < Admin::BaseAdminController
       else
         reject
       end
-      flash[:notice] = "User status updated successfully!"
+      # flash[:notice] = "User status updated successfully!"
+      flash[:notice] = t('user.status_updated')
     else
-      flash[:alert] = "Invalid status!"
+      # flash[:alert] = "Invalid status!"
+      flash[:alert] = t('user.invalid_status')
+
     end
     redirect_to admin_users_path
   end
@@ -31,9 +34,11 @@ class Admin::UsersController < Admin::BaseAdminController
   def assign_permissions
     if @user.sales_head?
       @user.update(permissions: params[:permissions] || [])
-      redirect_to admin_users_path, notice: "Permissions updated successfully."
+      # redirect_to admin_users_path, notice: "Permissions updated successfully."
+      redirect_to admin_users_path, notice: t('user.permissions_updated')
     else
-      redirect_to admin_users_path, alert: "Only Sales-Head permissions can be updated."
+      # redirect_to admin_users_path, alert: "Only Sales-Head permissions can be updated."
+      redirect_to admin_users_path, alert: t('user.sales_head_only_permissions')
     end
   end
 
@@ -46,25 +51,30 @@ class Admin::UsersController < Admin::BaseAdminController
 
   def authorize_admin
     unless current_user&.role == "Accountant"
-      redirect_to root_path, alert: "Access denied! You must be a Accountant."
+      # redirect_to root_path, alert: "Access denied! You must be a Accountant."
+      redirect_to root_path, alert: t('user.access_denied')
     end
   end
 
   def approve
     if @user.update(status: "approved")
       UserMailer.approval_email(@user).deliver_now  # Send email notification
-      flash[:notice] = "#{@user.name} has been approved."
+      # flash[:notice] = "#{@user.name} has been approved."
+      flash[:notice] = t('user.approved', name: @user.name)
     else
-      flash[:alert] = "Error approving the user."
+      # flash[:alert] = "Error approving the user."
+      flash[:alert] = t('user.approve_error')
     end
   end
 
   def reject
     if @user.update(status: "rejected")
       UserMailer.rejection_email(@user).deliver_now  # Send rejection email
-      flash[:notice] = "#{@user.name} has been rejected."
+      # flash[:notice] = "#{@user.name} has been rejected."
+      flash[:notice] = t('user.rejected', name: @user.name)
     else
-      flash[:alert] = "Error rejecting the user."
+      # flash[:alert] = "Error rejecting the user."
+      flash[:alert] = t('user.reject_error')
     end
   end
   

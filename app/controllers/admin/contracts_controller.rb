@@ -38,7 +38,8 @@ class Admin::ContractsController < Admin::BaseAdminController
   def create
     @contract = Contract.new(contract_params)
     if @contract.save
-      redirect_to admin_contracts_path, notice: "Contract was successfully created."
+      # redirect_to admin_contracts_path, notice: "Contract was successfully created."
+      redirect_to admin_contracts_path, notice: t('contract.created')
     else
       render :new, status: :unprocessable_entity
     end
@@ -51,7 +52,8 @@ class Admin::ContractsController < Admin::BaseAdminController
   # PATCH/PUT /contracts/1
   def update
     if @contract.update(contract_params)
-      redirect_to admin_contracts_path, notice: "Contract was successfully updated."
+      # redirect_to admin_contracts_path, notice: "Contract was successfully updated."
+      redirect_to admin_contracts_path, notice: t('contract.updated')
     else
       render :edit, status: :unprocessable_entity
     end
@@ -61,11 +63,13 @@ class Admin::ContractsController < Admin::BaseAdminController
   def destroy
     if @contract.destroy
       respond_to do |format|
-        format.html { redirect_to admin_contracts_url, notice: "Contract was successfully deleted." }
+        # format.html { redirect_to admin_contracts_url, notice: "Contract was successfully deleted." }
+        format.html { redirect_to admin_contracts_path, notice: t('contract.deleted') }
       end
     else
       respond_to do |format|
-        format.html { redirect_to admin_contracts_path, alert: "Failed to delete contract." }
+        # format.html { redirect_to admin_contracts_path, alert: "Failed to delete contract." }
+        format.html { redirect_to admin_contracts_path, alert: t('contract.delete_failed') }
       end
     end
   end

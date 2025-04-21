@@ -7,7 +7,8 @@
         </div>
 
         <div class="card-body p-4">
-          <% if @contract.errors.any? %>
+    
+ <% if @contract.errors.any? %>
             <div class="alert alert-danger">
               <h6 class="alert-heading fs-5"><%= t('errors.messages.failure') %></h6>
               <ul>
@@ -16,12 +17,13 @@
                 <% end %>
               </ul>
             </div>
-          <% end %>
+          <% end %> 
 
-          <%= form_with model: @contract,
+
+          <%= form_with  model: @contract,
                         url: @contract.persisted? ? admin_contract_path(@contract) : admin_contracts_path,
                         local: true,
-                        class: "needs-validation",
+                        class: "needs-validation contract-form",
                         method: @contract.persisted? ? :patch : :post do |f| %>
 
             <div class="row">
@@ -96,7 +98,7 @@
 
             <div class="d-flex justify-content-end">
               <%= f.submit @contract.new_record? ? t('buttons.submit') : t('buttons.edit'), class: "btn btn-primary fs-5 px-4 py-2 me-3" %>
-              <%= link_to t('buttons.cancel'), admin_contracts_path, class: "btn btn-secondary fs-5 px-4 py-2" %>
+              <%= link_to t('buttons.cancel'), admin_contracts_path,class: "btn btn-secondary fs-5 px-4 py-2" %>
             </div>
           <% end %>
         </div>

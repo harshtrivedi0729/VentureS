@@ -15,10 +15,12 @@ class Admin::ProfilesController < Admin::BaseAdminController
   def update
     if @user.update(user_params.except(:email))
 
+      # flash[:notice] = t("account.update_success")
       flash[:notice] = t("account.update_success")
       redirect_to account_path
 
     else
+      # flash[:alert] = t("account.update_failure")
       flash[:alert] = t("account.update_failure")
       render :account, status: :unprocessable_entity
     end

@@ -41,7 +41,9 @@ class Admin::InvoicesController < Admin::BaseAdminController
       end
   
       if current_user.role.to_s == "Sales" && @contract.user_id != current_user.id
-        flash[:alert] = "You are not authorized to view this contract's invoices."
+        # flash[:alert] = "You are not authorized to view this contract's invoices."
+        flash[:alert] = t('invoice.not_authorized')
+
         redirect_to admin_contracts_path and return
       end
   
@@ -81,7 +83,8 @@ class Admin::InvoicesController < Admin::BaseAdminController
     return unless @invoice
   
     if current_user.role == "Sales" && @invoice.contract.user_id != current_user.id
-      flash[:alert] = "You are not authorized to access this page."
+      # flash[:alert] = "You are not authorized to access this page."
+      flash[:alert] = t('invoice.not_authorized')
       redirect_to admin_invoices_path(locale: I18n.locale) and return
     end
   end
@@ -200,7 +203,8 @@ class Admin::InvoicesController < Admin::BaseAdminController
     # @invoice and @contract should be set by set_invoice before entering this method.
     # Check if the invoice is already paid (assuming 1 means 'paid')
     if @invoice.status == 1  # 1 means 'paid'
-      flash[:notice] = "Invoice cannot be updated after it is marked as paid."
+      # flash[:notice] = "Invoice cannot be updated after it is marked as paid."
+      flash[:notice] = t('invoices.cannot_update_paid')
       return render :edit
     end
     
@@ -217,12 +221,16 @@ class Admin::InvoicesController < Admin::BaseAdminController
     # Validate the due date within the contract period
     if @contract.start_date.present? && @contract.end_date.present?
       if @invoice.due_date < @contract.start_date || @invoice.due_date > @contract.end_date
-        @invoice.errors.add(:due_date, "must be within the contract period")
+        # @invoice.errors.add(:due_date, "must be within the contract period")
+        @invoice.errors.add(:due_date, t('invoices.due_date_within_contract_period'))
         return render :edit, status: :unprocessable_entity
       elsif @invoice.update(updated_params)
-        redirect_to admin_contract_path(@contract), notice: "Invoice updated successfully."
+        # redirect_to admin_contract_path(@contract), notice: "Invoice updated successfully."
+        redirect_to admin_contract_path(@contract), notice: t('invoices.updated_successfully')
+
       else
-        @invoice.errors.add(:due_date, "cannot be validated because contract dates are missing")
+        # @invoice.errors.add(:due_date, "cannot be validated because contract dates are missing")
+        @invoice.errors.add(:due_date, t('invoices.due_date_missing_contract_dates'))
         return render :edit, status: :unprocessable_entity
       end
     end
@@ -257,9 +265,11 @@ class Admin::InvoicesController < Admin::BaseAdminController
     end
   
     if @invoice.destroy
-      redirect_to request.referer || admin_contract_path(@contract), notice: "Invoice deleted successfully."
+      # redirect_to request.referer || admin_contract_path(@contract), notice: "Invoice deleted successfully."
+      redirect_to request.referer || admin_contract_path(@contract), notice: t('invoices.deleted_successfully')
     else
-      redirect_to request.referer || admin_contract_path(@contract), alert: "Failed to delete invoice."
+      # redirect_to request.referer || admin_contract_path(@contract), alert: "Failed to delete invoice."
+      redirect_to request.referer || admin_contract_path(@contract), alert: t('invoices.delete_failed')
     end
   end
 
@@ -268,12 +278,15 @@ class Admin::InvoicesController < Admin::BaseAdminController
 
     if @invoice.status.to_i == 0
       if @invoice.update(status: 1)
-        flash[:success] = "Invoice marked as paid successfully."
+        # flash[:success] = "Invoice marked as paid successfully."
+        flash[:success] = t('invoices.marked_as_paid')
       else
-        flash[:error] = "Something went wrong. Please try again."
+        # flash[:error] = "Something went wrong. Please try again."
+        flash[:error] = t('invoices.something_went_wrong')
       end
     else
-      flash[:alert] = "Invoice is already paid."
+      # flash[:alert] = "Invoice is already paid."
+      flash[:alert] = t('invoices.already_paid')
     end
     redirect_to admin_invoice_path(@invoice)
   end
@@ -283,7 +296,8 @@ class Admin::InvoicesController < Admin::BaseAdminController
   
     invoice = Invoice.find(params[:id])
     unless invoice.contract.user_id == current_user.id
-      flash[:alert] = "You are not authorized to access this page."
+      # flash[:alert] = "You are not authorized to access this page."
+      flash[:alert] = t('invoices.not_authorized')
       redirect_to admin_invoices_path
     end
   end

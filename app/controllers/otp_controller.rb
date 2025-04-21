@@ -38,7 +38,8 @@ class OtpController < ApplicationController
       session.delete(:otp_user_id)
       redirect_to root_path, notice: "OTP verified successfully"
     else
-      flash[:alert] = "Invalid or expired OTP. Please try again."
+      # flash[:alert] = "Invalid or expired OTP. Please try again."
+      flash[:alert] = t('otp.invalid_or_expired')
       render :verify
     end
   end

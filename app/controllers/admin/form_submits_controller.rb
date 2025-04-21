@@ -23,7 +23,9 @@ class Admin::FormSubmitsController < Admin::BaseAdminController
           option_ids: answer[:option_ids]
         )
       end
-      redirect_to form_submits_path, notice: "Form submitted successfully!"
+      # redirect_to form_submits_path, notice: "Form submitted successfully!"
+      redirect_to form_submits_path, notice: t('form.submit_success')
+
     else
       render :new, status: :unprocessable_entity
     end

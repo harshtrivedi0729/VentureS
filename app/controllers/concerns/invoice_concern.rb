@@ -33,8 +33,6 @@ module InvoiceConcern
     @contract = @invoice.contract
   end
   
-
-  
   def invoice_params
     params.require(:invoice).permit(:amount, :due_date, :status, :contract_id)
   end

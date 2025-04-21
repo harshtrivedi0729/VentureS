@@ -90,6 +90,16 @@ en:
     due_date: "Due Date"
     status: "Status"
     edit: "Edit"
+    cannot_update_paid: "Invoice cannot be updated after it is marked as paid."
+    updated_successfully: "Invoice updated successfully."
+    due_date_within_contract_period: "Due date must be within the contract period."
+    due_date_missing_contract_dates: "Due date cannot be validated because contract dates are missing."
+    deleted_successfully: "Invoice deleted successfully."
+    delete_failed: "Failed to delete invoice."
+    marked_as_paid: "Invoice marked as paid successfully."
+    something_went_wrong: "Something went wrong. Please try again."
+    already_paid: "Invoice is already paid."
+    not_authorized: "You are not authorized to access this page."
     statuses:
       pending: "Pending"
       paid: "Paid"
@@ -129,6 +139,10 @@ en:
     enter_client_name: "Enter Client Name"
     contract_holder_name: "Contract Holder"
     contract_name: "Contract Name"
+    created: "Contract was successfully created."
+    updated: "Contract was successfully updated."
+    deleted: "Contract was successfully deleted."
+    delete_failed: "Failed to delete contract."
     selectes:
       contract_holder: "Select a Contact Holder"
     statuses:
@@ -181,6 +195,15 @@ en:
     pending: "pending"
     form_title: "User Form"
     submit: "Submit"
+    status_updated: "User status updated successfully!"
+    invalid_status: "Invalid status!"
+    permissions_updated: "Permissions updated successfully."
+    sales_head_only_permissions: "Only Sales-Head permissions can be updated."
+    access_denied: "Access denied! You must be a Accountant."
+    approved: "%{name} has been approved."
+    approve_error: "Error approving the user."
+    rejected: "%{name} has been rejected."
+    reject_error: "Error rejecting the user."
     statuses:
       approved: "Approved"
       pending: "Pending"
@@ -194,6 +217,8 @@ en:
     label: "Enter OTP"
     placeholder: "Enter your OTP"
     button: "Verify"
+    invalid: "Invalid OTP code"
+    invalid_or_expired: "Invalid or expired OTP. Please try again."
   messages:
     success: "Operation completed successfully!"
     failure: "Something went wrong, please try again."
@@ -308,6 +333,7 @@ en:
     failure:
       not_approved: "Your account has not been approved yet. Please wait for admin approval."
       rejected: "Your account has been rejected. Please Create an account again."
+      invalid: "Invalid email or password"
   sidebar:
     account: "Account"
   account:
@@ -320,7 +346,6 @@ en:
     company_name: "Company Name"
     address: "Address"
     city: "City"
-  account:
     title: "Account Details"
     name: "Name"
     first_name: "First Name"
@@ -332,6 +357,9 @@ en:
     save_changes: "Save Changes"
     cancel: "Cancel"
     upload_new_photo: "Upload New Photo"
+    update_success: "Account successfully updated."
+    update_failure: "Failed to update account. Please try again." 
+    request_submitted: "Your account request has been submitted for approval."
   user:
     status:
       approved: "Approved"
@@ -362,6 +390,18 @@ en:
     title: "Title"
     status: "Status"
     actions: "Actions"
+    created: "Form successfully created!"
+    updated: "Form updated successfully."
+    invalid_data: "Invalid form data."
+    approved: "Form approved successfully."
+    approve_failed: "Failed to approve form."
+    rejected: "Form rejected successfully."
+    reject_failed: "Failed to reject form."
+    deleted: "Form deleted successfully."
+    submitted: "Form submitted successfully."
+    submit_success: "Form submitted successfully!"
+    submission_not_found: "Form submission not found."
+    not_found: "Form not found."
     statuses:
       approved: "Approved"
       pending: "Pending"
@@ -405,7 +445,18 @@ en:
     cancel: "Cancel"
     no_questions: "No questions available for this form."
     questions: "Questions"
-    add_question: "Add Question"  
+    add_question: "Add Question" 
+    not_found: "Question not found." 
   errors:
     messages:
       failure: "There were some errors, please check below:"
+  permissions:
+    updated_successfully: "Permissions updated successfully!"
+  user:
+    not_sales_head: "User is not a Sales-Head."
+  answer:
+    saved_successfully: "Answer saved successfully."
+  questions:
+    added_successfully: "Question added successfully!"
+    save_error: "Error saving question. Please check fields."
+  
