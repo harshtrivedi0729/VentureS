@@ -624,6 +624,10 @@ body {
   width: 100% !important;
 }
 
+.maxWidth-900{
+  max-width: 900px !important;
+}
+
 .scrollable-container {
   max-height: 90vh;
   overflow-y: auto; /* Allow scrolling */

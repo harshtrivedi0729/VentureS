@@ -5,12 +5,10 @@ class Admin::QuestionsController < Admin::BaseAdminController
     @question = @form.questions.build(question_params)
 
     if @question.save
-      # flash[:notice] = "Question added successfully!"
       flash[:notice] = t('questions.added_successfully')
 
       redirect_to admin_form_path(@form)
     else
-      # flash[:alert] = "Error saving question. Please check fields."
       flash[:alert] = t('questions.save_error')
 
     end

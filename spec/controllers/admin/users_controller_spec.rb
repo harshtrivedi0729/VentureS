@@ -50,7 +50,8 @@ RSpec.describe Admin::UsersController, type: :controller do
   describe "PATCH #update - invalid status" do
     it "does not update and shows alert" do
       patch :update, params: { id: sales_user.id, status: "unknown" }
-      expect(flash[:alert]).to eq("Invalid status!")
+      # expect(flash[:alert]).to eq("Invalid status!")
+      expect(flash[:alert]).to eq(I18n.t('user.invalid_status'))
       expect(sales_user.reload.status).not_to eq("unknown")
     end
   end
@@ -60,7 +61,9 @@ RSpec.describe Admin::UsersController, type: :controller do
       it "updates permissions and redirects with a success notice" do
         patch :assign_permissions, params: { id: sales_head.id, permissions: ['view_contracts', 'edit_contracts'] }
         expect(response).to redirect_to(admin_users_path)
-        expect(flash[:notice]).to eq("Permissions updated successfully.")
+        # expect(flash[:notice]).to eq("Permissions updated successfully.")
+        expect(flash[:notice]).to eq(I18n.t('user.permissions_updated'))
+
       end
     end
 
@@ -68,15 +71,12 @@ RSpec.describe Admin::UsersController, type: :controller do
       it "does not update permissions and redirects with an alert" do
         patch :assign_permissions, params: { id: sales_user.id, permissions: ['view_contracts'] }
         expect(response).to redirect_to(admin_users_path)
-        expect(flash[:alert]).to eq("Only Sales-Head permissions can be updated.")
+        # expect(flash[:alert]).to eq("Only Sales-Head permissions can be updated.")
+        expect(flash[:alert]).to eq(I18n.t('user.sales_head_only_permissions'))
+
         expect(sales_user.reload.permissions).to be_empty
       end
     end
   end
 
 end
-
-
-
-
-

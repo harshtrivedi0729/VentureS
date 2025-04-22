@@ -63,7 +63,6 @@ module FormConcern
     else
       errors << "You must answer all questions before submitting."
     end
-
     errors
   end
 end

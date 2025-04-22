@@ -20,20 +20,6 @@ class Invoice < ApplicationRecord
   before_create :set_default_status
   after_create :update_contract_remaining_amount
 
-  # Helper method to apply Bootstrap classes based on status
-  # def status_class
-  #   case status
-  #   when "pending"
-  #     "badge bg-warning"
-  #   when "completed"
-  #     "badge bg-success"
-  #   when "cancelled"
-  #     "badge bg-danger"
-  #   else
-  #     "badge bg-secondary"
-  #   end
-  # end
-
   def status_class
     case STATUSES[status]
     when "pending"
@@ -51,7 +37,7 @@ class Invoice < ApplicationRecord
 
   # Ensures the invoice starts with a default status of "pending"
   def set_default_status
-    self.status ||= 0  # Ensure integer, not string
+    self.status ||= 0  
   end
 
   # Prevents invoice amount from exceeding the contract's remaining balance

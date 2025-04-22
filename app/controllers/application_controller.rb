@@ -7,23 +7,21 @@ class ApplicationController < ActionController::Base
     redirect_to root_path, alert: exception.message
   end
 
-    # Redirect to login page after sign-up
-    def after_sign_up_path_for(resource)
-      new_user_session_path
-    end
+  def after_sign_up_path_for(resource)
+    new_user_session_path
+  end
 
   def after_sign_out_path_for(resource_or_scope)
-    new_user_session_path # Redirect to sign-in page after logout
+    new_user_session_path 
   end
 
   def after_resetting_password_path_for(resource)
-    new_session_path(resource_name) # Redirects to the login page
+    new_session_path(resource_name) 
   end
 
   def authenticate_accountant!
     redirect_to root_path, alert: "Access denied." unless current_user.accountant?
   end
-
 
   private
 
@@ -32,7 +30,6 @@ class ApplicationController < ActionController::Base
     session[:locale] = I18n.locale
   end
 
-  # Ensure locale is included in URL helpers only when necessary
   def default_url_options
     { locale: I18n.locale == I18n.default_locale ? nil : I18n.locale }
   end

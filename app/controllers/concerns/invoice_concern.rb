@@ -9,27 +9,14 @@ module InvoiceConcern
   private
 
   def set_contract
-    # @contract = Contract.find(params[:contract_id]) if params[:contract_id]
-
-    # RSpec Change
     @contract = Contract.find_by(id: params[:contract_id]) if params[:contract_id]
-
   end
 
-  # def set_invoice
-  #   @invoice = Invoice.find_by(id: params[:id])
-  #   unless @invoice
-  #     redirect_to admin_contracts_path, alert: "Invoice not found."
-  #   end
-  # end
-
-  # RSpec Changes
   def set_invoice
     @invoice = Invoice.find_by(id: params[:id])
     unless @invoice
       redirect_to admin_contracts_path, alert: "Invoice not found." and return
     end
-  
     @contract = @invoice.contract
   end
   

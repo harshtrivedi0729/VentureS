@@ -10,7 +10,7 @@ class Contract < ApplicationRecord
   # Validations
   validates :title, :description, :client_name, :amount, :start_date, :end_date, :status, presence: true
   validates :amount, numericality: { greater_than: 0 }
-  validates :remaining_amount, numericality: { greater_than_or_equal_to: 0 }
+  validates :remaining_amount, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
   validates :status, inclusion: { in: STATUSES }
   validate :start_and_end_date_validation
   
@@ -48,10 +48,6 @@ class Contract < ApplicationRecord
   end
 
   private
-
-  # def set_remaining_amount
-  #   self.remaining_amount ||= amount
-  # end
 
   def set_remaining_amount
     self.remaining_amount = amount if amount.present?

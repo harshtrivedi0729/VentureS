@@ -68,6 +68,8 @@ end
 gem "devise"
 gem "letter_opener"
 gem "rotp"
+gem 'code_quality_check', '~> 0.1.1'
+gem 'htmlbeautifier'
 
 # gem 'bootstrap', '~> 5.3.3'
 # gem "dartsass-rails", "~> 0.5.1"

@@ -30,12 +30,18 @@ RSpec.describe Contract, type: :model do
   end
 
   describe 'callbacks' do
+    # it 'sets remaining_amount before create' do
+    #   contract = build(:contract, amount: 5000, remaining_amount: nil, user: user)
+    #   contract.save!
+    #   expect(contract.remaining_amount).to eq(5000)
+    # end
+
     it 'sets remaining_amount before create' do
       contract = build(:contract, amount: 5000, remaining_amount: nil, user: user)
       contract.save!
       expect(contract.remaining_amount).to eq(5000)
     end
-
+    
     it 'marks contract as completed if fully paid before save' do
       contract = create(:contract, amount: 1000, user: user)
       create(:invoice, amount: 1000, contract: contract)
