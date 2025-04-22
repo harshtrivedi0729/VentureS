@@ -6,7 +6,6 @@ document.getElementById('upload').addEventListener('change', function(event) {
   reader.readAsDataURL(event.target.files[0]);
 });
 
-
 document.addEventListener("DOMContentLoaded", function() {
   var flashToast = document.getElementById("flashToast");
   if (flashToast) {
@@ -23,8 +22,6 @@ document.getElementById('upload').addEventListener('change', function(event) {
   reader.readAsDataURL(event.target.files[0]);
 });
 
-
-
 document.getElementById("upload").addEventListener("change", function(event) {
   var reader = new FileReader();
   reader.onload = function() {
@@ -32,4 +29,3 @@ document.getElementById("upload").addEventListener("change", function(event) {
   };
   reader.readAsDataURL(event.target.files[0]);
 });
-

@@ -1,12 +1,11 @@
-# spec/controllers/users/sessions_controller_spec.rb
 require 'rails_helper'
 
 RSpec.describe Users::SessionsController, type: :controller do
   let(:user) { create(:user, otp_code: "123456") }
 
   before do
-    session[:otp_user_id] = user.id  # Simulate user session for OTP verification
-    @request.env["devise.mapping"] = Devise.mappings[:user]  # Add this line
+    session[:otp_user_id] = user.id  
+    @request.env["devise.mapping"] = Devise.mappings[:user]  
   end
 
   describe "GET #new" do
@@ -129,13 +128,9 @@ RSpec.describe Users::SessionsController, type: :controller do
 
     context "when session has expired" do
       it "redirects to the login page with alert" do
-        session.delete(:otp_user_id) # simulate expired session
-
+        session.delete(:otp_user_id) 
         post :confirm_otp, params: { otp_code: "123456" }
-
-        # expect(response).to redirect_to(new_user_session_path)
         expect(response).to have_http_status(:ok)
-        # expect(flash[:alert]).to eq("Session expired. Please sign in again.")
       end
     end
   end
@@ -158,7 +153,6 @@ RSpec.describe Users::SessionsController, type: :controller do
   describe "#after_sign_in_path_for" do
    let(:user) { create(:user) }
   
-
     context "when session[:otp_user_id] is present" do
       it "redirects to verify_otp_path" do
         session[:otp_user_id] = user.id
@@ -166,7 +160,6 @@ RSpec.describe Users::SessionsController, type: :controller do
         expect(result).to eq(verify_otp_path)
       end
     end
-
     context "when session[:otp_user_id] is NOT present" do
       it "returns Devise's default path" do
         session.delete(:otp_user_id) 
@@ -175,6 +168,4 @@ RSpec.describe Users::SessionsController, type: :controller do
       end
     end
   end
-
-
 end

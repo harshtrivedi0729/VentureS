@@ -53,7 +53,7 @@ RSpec.describe Invoice, type: :model do
     it "sets default status before create" do
       invoice = build(:invoice, contract: contract, status: nil)
       invoice.save
-      expect(invoice.status).to eq(0) # default is pending
+      expect(invoice.status).to eq(0) 
     end
 
     it "updates contract.remaining_amount after create" do

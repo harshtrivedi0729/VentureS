@@ -29,26 +29,15 @@ RSpec.configure do |config|
   config.include Devise::Test::IntegrationHelpers, type: :feature
   config.include DeviseSpecHelper, type: :controller 
   config.include Warden::Test::Helpers
-  
-
 
   # This line enables render_template matcher
   config.include Rails::Controller::Testing::TemplateAssertions, type: :controller
   config.include Rails::Controller::Testing::Integration, type: :controller
   config.include Rails::Controller::Testing::TestProcess, type: :controller
 
-
-
   # === Fixture & Factory Settings ===
   config.fixture_path = "#{::Rails.root}/spec/fixtures"
   config.include FactoryBot::Syntax::Methods
-
-  # config.before(:each, type: :controller) do
-  #   @request.env['devise.mapping'] = Devise.mappings[:user]
-  # end
-  # config.before(:each, type: :request) do
-  #   @request.env["devise.mapping"] = Devise.mappings[:user] if defined?(@request)
-  # end
 
   # === DatabaseCleaner ===
   config.use_transactional_fixtures = false
@@ -79,5 +68,3 @@ Shoulda::Matchers.configure do |config|
     with.library :rails
   end
 end
-
-

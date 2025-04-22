@@ -115,10 +115,7 @@ RSpec.describe Admin::FormsController, type: :controller do
       before do
         sign_in sales_head
 
-        # Stub out save so that it returns false and hits the else branch
         allow_any_instance_of(Form).to receive(:save).and_return(false)
-
-        # Prevent RSpec from looking for a real `new` template
         allow(controller).to receive(:render)
           .with(:new) { controller.head :ok }
       end
@@ -126,7 +123,6 @@ RSpec.describe Admin::FormsController, type: :controller do
       it "renders the new template again" do
         post :create, params: { form: invalid_attributes }
 
-        # We stubbed .head :ok in place of render, so we get 200 OK
         expect(response).to have_http_status(:ok)
       end
     end
@@ -152,7 +148,6 @@ RSpec.describe Admin::FormsController, type: :controller do
       before do
         sign_in accountant
   
-        # Stub out the render call so it doesn't look for a template
         allow(controller).to receive(:render)
           .with(:edit, status: :unprocessable_entity) do
             controller.head :unprocessable_entity

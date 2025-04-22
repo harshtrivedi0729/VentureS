@@ -12,7 +12,6 @@ RSpec.describe User, type: :model do
   end
 end
 
-
 RSpec.describe User, type: :model do
   describe "validations" do
     subject { build(:user) }
@@ -22,7 +21,6 @@ RSpec.describe User, type: :model do
 
     it { should validate_presence_of(:phone) }
     it { should validate_length_of(:phone).is_equal_to(10) }
-    # it { should validate_uniqueness_of(:phone) }
     it { should validate_uniqueness_of(:phone).case_insensitive }
 
     it { should validate_presence_of(:company_name) }
@@ -33,7 +31,6 @@ RSpec.describe User, type: :model do
       should validate_inclusion_of(:role).in_array(User::ROLES)
         .with_message("Invalid role selected")
     }
-
 
     it "validates password complexity" do
       user = build(:user, password: "pass123")

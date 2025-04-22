@@ -9,7 +9,7 @@ FactoryBot.define do
     city { "Testville" }
     status { "approved" }
     role { "Sales" } 
-
+    
     trait :accountant do
       role { "Accountant" }
     end

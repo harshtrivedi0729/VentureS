@@ -12,10 +12,6 @@ RSpec.describe Admin::ContractsController, type: :controller do
   let!(:contract)       { create(:contract, user: sales_user) }
   let!(:other_contract) { create(:contract, user: other_sales) }
 
-  # before do
-  #   login_as(accountant) 
-  # end
-
   before do
     @request.env["devise.mapping"] = Devise.mappings[:user]
   end
@@ -26,11 +22,10 @@ RSpec.describe Admin::ContractsController, type: :controller do
       before do
         login_as(accountant) 
         @own_contract = create(:contract, user: sales_user)
-        @other_contract = create(:contract) # contract for a different user
+        @other_contract = create(:contract) 
         get :index
       end
 
-      
       it "does not initialize ransack" do
         expect(assigns(:q)).to be_nil
       end
@@ -43,8 +38,6 @@ RSpec.describe Admin::ContractsController, type: :controller do
         contract2 = create(:contract, title: "Beta Contract")
         get :index, params: { q: { title_cont: "Alpha" } }
       end
-
- 
     end
 
     context "when current_user is Accountant" do

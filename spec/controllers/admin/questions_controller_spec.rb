@@ -1,9 +1,8 @@
-# spec/controllers/admin/questions_controller_spec.rb
 require 'rails_helper'
 
 RSpec.describe Admin::QuestionsController, type: :controller do
   let(:form) { create(:form, created_by: admin_user) }
-  let(:admin_user) { create(:user, :accountant) } # using your trait
+  let(:admin_user) { create(:user, :accountant) } 
   let(:question_type) { create(:question_type) }
   
   before do
@@ -30,7 +29,7 @@ RSpec.describe Admin::QuestionsController, type: :controller do
           post :create, params: {
             form_id: form.id,
             question: {
-              question_text: "",  # blank = invalid
+              question_text: "",  
               question_type_id: nil
             }
           }

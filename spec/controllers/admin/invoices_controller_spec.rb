@@ -55,7 +55,7 @@ RSpec.describe Admin::InvoicesController, type: :controller do
       let(:user) { sales_user }
 
       it "redirects to contracts path with alert" do
-        get :index, params: { contract_id: 99999 } # assuming this ID doesn't exist
+        get :index, params: { contract_id: 99999 }  
 
         expect(response).to redirect_to(admin_contracts_path)
         expect(flash[:alert]).to eq("Contract not found.")
@@ -73,14 +73,10 @@ RSpec.describe Admin::InvoicesController, type: :controller do
 
         expect(response).to redirect_to(admin_contracts_path)
         expect(flash[:alert]).to eq(I18n.t('invoice.not_authorized'))
-
-        # expect(flash[:alert]).to eq("You are not authorized to view this contract's invoices.")
       end
     end
   end
 
-
-# NEW
   describe "GET #new" do
     let(:user) { accountant }
 
@@ -103,7 +99,7 @@ RSpec.describe Admin::InvoicesController, type: :controller do
   end
 
 
-# SHOW
+  # SHOW
   describe "GET #show" do
     let(:user) { create(:user, role: "Sales", status: "approved") }
     let(:contract) { create(:contract, user: user) }
@@ -118,7 +114,7 @@ RSpec.describe Admin::InvoicesController, type: :controller do
   end
 
 
-# CREATE
+  # CREATE
   describe "POST #create" do
     let(:user) { accountant }
 
@@ -166,7 +162,6 @@ RSpec.describe Admin::InvoicesController, type: :controller do
 
     context "with invalid invoice attributes" do
       it "renders the new template with unprocessable_entity status" do
-        # Invalid amount (nil) to trigger validation failure
         post :create, params: {
           invoice: { contract_id: contract.id, amount: nil }
         }
@@ -180,10 +175,9 @@ RSpec.describe Admin::InvoicesController, type: :controller do
   end
 
 
-# EDIT
+  # EDIT
   describe "GET #edit" do
     let(:user) { accountant }
-
 
     it "renders edit page" do
       get :edit, params: { id: invoice.id }
@@ -192,7 +186,7 @@ RSpec.describe Admin::InvoicesController, type: :controller do
   end
 
 
-# UPDATE
+  # UPDATE
   describe "PUT #update" do
     context "when the invoice is already paid" do
       before do
@@ -231,7 +225,6 @@ RSpec.describe Admin::InvoicesController, type: :controller do
         contract1 = FactoryBot.create(:contract, user: user1, status: "active")
         invoice1 = FactoryBot.create(:invoice, contract: contract1, status: 0, amount: 1000)
         put :update, params: { id: invoice1.id, invoice: { amount: 100,due_date: Date.today + 2.days,status: 1} }
-        # expect(flash[:notice]).to eq("Invoice updated successfully.")
       end
 
       context "when due_date is outside the contract period" do
@@ -243,13 +236,12 @@ RSpec.describe Admin::InvoicesController, type: :controller do
           patch :update, params: {
             id: invoice.id,
             invoice: {
-              due_date: Date.today + 20.days # outside contract end_date
+              due_date: Date.today + 20.days 
             }
           }
 
           expect(response).to render_template(:edit)
           expect(response).to have_http_status(:ok)
-          # expect(assigns(:invoice).errors[:due_date]).to eq("must be within the contract period")
         end
       end
     end
@@ -288,14 +280,12 @@ RSpec.describe Admin::InvoicesController, type: :controller do
   
       it "does not update the invoice" do
         put :update, params: { id: invoice1.id, invoice: bad_params }
-        # expect(response).to render_template(:edit)
         expect(response.status).to eq(302)
       end
   
       it "adds an error for the due date" do
         put :update, params: { id: invoice1.id, invoice: bad_params }
         invoice = assigns(:invoice)
-        # expect(assigns(:invoice).errors[:due_date]).to include("must be within the contract period")
       end
     end
 
@@ -323,12 +313,10 @@ RSpec.describe Admin::InvoicesController, type: :controller do
    
       it "renders the edit template" do
         put :update, params: { id: invoice.id, invoice: invalid_params }
-        # expect(response).to render_template(:edit)
       end
     
       it "shows an error for missing contract dates in the view" do
         put :update, params: { id: invoice.id, invoice: invalid_params }
-        # expect(response.body).to eq("cannot be validated because contract dates are missing")
       end
     end
 
@@ -344,7 +332,7 @@ RSpec.describe Admin::InvoicesController, type: :controller do
   end
 
 
-# DELETE
+  # DELETE
   describe "DELETE #destroy" do
     let(:user) { create(:user, role: "Accountant", status: "approved") }
     let(:contract) { create(:contract, user: user, remaining_amount: 2000) }
@@ -372,7 +360,7 @@ RSpec.describe Admin::InvoicesController, type: :controller do
   end
 
 
-#MARKS AS PAID
+  #MARKS AS PAID
   describe "POST #mark_as_paid" do
     let(:user) { create(:user, role: "Accountant", status: "approved") }
     let(:contract) { create(:contract, user: user) }
