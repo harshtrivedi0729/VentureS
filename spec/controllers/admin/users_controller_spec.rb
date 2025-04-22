@@ -8,6 +8,7 @@ RSpec.describe Admin::UsersController, type: :controller do
   before do
     sign_in accountant
   end
+  
   describe "GET #index" do
     it "renders the index view and assigns users" do
       get :index
@@ -34,7 +35,6 @@ RSpec.describe Admin::UsersController, type: :controller do
       expect(response).to have_http_status(302)
     end
   end
-
 
   describe "PATCH #update - reject user" do
     it "rejects the user and sends rejection email" do
