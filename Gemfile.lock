@@ -267,7 +267,7 @@ GEM
       activesupport (>= 7.0.0)
       rack
       railties (>= 7.0.0)
-    pry (0.14.2)
+    pry (0.15.2)
       coderay (~> 1.1)
       method_source (~> 1.0)
     psych (5.2.3)
@@ -520,7 +520,7 @@ DEPENDENCIES
   letter_opener
   pg
   propshaft
-  pry (~> 0.14.1)
+  pry (~> 0.15.2)
   puma (>= 5.0)
   rails (~> 8.0.1)
   rails-controller-testing
