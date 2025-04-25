@@ -76,7 +76,7 @@ gem 'htmlbeautifier'
 # gem 'jquery-rails'
 
 gem "dartsass-rails"
-gem "bootstrap", "~> 5.3.3"
+gem "bootstrap", "~> 5.3.5"
 gem "cancancan"
 gem "ransack"    # For searching & sorting
 gem 'whenever', require: false
